@@ -1,4 +1,4 @@
-const CACHE="rayaheen-v42";
+const CACHE="rayaheen-v43";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./data.js?v=2"];
 self.addEventListener("install",e=>{ self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL).catch(()=>{}))); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=="rayaheen-model-v2"&&k!=="rayaheen-media").map(k=>caches.delete(k))))); self.clients.claim(); });
@@ -8,3 +8,6 @@ self.addEventListener("fetch",e=>{ const u=new URL(e.request.url);
   // صوت التلاوة ونص القرآن: الشبكة أولًا مع حفظ نسخة
   if(/everyayah|islamic\.network|alquran\.cloud/.test(u.host)){ e.respondWith(fetch(e.request).then(res=>{ if(res.ok){ const cp=res.clone(); caches.open("rayaheen-media").then(c=>c.put(e.request,cp)); } return res; }).catch(()=>caches.match(e.request))); }
 });
+// فتح صفحة «لقاءات الحلقة» عند الضغط على تنبيه اللقاء
+self.addEventListener("notificationclick",e=>{ e.notification.close(); const go=(e.notification.data&&e.notification.data.go)||"meetings";
+  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(cs=>{ for(const c of cs){ if("focus" in c){ try{ c.navigate(c.url.split("#")[0]+"#"+go); }catch(err){} return c.focus(); } } return self.clients.openWindow("./#"+go); })); });

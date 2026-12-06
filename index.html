@@ -2234,6 +2234,46 @@ VIEWS.admin=async function(){
   }catch(e){ $("#adBox").innerHTML=`<div class="note bad">${esc(CLOUD.msg(e))}</div>`; }
 };
 
+
+// ===== تنبيه الطالبات عند بدء لقاء الحلقة وقبله بعشر دقائق =====
+// المعلمة: عند «بدء اللقاء» يُكتب teachers/{email}.live، ويُمسح عند الخروج.
+// الطالبة: يراقب التطبيق بطاقة معلمتها، فيظهر شريط «انضمام» مع صوت واهتزاز وإشعار من النظام.
+function meetSetLive(v){ try{ if(CLOUD.user&&CLOUD.user.email) CLOUD.db.collection("teachers").doc(CLOUD.user.email).set({live:v},{merge:true}).catch(()=>{}); }catch(e){} }
+const MEETN={ unsub:null, email:null, timers:[], dismissed:null };
+function meetNotifyOn(){ try{ return localStorage.getItem("rayaheen-meet-notify")!=="off"; }catch(e){ return true; } }
+function meetBeep(){ try{ const C=new (window.AudioContext||window.webkitAudioContext)(); [0,.35].forEach(d=>{ const o=C.createOscillator(), g=C.createGain(); o.frequency.value=880; g.gain.setValueAtTime(.0001,C.currentTime+d); g.gain.exponentialRampToValueAtTime(.3,C.currentTime+d+.04); g.gain.exponentialRampToValueAtTime(.0001,C.currentTime+d+.3); o.connect(g); g.connect(C.destination); o.start(C.currentTime+d); o.stop(C.currentTime+d+.32); }); setTimeout(()=>C.close().catch(()=>{}),1500); }catch(e){} }
+async function meetNotify(title,body,tag){ meetBeep(); try{ navigator.vibrate&&navigator.vibrate([200,100,200]); }catch(e){}
+  if(!("Notification" in window)||Notification.permission!=="granted") return;
+  const opt={body,tag,icon:"icon-192.png",badge:"icon-192.png",dir:"rtl",lang:"ar",renotify:true,requireInteraction:true,data:{go:"meetings"}};
+  try{ const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(); if(reg){ await reg.showNotification(title,opt); return; } }catch(e){}
+  try{ const n=new Notification(title,opt); n.onclick=()=>{ window.focus(); go("meetings"); n.close(); }; }catch(e){} }
+function meetBannerHide(){ const b=document.getElementById("meetLiveBar"); if(b) b.remove(); }
+function meetBannerShow(T,L){ let b=document.getElementById("meetLiveBar"); if(!b){ b=document.createElement("div"); b.id="meetLiveBar"; b.style.cssText="position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9998;background:var(--surface,#fff);color:inherit;border:2px solid var(--accent,#1e9bd7);border-radius:14px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;max-width:94vw"; document.body.appendChild(b); }
+  b.innerHTML=`<span>🎥 <b>بدأ لقاء الحلقة الآن</b><span class="small muted"> ${esc(L.title||"")}</span></span><button class="btn sm" id="mlJoin">انضمام</button><button class="btn sec sm" id="mlX" aria-label="إغلاق">✕</button>`;
+  b.querySelector("#mlJoin").onclick=()=>{ meetBannerHide(); const o=(T.meetings||[]).flatMap(m=>meetOccurrences(m,0)).find(x=>x.key===L.key); if(o){ o.T=T; joinMeeting(o); } else go("meetings"); };
+  b.querySelector("#mlX").onclick=()=>{ MEETN.dismissed=L.startedAt; meetBannerHide(); }; }
+function meetSchedule(T){ MEETN.timers.forEach(clearTimeout); MEETN.timers=[]; if(!meetNotifyOn()) return; const now=Date.now();
+  (T.meetings||[]).flatMap(m=>meetOccurrences(m,1)).forEach(o=>{ const t=o.start-10*60000-now;
+    if(t>0&&t<36*3600000) MEETN.timers.push(setTimeout(()=>{ const k="rayaheen-meet-r-"+o.key; try{ if(localStorage.getItem(k)) return; localStorage.setItem(k,"1"); }catch(e){} meetNotify("⏰ لقاء الحلقة بعد 10 دقائق",(o.m.title||"لقاء الحلقة")+" · "+fmtMeet(o.start),"meet-soon"); },t));
+    const t2=o.start-now; // اللقاءات برابط خارجي (Zoom/Meet) لا تبدأ داخل التطبيق، فيُنبَّه عند موعدها
+    if(o.m.link&&t2>0&&t2<36*3600000) MEETN.timers.push(setTimeout(()=>{ const k="rayaheen-meet-n-"+o.key; try{ if(localStorage.getItem(k)) return; localStorage.setItem(k,"1"); }catch(e){} meetNotify("🎥 بدأ لقاء الحلقة الآن",(o.m.title||"لقاء الحلقة")+". افتحي «لقاءات الحلقة» للانضمام.","meet-live"); },t2)); }); }
+function meetWatch(){ let email=null; try{ email=(cloudOn()&&CLOUD.user&&!isTeacher()&&!ST.ownCircle&&ST.teacherEmail)||null; }catch(e){}
+  if(email===MEETN.email) return; if(MEETN.unsub){ try{ MEETN.unsub(); }catch(e){} MEETN.unsub=null; } MEETN.timers.forEach(clearTimeout); MEETN.timers=[]; meetBannerHide(); MEETN.email=email; if(!email) return;
+  MEETN.unsub=CLOUD.db.collection("teachers").doc(email).onSnapshot(d=>{ if(!d.exists) return; const T=Object.assign({email},d.data()); meetSchedule(T); const L=T.live;
+    if(!L||!L.startedAt||Date.now()-L.startedAt>3*3600000){ meetBannerHide(); return; }
+    if(ROOM.id||MEETN.dismissed===L.startedAt) meetBannerHide(); else meetBannerShow(T,L);
+    const k="rayaheen-meet-n-"+(L.key||L.startedAt); let seen=false; try{ seen=!!localStorage.getItem(k); localStorage.setItem(k,"1"); }catch(e){}
+    if(!seen&&!ROOM.id&&meetNotifyOn()) meetNotify("🎥 بدأ لقاء الحلقة الآن",(L.title||"لقاء الحلقة")+" مع "+(T.name||"معلمتك")+". اضغطي للانضمام.","meet-live"); },()=>{}); }
+setTimeout(()=>{ try{ meetWatch(); }catch(e){} },3000); setInterval(()=>{ try{ meetWatch(); }catch(e){} },15000);
+function meetNotifyCard(box){ if(!box) return; const c=document.createElement("div"); c.className="card"; box.prepend(c);
+  const draw=()=>{ const sup="Notification" in window; const perm=sup?Notification.permission:"unsupported"; const on=meetNotifyOn();
+    c.innerHTML=`<div class="row between"><div><b>🔔 تنبيه بدء اللقاء</b><div class="small muted">${!on?"التنبيه موقوف.":perm==="granted"?"مفعّل: يصلك تنبيه قبل اللقاء بعشر دقائق وعند بدء المعلمة له.":perm==="denied"?"الإشعارات ممنوعة لهذا الموقع؛ فعّليها من إعدادات المتصفح. (يبقى الشريط والصوت داخل التطبيق)":!sup?"جهازك لا يدعم إشعارات المتصفح هنا. على الآيفون: أضيفي رياحين إلى الشاشة الرئيسية ثم افتحيه منها. (يبقى الشريط والصوت داخل التطبيق)":"فعّليه ليصلك تنبيه عند بدء اللقاء."}</div></div>
+      <span class="row" style="gap:6px">${on&&sup&&perm==="default"?`<button class="btn sm" id="nOn">تفعيل</button>`:""}${on?`<button class="btn sec sm" id="nOff">إيقاف</button>`:`<button class="btn sm" id="nOn2">تشغيل</button>`}</span></div>`;
+    const a=c.querySelector("#nOn"); if(a) a.onclick=async()=>{ try{ await Notification.requestPermission(); }catch(e){} draw(); if(Notification.permission==="granted") meetNotify("✓ تم تفعيل التنبيه","سيصلك تنبيه عند بدء لقاء الحلقة","meet-test"); };
+    const b=c.querySelector("#nOff"); if(b) b.onclick=()=>{ try{ localStorage.setItem("rayaheen-meet-notify","off"); }catch(e){} MEETN.email="?"; meetWatch(); draw(); };
+    const d=c.querySelector("#nOn2"); if(d) d.onclick=()=>{ try{ localStorage.removeItem("rayaheen-meet-notify"); }catch(e){} MEETN.email="?"; meetWatch(); draw(); }; };
+  draw(); }
+
 // ===== لقاءات الحلقة المباشرة (فيديو/صوت) =====
 // تُحفظ مواعيد اللقاءات في بطاقة المعلمة (teachers/{email}.meetings)، ويُسجَّل حضور الطالبة في حسابها (meetAtt).
 function meetRand(n){ const a="abcdefghjkmnpqrstuvwxyz23456789"; let s=""; for(let i=0;i<n;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
@@ -2275,6 +2315,7 @@ VIEWS.meetings=async function(){
   const recs=(T&&T.meetRecordings)||[];
   html+=`<div class="card"><h3>🎧 تسجيلات اللقاءات (${recs.length})</h3>${recs.length?`<div class="stack" style="margin-top:6px">${recs.map(r=>`<div class="q"><div class="row between"><div><b>${esc(r.title)}</b><div class="small muted">${fmtMeet(r.date)} · ${Math.floor(r.dur/60)} دقيقة</div></div><span class="row" style="gap:6px"><button class="btn sec sm" data-play="${esc(r.id)}">▶ استماع</button>${manage?`<button class="btn danger sm" data-delr="${esc(r.id)}">حذف</button>`:""}</span></div><div data-pbox="${esc(r.id)}"></div></div>`).join("")}</div>`:`<p class="small muted">${manage?"ابدئي التسجيل من زر ⏺ داخل اللقاء، فيُحفظ الصوت هنا لطالباتك، والملف الكامل على جهازك.":"لا تسجيلات بعد."}</p>`}</div>`;
   $("#mtBox").innerHTML=html;
+  if(!manage) meetNotifyCard($("#mtBox"));
   $("#mtBox").querySelectorAll("[data-play]").forEach(b=>b.onclick=async()=>{ const r=recs.find(x=>x.id===b.dataset.play); const box=$("#mtBox").querySelector(`[data-pbox="${r.id}"]`); box.innerHTML=`<p class="small muted">جارٍ التحميل…</p>`; try{ const u=await CLOUD.audioUrl(r.url); box.innerHTML=`<audio controls autoplay src="${u}" style="width:100%"></audio>`; }catch(e){ box.innerHTML=`<p class="small muted">${esc(CLOUD.msg(e))}</p>`; } });
   $("#mtBox").querySelectorAll("[data-delr]").forEach(b=>b.onclick=async()=>{ if(!confirm("حذف التسجيل؟")) return; try{ await CLOUD.db.collection("teachers").doc(CLOUD.user.email).set({meetRecordings:recs.filter(x=>x.id!==b.dataset.delr)},{merge:true}); go("meetings"); }catch(e){ toast(CLOUD.msg(e)); } });
   $("#mtBox").querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>{ const o=occ.find(x=>x.key===b.dataset.join); if(!o) return; o.T=T; joinMeeting(o); });
@@ -2370,7 +2411,9 @@ function roomSend(to,type,data){ return rref().collection("signals").add({from:R
 function newRoomState(){ return { id:null, me:null, host:false, hostId:null, local:null, camTrack:null, screenTrack:null, peers:{}, unsub:[], hb:null, mic:false, cam:false, hand:false, state:{speakers:[],open:false,spotlight:null}, chat:[], panel:null, closing:false, ctx:null, unread:0 }; }
 async function roomJoin(roomId,title,{host=false,video=false}={}){ ROOM.title=title;
   await roomLeave(); Object.assign(ROOM,newRoomState(),{id:roomId,me:CLOUD.user.uid,host,title});
-  ROOM.local=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+  ROOM.noMic=false;
+  try{ ROOM.local=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}); }
+  catch(e){ if(host) throw e; ROOM.local=new MediaStream(); ROOM.noMic=true; toast("لم يُسمح بالمايك: ستسمعين اللقاء فقط. للتحدث اسمحي بالمايك من إعدادات المتصفح ثم أعيدي الدخول"); }
   ROOM.mic=host; ROOM.local.getAudioTracks().forEach(t=>t.enabled=host);
   if(video) await roomCamOn(true);
   if(host){ ROOM.ctx=new (window.AudioContext||window.webkitAudioContext)(); await rref().set({host:ROOM.me,hostName:ST.fullName||ST.name||"",speakers:[],open:false,spotlight:null,startedAt:Date.now(),title:title||""}); }
@@ -2394,12 +2437,20 @@ async function roomJoin(roomId,title,{host=false,video=false}={}){ ROOM.title=ti
   ROOM.votes={};
   ROOM.unsub.push(rref().collection("chat").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if(ch.type!=="added") return; const m=ch.doc.data(); if(m.vote){ const o=ROOM.votes[m.from]; if(!o||o.poll!==m.vote||o.at<=m.at) ROOM.votes[m.from]={poll:m.vote,opt:m.opt,at:m.at}; roomRenderPoll(); return; } if(m.react){ if(m.at>t0-5000) roomFloat(m); return; } ROOM.chat.push(m); if(ROOM.panel!=="chat"&&m.from!==ROOM.me) ROOM.unread++; }); ROOM.chat.sort((a,b)=>a.at-b.at); roomRenderPanel(); roomRenderBar(); }));
   window.addEventListener("pagehide",roomLeave);
+  if(host) setTimeout(()=>{ if(ROOM.ctx&&ROOM.ctx.state!=="running") roomNeedTap(); },2000);
   roomRender();
 }
+// ---------- تشغيل الصوت (الجوال يمنع التشغيل التلقائي أحيانًا) ----------
+function roomPlay(a){ if(!a) return; try{ const p=a.play(); if(p&&p.catch) p.catch(()=>roomNeedTap()); }catch(e){ roomNeedTap(); } }
+function roomNeedTap(){ if(!ROOM.id||document.getElementById("rTapSound")) return; const b=document.createElement("button"); b.id="rTapSound"; b.className="btn lg"; b.style.cssText="position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.25)"; b.textContent="🔊 اضغطي هنا لتشغيل الصوت"; b.onclick=roomUnlockAudio; document.body.appendChild(b); }
+function roomUnlockAudio(){ if(ROOM.ctx&&ROOM.ctx.state!=="running") ROOM.ctx.resume().catch(()=>{}); document.querySelectorAll("#rAudio audio").forEach(a=>{ if(a.srcObject&&a.paused) a.play().catch(()=>{}); }); Object.values(ROOM.peers||{}).forEach(P=>{ if(P.sinkEl&&P.sinkEl.paused) P.sinkEl.play().catch(()=>{}); }); const b=document.getElementById("rTapSound"); if(b) b.remove(); }
+document.addEventListener("pointerdown",()=>{ if(ROOM.id) roomUnlockAudio(); },true);
+function roomSyncHostAudio(au,sp){ if(!au) return; au.querySelectorAll("audio[data-au]").forEach(a=>{ if(!sp.includes(a.dataset.au)){ a.srcObject=null; a.remove(); } });
+  sp.forEach(id=>{ let a=au.querySelector(`audio[data-au="${id}"]`); if(!a){ a=document.createElement("audio"); a.autoplay=true; a.setAttribute("playsinline",""); a.dataset.au=id; au.appendChild(a); } const st=ROOM.peers[id]&&ROOM.peers[id].streams.mic; if(st&&a.srcObject!==st){ a.srcObject=st; roomPlay(a); } }); }
 // ---------- الطالبة ----------
 async function roomCallHost(hostId){ const old=ROOM.peers[hostId]; if(old&&old.pc){ try{ old.pc.close(); }catch(e){} }
   const P=ROOM.peers[hostId]; const pc=new RTCPeerConnection({iceServers:ICE_SERVERS}); P.pc=pc; P.streams={}; P.pending=[];
-  const at=ROOM.local.getAudioTracks()[0]; pc.addTransceiver(at,{direction:"sendrecv",streams:[ROOM.local]});            // 0: مايكي ← صوت المعلمة
+  const at=ROOM.local.getAudioTracks()[0]; if(at) pc.addTransceiver(at,{direction:"sendrecv",streams:[ROOM.local]}); else pc.addTransceiver("audio",{direction:"recvonly"});            // 0: مايكي ← صوت المعلمة
   pc.addTransceiver(ROOM.camTrack||"video",{direction:ROOM.camTrack?"sendrecv":"recvonly"});                                // 1: كاميرتي ← صورة المعلمة/شاشتها
   pc.addTransceiver("audio",{direction:"recvonly"});                                                                        // 2: مزيج المتحدثات
   pc.addTransceiver("video",{direction:"recvonly"});                                                                        // 3: الفيديو المثبّت
@@ -2407,7 +2458,11 @@ async function roomCallHost(hostId){ const old=ROOM.peers[hostId]; if(old&&old.p
   pc.ontrack=e=>{ const i=pc.getTransceivers().indexOf(e.transceiver); const key=["hostA","hostV","mix","spot"][i]||"x"+i; P.streams[key]=new MediaStream([e.track]); e.track.onunmute=()=>roomRender(); roomRender(); };
   const of=await pc.createOffer(); await pc.setLocalDescription(of); await roomSend(hostId,"offer",{sdp:of.sdp,type:of.type});
   clearTimeout(P.retryT); P.retryT=setTimeout(()=>{ if(ROOM.id&&P.pc===pc&&pc.connectionState!=="connected"&&ROOM.peers[hostId]) roomCallHost(hostId); },(P.tries=(P.tries||0)+1)>3?30000:15000); }
-function roomApplyMicRights(){ const allowed=ROOM.state.open||ROOM.state.speakers.includes(ROOM.me); if(!allowed&&ROOM.mic){ ROOM.mic=false; ROOM.local&&ROOM.local.getAudioTracks().forEach(t=>t.enabled=false); roomSetMe({muted:true}); } ROOM.canSpeak=allowed; }
+function roomApplyMicRights(){ const allowed=ROOM.state.open||ROOM.state.speakers.includes(ROOM.me); const was=!!ROOM.canSpeak; ROOM.canSpeak=allowed;
+  if(!allowed&&ROOM.mic){ ROOM.mic=false; ROOM.local&&ROOM.local.getAudioTracks().forEach(t=>t.enabled=false); roomSetMe({muted:true}); roomRenderBar(); return; }
+  if(allowed&&!was){ if(ROOM.noMic){ toast("أذنت لكِ المعلمة بالتحدث، لكن المايك غير مسموح في المتصفح"); return; }
+    if(ROOM.state.speakers.includes(ROOM.me)&&!ROOM.mic){ ROOM.mic=true; ROOM.local.getAudioTracks().forEach(t=>t.enabled=true); roomSetMe({muted:false}); if(ROOM.hand) roomToggleHand(); toast("🎙️ أذنت لكِ المعلمة، والمايك مفتوح الآن"); roomRenderBar(); }
+    else if(!ROOM.mic) toast("فتحت المعلمة النقاش، اضغطي 🎙️ للتحدث"); } }
 // ---------- المعلمة ----------
 async function roomAnswer(m){ const id=m.from; const P=ROOM.peers[id]||(ROOM.peers[id]={info:{},streams:{}}); if(P.pc){ try{ P.pc.close(); }catch(e){} roomUnmix(id); }
   if(Object.values(ROOM.peers).filter(x=>x.pc).length>=MAX_ROOM-1){ roomSend(id,"full",{}); return; }
@@ -2452,11 +2507,11 @@ async function roomLeave(){ if(!ROOM.id||ROOM.closing) return; if(ROOM.rec) awai
   Object.values(ROOM.peers||{}).forEach(P=>{ try{ P.pc&&P.pc.close(); }catch(e){} try{ P.sinkEl&&(P.sinkEl.srcObject=null); }catch(e){} });
   [ROOM.local,ROOM.camTrack&&new MediaStream([ROOM.camTrack]),ROOM.screenTrack&&new MediaStream([ROOM.screenTrack])].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));
   try{ ROOM.ctx&&ROOM.ctx.close(); }catch(e){}
-  try{ await CLOUD.db.collection("rooms").doc(id).collection("peers").doc(me).delete(); if(host) await CLOUD.db.collection("rooms").doc(id).set({endedAt:Date.now(),speakers:[],open:false,spotlight:null},{merge:true}); }catch(e){}
-  Object.assign(ROOM,newRoomState()); }
+  try{ await CLOUD.db.collection("rooms").doc(id).collection("peers").doc(me).delete(); if(host) meetSetLive(null); if(host) await CLOUD.db.collection("rooms").doc(id).set({endedAt:Date.now(),speakers:[],open:false,spotlight:null},{merge:true}); }catch(e){}
+  const tb=document.getElementById("rTapSound"); if(tb) tb.remove(); Object.assign(ROOM,newRoomState()); }
 function roomSetMe(patch){ if(!ROOM.id) return; rref().collection("peers").doc(ROOM.me).set(patch,{merge:true}).catch(()=>{}); }
 // ---------- أزرار التحكم ----------
-function roomToggleMic(){ if(!ROOM.local) return; if(!ROOM.host&&!ROOM.mic&&!ROOM.canSpeak){ toast("ارفعي يدك لتأذن لكِ المعلمة بالتحدث"); return; } ROOM.mic=!ROOM.mic; ROOM.local.getAudioTracks().forEach(t=>t.enabled=ROOM.mic); roomSetMe({muted:!ROOM.mic}); if(ROOM.mic&&ROOM.hand) roomToggleHand(); roomRenderBar(); roomRender(); }
+function roomToggleMic(){ if(!ROOM.local) return; if(ROOM.noMic){ toast("المايك غير مسموح في المتصفح: اسمحي به من إعدادات المتصفح ثم أعيدي الدخول"); return; } if(!ROOM.host&&!ROOM.mic&&!ROOM.canSpeak){ toast("ارفعي يدك لتأذن لكِ المعلمة بالتحدث"); return; } ROOM.mic=!ROOM.mic; ROOM.local.getAudioTracks().forEach(t=>t.enabled=ROOM.mic); roomSetMe({muted:!ROOM.mic}); if(ROOM.mic&&ROOM.hand) roomToggleHand(); roomRenderBar(); roomRender(); }
 async function roomCamOn(silent){ try{ const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:360},facingMode:"user"}}); ROOM.camTrack=s.getVideoTracks()[0]; ROOM.cam=true; return true; }catch(e){ if(!silent) toast("تعذّر تشغيل الكاميرا"); return false; } }
 async function roomToggleCam(){ if(ROOM.cam){ ROOM.camTrack&&ROOM.camTrack.stop(); ROOM.camTrack=null; ROOM.cam=false; } else if(!(await roomCamOn())) return;
   if(ROOM.host) await roomHostVideo(); else { const P=ROOM.hostId&&ROOM.peers[ROOM.hostId]; const t=P&&P.pc&&P.pc.getTransceivers()[1]; if(t){ if(ROOM.camTrack&&t.direction!=="sendrecv"){ roomCallHost(ROOM.hostId); } else await t.sender.replaceTrack(ROOM.camTrack||null).catch(()=>{}); } }
@@ -2473,7 +2528,7 @@ function roomRender(){ const stage=$("#rStage"); if(!stage||!ROOM.id) return; co
     stage.innerHTML=`<div class="rgrid ${items.length>9?"dense":""}">${items.map(([id,n,o])=>roomTileHtml(id,n,o)).join("")}</div>`;
     items.forEach(([id])=>{ const t=stage.querySelector(`[data-tile="${id}"] video`); if(!t) return; t.srcObject=id==="me"?new MediaStream([ROOM.screenTrack||ROOM.camTrack]):ROOM.peers[id].streams.cam; });
     // تشغيل أصوات المتحدثات للمعلمة
-    const au=$("#rAudio"); const sp=speakerIds(); au.innerHTML=sp.map(id=>`<audio autoplay data-au="${id}"></audio>`).join(""); sp.forEach(id=>{ const a=au.querySelector(`[data-au="${id}"]`); if(a) a.srcObject=ROOM.peers[id].streams.mic; });
+    const au=$("#rAudio"); const sp=speakerIds(); roomSyncHostAudio(au,sp);
   } else { // الطالبة: المعلمة في المسرح + المثبّتة + صورتي
     const H=ROOM.hostId&&ROOM.peers[ROOM.hostId]; const hs=H&&H.streams||{}; const spotOn=ROOM.state.spotlight&&ROOM.state.spotlight!==ROOM.me&&hs.spot&&hs.spot.getVideoTracks()[0]&&!hs.spot.getVideoTracks()[0].muted; const hostCam=H&&H.info&&(H.info.cam||H.info.screen);
     stage.innerHTML=!H||!H.info||!H.info.name?`<div class="rwait"><div class="rav big">👩‍🏫</div><p><b>بانتظار دخول المعلمة…</b></p><p class="small muted">ستتصلين تلقائيًا عند دخولها.</p></div>`:
@@ -2481,7 +2536,7 @@ function roomRender(){ const stage=$("#rStage"); if(!stage||!ROOM.id) return; co
        <div class="rstrip">${spotOn?`<div class="rtile spot"><video id="rSpotV" autoplay playsinline muted></video><div class="rname">📌 ${esc((ROOM.peers[ROOM.state.spotlight]||{info:{}}).info.name||"مثبّتة")}</div></div>`:""}${ROOM.cam?`<div class="rtile"><video id="rMeV" autoplay playsinline muted></video><div class="rname">أنا</div></div>`:""}</div>
        ${(ROOM.state.speakers||[]).length||ROOM.state.open?`<div class="small muted" style="text-align:center;margin-top:6px">🎙️ ${ROOM.state.open?"النقاش مفتوح للجميع":"يتحدث الآن: "+ROOM.state.speakers.map(id=>id===ROOM.me?"أنتِ":esc(((ROOM.peers[id]||{}).info||{}).name||"طالبة")).join("، ")}</div>`:""}`;
     const v=$("#rHostV"); if(v) v.srcObject=hs.hostV; const sv=$("#rSpotV"); if(sv) sv.srcObject=hs.spot; const mv=$("#rMeV"); if(mv) mv.srcObject=new MediaStream([ROOM.camTrack]);
-    const au=$("#rAudio"); if(au&&!au.dataset.ready&&(hs.hostA||hs.mix)){ au.innerHTML=`<audio autoplay id="aHost"></audio><audio autoplay id="aMix"></audio>`; au.dataset.ready=1; } const a1=$("#aHost"), a2=$("#aMix"); if(a1&&hs.hostA&&a1.srcObject!==hs.hostA) a1.srcObject=hs.hostA; if(a2&&hs.mix&&a2.srcObject!==hs.mix) a2.srcObject=hs.mix;
+    const au=$("#rAudio"); if(au&&!au.dataset.ready&&(hs.hostA||hs.mix)){ au.innerHTML=`<audio autoplay playsinline id="aHost"></audio><audio autoplay playsinline id="aMix"></audio>`; au.dataset.ready=1; } const a1=$("#aHost"), a2=$("#aMix"); if(a1&&hs.hostA&&a1.srcObject!==hs.hostA){ a1.srcObject=hs.hostA; roomPlay(a1); } if(a2&&hs.mix&&a2.srcObject!==hs.mix){ a2.srcObject=hs.mix; roomPlay(a2); }
   }
   roomRenderPanel(); }
 function roomRenderBar(){ const bar=$("#roomBar"); if(!bar||!ROOM.id) return; const hands=Object.values(ROOM.peers).filter(P=>P.info&&P.info.hand).length;
@@ -2516,7 +2571,7 @@ VIEWS.room=async function(arg){
     <div id="roomPre" class="card stack" style="text-align:center"><p>${host?"أنتِ مديرة اللقاء: يتحدث الجميع حين تأذنين، وتستطيعين مشاركة الشاشة وتثبيت فيديو طالبة.":"تدخلين والمايك مكتوم. ارفعي يدك لتأذن لكِ المعلمة بالتحدث."}</p><div class="row" style="justify-content:center"><button class="btn lg" id="rJoinA">🎙️ دخول</button><button class="btn sec lg" id="rJoinV">📷 دخول مع الكاميرا</button></div><p class="small muted">يتسع اللقاء لنحو 30 طالبة. استخدمي سماعة لتجنّب الصدى.${host?" يُفضَّل للمعلمة اتصال إنترنت قوي (ألياف أو 5G) لأنها توزّع الصوت على الجميع.":""}</p></div>
     <div id="rPoll" hidden></div><div id="rBoard" class="rboard" hidden></div><div id="rStage" class="rstage" hidden></div><div id="rPanel" class="rpanel" hidden></div><div id="rAudio" hidden></div>
     <div class="rbar" id="roomBar" hidden></div></div>`;
-  const start=async(video)=>{ try{ $("#roomPre").innerHTML=`<p class="muted">جارٍ الدخول…</p>`; await roomJoin(roomId,title,{host:!!host,video}); if(o&&!host) markMeetAttendance(o); $("#roomPre").hidden=true; $("#rStage").hidden=false; $("#roomBar").hidden=false; roomRenderBar(); roomRender(); }
+  const start=async(video)=>{ try{ $("#roomPre").innerHTML=`<p class="muted">جارٍ الدخول…</p>`; await roomJoin(roomId,title,{host:!!host,video}); if(o&&!host) markMeetAttendance(o); if(host) meetSetLive({key:o?o.key:"",roomId,title:title||"",startedAt:Date.now()}); $("#roomPre").hidden=true; $("#rStage").hidden=false; $("#roomBar").hidden=false; roomRenderBar(); roomRender(); }
     catch(e){ console.warn(e); $("#roomPre").innerHTML=`<div class="note bad">${e&&e.name==="NotAllowedError"?"لم يُسمح بالمايك. اسمحي للموقع بالمايك من إعدادات المتصفح ثم أعيدي المحاولة.":e&&e.code==="permission-denied"?"غرفة اللقاءات تحتاج تفعيلًا في Firebase.":"تعذّر الدخول: "+esc(e.message||e)}</div><button class="btn sm" onclick="go('meetings')" style="margin-top:8px">رجوع</button>`; } };
   $("#rJoinA").onclick=()=>start(false); $("#rJoinV").onclick=()=>start(true);
 };
