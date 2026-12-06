@@ -1081,7 +1081,7 @@ VIEWS.home=function(){
     <button data-go="levels" style="--lc:var(--accent)"><span class="art">${ART.book}</span>دروس التجويد<span class="cnt">${cl<=4?`${doneN}/${ls.length} · المستوى ${cl}`:"مكتمل"}</span></button>
     <button data-go="practice" style="--lc:var(--pink)"><span class="art">${ART.mic}</span>تصحيح التلاوة<span class="cnt">بالتسجيل</span></button>
     <button data-go="hifz" style="--lc:var(--good)"><span class="art">${ART.hifz}</span>الحفظ<span class="cnt">${T?(T.progressText.split("·")[0].trim()):"الخطة"}</span></button>
-    <button data-go="taahod" style="--lc:var(--sky)"><span class="art emo">🎙️</span>تعاهد<span class="cnt">التسميع والمراجعة</span></button>
+    <button data-go="taahod" style="--lc:var(--sky)"><span class="art emo">🎙️</span>تعاهد<span class="cnt">${(ST.tasmeeLog||[]).length?"آخر درجة "+fmtGrade(ST.tasmeeLog[ST.tasmeeLog.length-1].grade)+"/"+ST.tasmeeLog[ST.tasmeeLog.length-1].full:"التسميع بالصوت"}</span></button>
     <button data-go="meetings" style="--lc:var(--sky)"><span class="art emo">🎥</span>لقاءات الحلقة<span class="cnt">مباشر وتسجيلات</span></button>
     <button data-go="mutoon" style="--lc:var(--gold)"><span class="art emo">📜</span>حفظ المتون<span class="cnt">التحفة · الجزرية · الشاطبية</span></button>
   </div>
@@ -1355,7 +1355,7 @@ VIEWS.more=function(){
   view.innerHTML=`<h1>المزيد</h1>
   ${typeof isAdmin==="function"&&isAdmin()?sec("الإشراف",[item("admin","🛡️","لوحة المشرفة","كل الحلقات والطالبات: الدرجات والتقدم والحضور","border-color:var(--gold)")]):""}
   ${T?sec("المتابعة",[item("meetings","🎥","لقاءات الحلقة","جدولة لقاءات مباشرة بالصوت والصورة وحضورها"),item("cloudteacher","👩‍🏫","طالباتي","تقدّم كل طالبة ومستواها وحضورها والاستماع لتسجيلاتها","border-color:var(--accent)"),item("homework","📝","الواجبات","إنشاء واجبات ونشرها وتصحيحها"),item("teachers","🏫","غرفة المعلمات","بطاقتك كما تراها الطالبات"),item("teacher","🎙️","قراءتي المرجعية","تسجيل الآيات والحروف لتقارن بها الطالبات")]):""}
-  ${sec("الحفظ والمنافسة",(T?[item("taahod","🎙️","تعاهد","التسميع والمراجعة والمتشابهات","border-color:var(--accent)")]:[item("taahod","🎙️","تعاهد","التسميع والمراجعة والمتشابهات"),item("mutoon","📜","حفظ المتون","تحفة الأطفال والجزرية والشاطبية: قراءة واستماع"),item("report","📄","تقريري الشهري","ملخص شهرك للمشاركة مع المعلمة أو الأهل")]).concat([item("contest","🏆","مسابقة رياحين","لوحة شرف شهرية على مستوى رياحين كلها","border-color:var(--gold)")]))}
+  ${sec("الحفظ والمنافسة",(T?[item("errboard","📊","أخطاء الحلقة","أكثر المواضع التي تخطئ فيها الطالبات في تعاهد ومن تحتاج متابعة","border-color:var(--accent)")]:[item("taahod","🎙️","تعاهد","التسميع بالصوت، وتُحفظ درجاتك تلقائيًّا"),item("weak","🎯","المراجعة الذكية","المواضع التي أخطأتِ فيها في تعاهد"),item("mutoon","📜","حفظ المتون","تحفة الأطفال والجزرية والشاطبية: قراءة واستماع"),item("report","📄","تقريري الشهري","ملخص شهرك للمشاركة مع المعلمة أو الأهل")]).concat([item("contest","🏆","مسابقة رياحين","لوحة شرف شهرية على مستوى رياحين كلها","border-color:var(--gold)")]))}
   ${sec("التعلّم",[item("practice","🎤","تصحيح التلاوة","سجّلي أي آيات وقارنيها بالقارئ"),item("makharij","👄","مخارج الحروف","تدريب الحروف الـ29 مع المقارنة"),item("games","🎮","ألعاب التجويد","ست ألعاب سريعة بالأمثلة القرآنية"),item("assistant","💬","المساعد الذكي","اسألي عن أي حكم أو عن درسك"),item("myrecs","🎧","تسجيلاتي","تسجيلاتك الخاصة من اللقاءات، لا يسمعها غيرك")].concat(T?[]:[item("homework","📝","الواجبات","واجباتك اليومية وواجبات الدروس"),item("meetings","🎥","لقاءات الحلقة","مواعيد اللقاءات المباشرة وزر الانضمام"),item("halaqa","👭","حلقتي",ST.ownCircle?"حلقتك التي أنشأتِها وعضواتها":"معلمتي وزميلاتي ونتائجهن، أو أنشئي حلقتك")].concat(ST.ownCircle?[item("cloudteacher","🧭","إدارة حلقتي","تقدّم العضوات وتسجيلاتهن ونقاطهن")]:[],[item("teachers","🏫","غرفة المعلمات",ST.teacherEmail?"معلمتك: "+esc(ST.teacherName):"اختاري معلمتك وانضمّي إليها"),item("rewards","🏆","نقاطي وجوائزي","النقاط والرتب والجوائز والشهادات التحفيزية"),item("progress","📈","تقدّمي والشهادات","الشارات والحضور وشهادات المستويات")])))}
   ${sec("الحساب",[item("account","👤","الحساب",cloudOn()?"متصل: "+esc(CLOUD.user.email||ST.fullName):"تسجيل الدخول والمزامنة"),item("settings","⚙️","الإعدادات",T?"بطاقتك وتوقيعك والقارئ المرجعي":"بياناتك والقارئ المرجعي والنسخ الاحتياطي"),item("guide","📘","دليل الاستخدام","شرح مبسّط لكل أقسام الموقع خطوة بخطوة"),item("about","ℹ️","عن التطبيق","المصدر العلمي وحدود التصحيح الآلي")])}
   <a class="card stack" style="text-align:right;cursor:pointer;text-decoration:none;color:inherit;margin-top:12px;display:block" href="https://github.com/maryamalshnini-hash/rayaheen/releases/download/latest/rayaheen.apk" target="_blank" rel="noopener"><h3>📱 تحميل تطبيق أندرويد (APK)</h3><p class="small muted">لآيفون: افتحي الموقع في Safari ← مشاركة ← إضافة إلى الشاشة الرئيسية.</p></a>`;
@@ -1614,13 +1614,18 @@ VIEWS.hifz=async function(arg){
     sb.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ const k=b.dataset.c; cnt[k]=Math.max(0,(cnt[k]||0)+(+b.dataset.v)); H.counters[ck]=cnt; save(); $("#c_"+k).textContent=cnt[k]; });
     $("#toggleTxt").onclick=()=>{ const x=$("#txt"); x.hidden=!x.hidden; const h=$("#txtHidden"); if(h)h.hidden=!x.hidden; $("#toggleTxt").textContent=x.hidden?"إظهار النص":"إخفاء النص"; };
     const hzLabel=`${t.title} ${chunkLabel(c)}`; const hzHint=chunkLabel(c);
-    $("#hzTas").innerHTML=`<h3>🎙️ التسميع في تعاهد</h3><p class="small muted">افتحي تعاهد وسمّعي ${esc(hzHint)}، ثم ارجعي واعتمدي المهمة.</p><div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button class="btn" id="hzTaahod">🎙️ فتح تعاهد</button><button class="btn sec" id="hzMark">✓ سمّعتُ، اعتماد المهمة</button></div>`;
-    $("#hzTaahod").onclick=()=>openTaahod(hzHint);
-    $("#hzMark").onclick=async()=>{ $("#hzMark").disabled=true;
-      H.log.push({date:Date.now(),type,key:t.key,k:c.k,s:c.s,a1:c.a1,a2:c.a2,score:null,wordPct:null,day:H.plan.mode==="nahya"?H.day:null});
-      if(H.plan.mode==="nahya"){ H.dayDone[H.day]=H.dayDone[H.day]||{}; H.dayDone[H.day][t.key]={score:null,date:Date.now()}; } else if(type==="new"&&!H.memorized.includes(c.k)) H.memorized.push(c.k);
+    $("#hzTas").innerHTML=`<h3>🎙️ التسميع في تعاهد</h3><p class="small muted">افتحي تعاهد فيفتح على ${esc(hzHint)}. إذا أتممتِ التسميع بنسبة القبول (${H.plan.passPct||80}٪) اعتُمدت المهمة بدرجتها تلقائيًّا.</p><div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button class="btn" id="hzTaahod">🎙️ فتح تعاهد</button><button class="btn sec" id="hzMark">اعتماد دون درجة</button></div>`;
+    const hzDone=(score,grade,full,att)=>{
+      H.log.push({date:Date.now(),type,key:t.key,k:c.k,s:c.s,a1:c.a1,a2:c.a2,score,wordPct:score,grade:grade??null,full:full??null,day:H.plan.mode==="nahya"?H.day:null});
+      if(H.plan.mode==="nahya"){ H.dayDone[H.day]=H.dayDone[H.day]||{}; H.dayDone[H.day][t.key]={score,grade:grade??null,date:Date.now()}; } else if(type==="new"&&!H.memorized.includes(c.k)) H.memorized.push(c.k);
       save(); try{ CLOUD.logHifz(H.log[H.log.length-1]); }catch(e){} PTS.add(PTS.rules.hifz,"مهمة حفظ","hz:"+new Date().toDateString()+":"+t.key);
-      toast("اعتُمدت المهمة: "+hzLabel); go("hifz",{tab:"today"}); };
+      if(att&&cloudOn()) CLOUD.db.collection("submissions").add({kind:"hifz",hwId:null,hwTitle:att.label,studentUid:CLOUD.user.uid,studentName:ST.fullName||ST.name,halaqa:ST.halaqa||"",teacherName:ST.teacherName||"",audioUrl:null,autoScore:score,wordPct:score,acoustic:null,notes:att.notes||[],s:c.s,a1:c.a1,a2:c.a2,date:Date.now(),grade:null,feedback:"",src:"taahod"}).catch(()=>{}); };
+    $("#hzTaahod").onclick=()=>openTaahod(hzHint,{s:c.s,a1:c.a1,a2:c.a2,onResult:(m,{grade,full,att})=>{
+      if(m.s!==c.s||m.a1>c.a1||m.a2<c.a2){ toast("حُفظت الدرجة، لكن المقطع غير مقطع المهمة فلم تُعتمد"); return; }
+      const need=H.plan.passPct||80; if(m.acc<need){ toast(`الدرجة ${m.acc}٪ أقل من نسبة القبول ${need}٪؛ أعيدي التسميع`); return; }
+      if(H.plan.mode==="nahya"?(H.dayDone[H.day]||{})[t.key]:false) return;
+      hzDone(m.acc,grade,full,att); toast(`✓ اعتُمدت المهمة بدرجة ${m.acc}٪`); go("hifz",{tab:"today"}); }});
+    $("#hzMark").onclick=()=>{ $("#hzMark").disabled=true; hzDone(null); toast("اعتُمدت المهمة: "+hzLabel); go("hifz",{tab:"today"}); };
   }
   function renderLog(box){
     const T=todayTasks(); const log=H.log.slice().reverse(); const days=new Set(H.log.map(l=>new Date(l.date).toDateString()));
@@ -2168,7 +2173,7 @@ VIEWS.letteraudio=async function(){
 const GUIDE=[
  ["١. البداية",`<ol><li>افتحي الموقع من <b>Chrome</b> أو <b>Safari</b>، لا من متصفح واتساب أو تيليجرام.</li><li>اضغطي «تسجيل الدخول باستخدام Google»، أو اكتبي بريدك وكلمة مرور ثم «إنشاء حساب جديد».</li><li>أكملي بياناتك: طالبة أو معلمة، الاسم الرباعي، الجوال، المدينة، اسم الحلقة والأستاذة، والمسار.</li><li>اضغطي «حفظ والبدء».</li></ol><p><b>تثبيته على الجوال:</b> آيفون: Safari ← مشاركة ← «إضافة إلى الشاشة الرئيسية». أندرويد: المزيد ← «تحميل تطبيق أندرويد»، أو قائمة Chrome ← «تثبيت التطبيق».</p>`],
  ["٢. التنقل في الموقع",`<ul><li><b>الرئيسية:</b> تقدّمك ونقاطك و<b>مهامك اليوم</b> واختصارات الأقسام.</li><li><b>الحفظ:</b> مهام الحفظ والمراجعة والخطة والسجل.</li><li><b>الاستماع:</b> القرآن بصوت الشيخ إبراهيم الأخضر مع التكرار والتسريع.</li><li><b>التجويد:</b> المستويات والدروس والاختبارات ومخارج الحروف.</li><li><b>المزيد:</b> تصحيح التلاوة، الألعاب، الواجبات، حلقتي، غرفة المعلمات، النقاط، الإعدادات.</li></ul><p>أنجزي كل «مهام اليوم» ليُحسب يومك منجزًا. والزر الوردي يفتح المساعد الذكي، والزر السماوي فوقه يفتح هذا الدليل.</p>`],
- ["🎙️ تعاهد (التسميع)",`<ol><li>من الرئيسية اضغطي «تعاهد»، فيفتح داخل رياحين.</li><li>اختاري السورة والآيات واضغطي «ابدأ التسميع»، واسمحي للمتصفح بالمايك.</li><li>في مهام الحفظ: اضغطي «فتح تعاهد» وسمّعي المقطع، ثم «سمّعتُ، اعتماد المهمة».</li><li>للخروج من تعاهد اضغطي «→ رياحين» أعلى الشاشة.</li></ol>`],
+ ["🎙️ تعاهد (التسميع)",`<ol><li>من الرئيسية اضغطي «تعاهد»، فيفتح داخل رياحين.</li><li>اختاري السورة والآيات واضغطي «ابدأ التسميع»، واسمحي للمتصفح بالمايك.</li><li>عند إتمام التسميع تُرسل درجتك إلى حسابك تلقائيًّا، وتظهر في «تعاهد» وفي تقريرك الشهري وعند معلمتك.</li><li>في مهام الحفظ: اضغطي «فتح تعاهد» فيفتح على مقطع المهمة، وإذا بلغتِ نسبة القبول اعتُمدت المهمة بدرجتها تلقائيًّا.</li><li>المواضع التي تخطئين فيها تظهر في «المراجعة الذكية»؛ اضغطي أيّها لتسمّعيه.</li><li>للخروج من تعاهد اضغطي «→ رياحين» أعلى الشاشة.</li></ol>`],
  ["🎧 تسجيلي الخاص في اللقاء",`<ol><li>داخل لقاء الحلقة اضغطي زر «🎙️ تسجيلي» فيبدأ تسجيل صوتك من المايك، حتى لو كان مايكك مكتومًا في اللقاء.</li><li>اضغطيه مرة ثانية للإيقاف، أو اخرجي من اللقاء فيتوقف ويُحفظ تلقائيًا (الحد ٩٠ دقيقة).</li><li>تجدين تسجيلاتك في «المزيد ← تسجيلاتي»: استماع وتنزيل وحذف.</li><li>التسجيل خاص بك: لا تسمعه المعلمة ولا المشرفة ولا أي أحد غيرك.</li></ol>`],
  ["📜 حفظ المتون",`<ol><li>من الرئيسية اضغطي «حفظ المتون»، واختاري: تحفة الأطفال، أو المقدمة الجزرية، أو الشاطبية كاملة.</li><li>اختاري الأبيات (أو اضغطي على باب)، ثم «📖 قراءة وحفظ» لتكرار الأبيات حتى تحفظيها.</li><li>اضغطي «🎙️ تسميع»: البيت مخفي ويظهر مع قراءتك، والدرجة من 10 بخصم نصف درجة لكل خطأ.</li><li>كل بيت تسمّعينه بدرجة 7 فأكثر يُحسب محفوظًا، ويظهر تقدّمك في كل متن.</li></ol>`],
  ["📄 التقرير الشهري، 📊 أخطاء الحلقة، 🏆 المسابقة",`<ul><li><b>التقرير الشهري:</b> من «المزيد» ← «تقريري الشهري» (وللمعلمة من صفحة الطالبة ← «📄 التقرير»): الحضور واللقاءات والتسميع ومتوسط الدرجات والأخطاء والمحفوظ، مع زر مشاركة (واتساب) وطباعة PDF.</li><li><b>أخطاء الحلقة (للمعلمة):</b> أكثر أنواع الأخطاء، والمواضع التي يخطئ فيها أكثر من طالبة، ومن تحتاج متابعة.</li><li><b>مسابقة رياحين:</b> لوحة شرف شهرية بنقاط الشهر على مستوى رياحين كلها وأفضل الحلقات، وللثلاث الأوائل شهادة بعد انتهاء الشهر.</li></ul>`],
@@ -2233,15 +2238,42 @@ VIEWS.admin=async function(){
 
 
 // ===== تعاهد: التسميع والمراجعة (بديل التسميع السابق) — يُفتح داخل رياحين من مجلد taahod/ =====
-function closeTaahod(){ const o=document.getElementById("taahodOv"); if(!o) return; const f=o.querySelector("iframe"); if(f) f.src="about:blank"; o.remove(); document.documentElement.style.overflow=""; }
-function openTaahod(hint){ closeTaahod(); const o=document.createElement("div"); o.id="taahodOv";
+let TAAHOD_CTX=null;
+function closeTaahod(){ TAAHOD_CTX=null; const o=document.getElementById("taahodOv"); if(!o) return; const f=o.querySelector("iframe"); if(f) f.src="about:blank"; o.remove(); document.documentElement.style.overflow=""; }
+// ctx: {s,a1,a2,onResult} لفتح تعاهد على مقطع، واستقبال درجة تسميعه
+function openTaahod(hint,ctx){ closeTaahod(); TAAHOD_CTX=ctx||null; const o=document.createElement("div"); o.id="taahodOv";
+  const q=ctx&&ctx.s?`?s=${ctx.s}&a1=${ctx.a1||1}&a2=${ctx.a2||0}`:"";
   o.style.cssText="position:fixed;inset:0;z-index:9990;background:var(--bg,#fff);display:flex;flex-direction:column";
-  o.innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;border-bottom:1px solid var(--line,#ddd)"><button class="btn sec sm" id="taahodX">→ رياحين</button><b>تعاهد</b>${hint?`<span class="small muted" style="margin-inline-start:auto">سمّعي: ${esc(hint)}</span>`:""}</div><iframe src="taahod/index.html" title="تعاهد" allow="microphone; autoplay; screen-wake-lock; clipboard-write; fullscreen" style="flex:1;width:100%;border:0"></iframe>`;
+  o.innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;border-bottom:1px solid var(--line,#ddd)"><button class="btn sec sm" id="taahodX">→ رياحين</button><b>تعاهد</b><span class="small muted" style="margin-inline-start:auto">${hint?"سمّعي: "+esc(hint):"تُحفظ درجاتك في حسابك تلقائيًّا"}</span></div><iframe src="taahod/index.html${q}" title="تعاهد" allow="microphone; autoplay; screen-wake-lock; clipboard-write; fullscreen" style="flex:1;width:100%;border:0"></iframe>`;
   document.body.appendChild(o); document.documentElement.style.overflow="hidden";
-  o.querySelector("#taahodX").onclick=()=>{ closeTaahod(); if(route==="taahod") go("home"); }; }
-VIEWS.taahod=function(){
-  view.innerHTML=`<div class="row between"><button class="btn sec sm" id="back">→ رجوع</button></div><div class="hero"><div><div class="eyebrow">التسميع والمراجعة</div><h1>تعاهد</h1><p class="small muted">حفظ وتسميع بالصوت، وقراءة واختبار، ومتشابهات، بخط مصحف المدينة.</p></div></div><div class="card"><button class="btn lg" id="taOpen">🎙️ فتح تعاهد</button><p class="small muted" style="margin-top:8px">التسميع بالصوت يعمل في Chrome على أندرويد وفي Safari على الآيفون؛ اسمحي للموقع بالمايك عند أول تسميع.</p></div>`;
-  $("#back").onclick=()=>history.length>1?history.back():go("home"); $("#taOpen").onclick=()=>openTaahod(); openTaahod(); };
+  o.querySelector("#taahodX").onclick=()=>{ closeTaahod(); if(route==="taahod") VIEWS.taahod({noOpen:true}); }; }
+// نتيجة تسميع من تعاهد ← سجل التسميع في حساب الطالبة (يظهر للمعلمة في التقرير والمتابعة)
+function taahodResult(m){ if(!m||m.type!=="result") return;
+  if(m.nazar){ toast("تمت القراءة نظرًا، بارك الله فيك"); return; }
+  const full=tasmeeFull(), step=tasmeeStep(); const grade=Math.round((m.acc/100*full)/step)*step;
+  const forgot=m.forgot||[], fixed=m.fixed||[]; const counts={"حفظ":forgot.length+fixed.length,"حرف":0,"حركة":0};
+  const sn=x=>SURAH_NAMES[x-1]||x; const label=m.s===m.s2?`${sn(m.s)} ${m.a1}–${m.a2}`:`${sn(m.s)} ${m.a1} – ${sn(m.s2)} ${m.a2}`;
+  const att={id:Date.now(),label:`تسميع ${label}: ${fmtGrade(grade)}/${full}`,score:m.acc,wordPct:m.acc,grade,full,counts,
+    notes:forgot.map(e=>`نسيتها: «${e.w}» ${sn(e.s)} ${e.a}`).concat(fixed.map(e=>`استدركتها: «${e.w}» ${sn(e.s)} ${e.a}`)).slice(0,20),date:Date.now(),s:m.s,a1:m.a1,a2:m.a2,src:"taahod"};
+  ST.attempts=ST.attempts||[]; ST.attempts.push(att);
+  ST.tasmeeLog=ST.tasmeeLog||[]; ST.tasmeeLog.push({date:att.date,label,s:m.s,a1:m.a1,a2:m.a2,s2:m.s2,grade,full,counts,acc:m.acc,complete:true,src:"taahod"}); if(ST.tasmeeLog.length>200) ST.tasmeeLog.splice(0,ST.tasmeeLog.length-200);
+  // المواضع الضعيفة: كل آية فيها خطأ تُضاف، وتُحذف بعد تسميعها سليمة مرتين
+  ST.weak=ST.weak||{}; const errBy={}; forgot.concat(fixed).forEach(e=>{ const k=`q:${e.s}:${e.a}`; errBy[k]=(errBy[k]||0)+1; });
+  if(m.s===m.s2) for(let a=m.a1;a<=m.a2;a++){ const k=`q:${m.s}:${a}`; const W=ST.weak[k]; if(errBy[k]){ ST.weak[k]={k,label:weakLabel(k),errs:(W?W.errs:0)+errBy[k],clean:0,last:Date.now()}; delete errBy[k]; } else if(W){ W.clean=(W.clean||0)+1; W.last=Date.now(); if(W.clean>=2) delete ST.weak[k]; } }
+  Object.keys(errBy).forEach(k=>{ const W=ST.weak[k]; ST.weak[k]={k,label:weakLabel(k),errs:(W?W.errs:0)+errBy[k],clean:0,last:Date.now()}; });
+  PTS.add(PTS.rules.tasmee,"تسميع في تعاهد","tsm:"+new Date().toDateString()+":"+m.s+":"+m.a1+":"+m.a2); if(grade===full) PTS.add(5,"تسميع بلا خطأ","tsm0:"+new Date().toDateString()+":"+m.s+":"+m.a1);
+  flushSave();
+  toast(`حُفظت درجة التسميع ${fmtGrade(grade)}/${full} في حسابك`);
+  try{ if(TAAHOD_CTX&&TAAHOD_CTX.onResult) TAAHOD_CTX.onResult(m,{grade,full,att}); }catch(e){ console.warn(e); }
+  if(route==="taahod"&&!document.getElementById("taahodOv")) VIEWS.taahod(); }
+window.addEventListener("message",e=>{ if(e.origin!==location.origin||!e.data||e.data.src!=="taahod") return; const f=document.querySelector("#taahodOv iframe"); if(!f||e.source!==f.contentWindow) return; taahodResult(e.data); });
+VIEWS.taahod=function(arg){ const auto=!(arg&&arg.noOpen); const L=(ST.tasmeeLog||[]).slice(-8).reverse(); const T=tasmeeStats(30);
+  view.innerHTML=`<div class="row between"><button class="btn sec sm" id="back">→ رجوع</button></div><div class="hero"><div><div class="eyebrow">التسميع والمراجعة</div><h1>تعاهد</h1><p class="small muted">سمّعي بالصوت في تعاهد، وتُحفظ درجتك في حسابك تلقائيًّا وتراها معلمتك.</p></div></div>
+  <div class="card"><button class="btn lg" id="taOpen">🎙️ فتح تعاهد</button><p class="small muted" style="margin-top:8px">التسميع بالصوت يعمل في Chrome على أندرويد وفي Safari على الآيفون؛ اسمحي للموقع بالمايك عند أول تسميع.</p></div>
+  ${T.n?`<div class="tiles"><div class="tile"><b>${T.n}</b><span>تسميعًا في 30 يومًا</span></div><div class="tile ${T.avg>=9?"good":T.avg>=7?"":"bad"}"><b>${T.avg}</b><span>متوسط الدرجة من 10</span></div><div class="tile"><b>${T.counts["حفظ"]}</b><span>موضع نسيان</span></div></div>`:""}
+  ${weakCardHtml(5)}
+  <div class="card"><h3>آخر درجاتك</h3>${L.length?`<div class="stack small" style="margin-top:6px">${L.map(l=>`<div class="row between"><span>${esc(l.label)}${l.src==="taahod"?"":" <span class='muted'>(قديم)</span>"}</span><span class="pill ${l.grade/l.full>=0.7?"good":"warn"}">${fmtGrade(l.grade)}/${l.full}</span></div>`).join("")}</div>`:`<p class="small muted">لا درجات بعد. أتمّي تسميع مقطع في تعاهد فتظهر درجته هنا.</p>`}</div>`;
+  $("#back").onclick=()=>history.length>1?history.back():go("home"); $("#taOpen").onclick=()=>openTaahod(); wireWeak(view); if(auto&&!L.length) openTaahod(); };
 window.addEventListener("hashchange",()=>{ if(location.hash.replace("#","")!=="taahod") closeTaahod(); });
 
 // ===== تنبيه الطالبات عند بدء لقاء الحلقة وقبله بعشر دقائق =====
@@ -2681,10 +2713,10 @@ function wireKhatma(){ const b=$("#kmAdd"); if(!b) return; b.onclick=()=>{ const
 
 // ---------- المراجعة الذكية ----------
 function weakList(){ return Object.values(ST.weak||{}).sort((a,b)=>b.errs-a.errs||a.last-b.last); }
-function weakCardHtml(max=5){ return ""; const L=weakList(); if(!L.length) return ""; return `<div class="card weakc"><div class="row between"><h3>🎯 مواضع تحتاج مراجعة</h3><span class="pill warn">${L.length}</span></div>
-  <p class="small muted">مواضع أخطأتِ فيها في التسميع؛ تختفي بعد تسميعها مرتين بلا خطأ.</p><div class="stack" style="margin-top:6px">${L.slice(0,max).map(w=>`<button class="lesson-item" data-weak="${esc(w.k)}"><span class="mark">${w.errs}</span><span class="t"><b>${esc(w.label)}</b><span class="small muted">${w.clean?"سُمّعت سليمة مرة · بقيت مرة":"آخر خطأ "+fmtDate(w.last)}</span></span></button>`).join("")}</div>
+function weakCardHtml(max=5){ const L=weakList(); if(!L.length) return ""; return `<div class="card weakc"><div class="row between"><h3>🎯 مواضع تحتاج مراجعة</h3><span class="pill warn">${L.length}</span></div>
+  <p class="small muted">مواضع أخطأتِ فيها في تعاهد؛ اضغطي أيّها لتسمّعيه، ويختفي بعد تسميعه مرتين بلا خطأ.</p><div class="stack" style="margin-top:6px">${L.slice(0,max).map(w=>`<button class="lesson-item" data-weak="${esc(w.k)}"><span class="mark">${w.errs}</span><span class="t"><b>${esc(w.label)}</b><span class="small muted">${w.clean?"سُمّعت سليمة مرة · بقيت مرة":"آخر خطأ "+fmtDate(w.last)}</span></span></button>`).join("")}</div>
   ${L.length>max?`<button class="btn sec sm" data-go="weak" style="margin-top:8px">عرض الكل (${L.length})</button>`:""}</div>`; }
-function wireWeak(root){ (root||view).querySelectorAll("[data-weak]").forEach(b=>b.onclick=()=>{ const p=b.dataset.weak.split(":"); if(p[0]==="q") go("tasmee",{s:+p[1],a1:+p[2],a2:+p[2]}); else go("mutoon",{id:p[1],from:+p[2],to:+p[2],start:true}); }); (root||view).querySelectorAll("[data-go]").forEach(b=>{ if(!b.onclick) b.onclick=()=>go(b.dataset.go); }); }
+function wireWeak(root){ (root||view).querySelectorAll("[data-weak]").forEach(b=>b.onclick=()=>{ const p=b.dataset.weak.split(":"); if(p[0]==="q") openTaahod(weakLabel(b.dataset.weak),{s:+p[1],a1:+p[2],a2:+p[2]}); else go("mutoon",{id:p[1],from:+p[2],to:+p[2],start:true}); }); (root||view).querySelectorAll("[data-go]").forEach(b=>{ if(!b.onclick) b.onclick=()=>go(b.dataset.go); }); }
 VIEWS.weak=function(){ const L=weakList(); view.innerHTML=`<div class="row between"><button class="btn sec sm" id="back">→ رجوع</button></div><h1>المراجعة الذكية</h1>
   ${L.length?weakCardHtml(200):`<div class="card"><p class="muted">لا مواضع ضعيفة الآن — أحسنتِ! كل خطأ في التسميع يُضاف هنا تلقائيًا.</p></div>`}`;
   $("#back").onclick=()=>history.length>1?history.back():go("home"); wireWeak(); };
@@ -2886,5 +2918,5 @@ function wireAdminRoles(users,teachers){ const me=CLOUD.user.email; const ref=CL
 
 
 // التسميع السابق ومراجعته وأخطاؤه صارت في تعاهد
-VIEWS.tasmee=VIEWS.weak=VIEWS.livetasmee=VIEWS.errboard=VIEWS.taahod;
+VIEWS.tasmee=VIEWS.livetasmee=VIEWS.taahod;
 </script><script>window.addEventListener("unhandledrejection",e=>{ const m=String(e.reason&&e.reason.message||""); if(e.reason instanceof TypeError&&/of null/.test(m)) e.preventDefault(); });</script><script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script></body></html>
