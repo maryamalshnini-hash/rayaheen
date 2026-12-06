@@ -20,7 +20,8 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p app/www
-          cp index.html manifest.webmanifest sw.js icon-*.png app/www/
+          cp index.html data.js manifest.webmanifest sw.js icon-*.png app/www/
+          cp -r letters taahod app/www/
       - name: Install Capacitor and sync
         working-directory: app
         run: |
