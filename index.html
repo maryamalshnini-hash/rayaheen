@@ -332,7 +332,7 @@ body.inroom .tabs{display:none}
 .hstats{display:flex;flex-direction:column;gap:6px}.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.chip.gold{background:linear-gradient(135deg,#ffe27a,var(--gold));border:0;color:#3d2c00}
 @media (min-width:700px){.hstats{flex-direction:row}}
 /* ===== لوحات الألوان ===== */
-:root[data-theme="light"][data-pal="emerald"]{--bg:#f6f7f2;--surface:#fff;--surface2:#eef3ea;--line:#e1e8da;--fg:#1d2925;--muted:#65736c;--accent:#0f7b63;--accent2:#1fa184;--accent-deep:#0a5a49;--accent-soft:#e0f1ea;--accent-glow:rgba(15,123,99,.25);--gold:#c79a2c;--gold-soft:#f8efd6;--hl:#c79a2c;--pink:#d9779a;--sky:#2f8fb5;--hdr1:#0a4f41;--hdr2:#0f6b56;--hdr3:#14806a;--hero:linear-gradient(135deg,#e6f2ec,#fbf6e6);--fabg:linear-gradient(135deg,#c79a2c,#e3bb55);--shadow:0 1px 2px rgba(20,60,45,.05),0 6px 18px rgba(20,60,45,.07)}
+:root[data-theme="light"][data-pal="emerald"]{--bg:#f6f7f2;--surface:#fff;--surface2:#eef3ea;--line:#e1e8da;--fg:#1d2925;--muted:#56625c;--accent:#0f7b63;--accent2:#1fa184;--accent-deep:#0a5a49;--accent-soft:#e0f1ea;--accent-glow:rgba(15,123,99,.25);--gold:#c79a2c;--gold-soft:#f8efd6;--hl:#c79a2c;--pink:#d9779a;--sky:#2f8fb5;--hdr1:#0a4f41;--hdr2:#0f6b56;--hdr3:#14806a;--hero:linear-gradient(135deg,#e6f2ec,#fbf6e6);--fabg:linear-gradient(135deg,#c79a2c,#e3bb55);--shadow:0 1px 2px rgba(20,60,45,.05),0 6px 18px rgba(20,60,45,.07)}
 :root[data-theme="light"][data-pal="lilac"]{--bg:#faf8fd;--surface:#fff;--surface2:#f2edfa;--line:#e7def5;--fg:#2a2338;--muted:#716a80;--accent:#6c4ab6;--accent2:#9271d6;--accent-deep:#4f3290;--accent-soft:#ece5fa;--accent-glow:rgba(108,74,182,.25);--gold:#e0a43a;--gold-soft:#fbf0db;--hl:#e07aa6;--pink:#e07aa6;--sky:#5f8fe0;--hdr1:#4f3290;--hdr2:#6c4ab6;--hdr3:#b06bb8;--hero:linear-gradient(135deg,#efe9fb,#fdf0f6);--fabg:linear-gradient(135deg,#e07aa6,#f0a3c3);--shadow:0 1px 2px rgba(60,30,110,.05),0 6px 18px rgba(60,30,110,.08)}
 :root[data-theme="light"][data-pal="navy"]{--bg:#f8f6f1;--surface:#fff;--surface2:#f1ede3;--line:#e6e0d2;--fg:#1e2633;--muted:#6b7280;--accent:#1f4e79;--accent2:#2f6aa0;--accent-deep:#163a5b;--accent-soft:#e3ecf5;--accent-glow:rgba(31,78,121,.25);--gold:#c88d2e;--gold-soft:#f7ecd8;--hl:#c88d2e;--pink:#c9737f;--sky:#3b82b8;--hdr1:#132f4c;--hdr2:#1f4e79;--hdr3:#2a5f8f;--hero:linear-gradient(135deg,#e7eef6,#f8f1e3);--fabg:linear-gradient(135deg,#c88d2e,#e0ad57);--shadow:0 1px 2px rgba(20,35,60,.05),0 6px 18px rgba(20,35,60,.08)}
 :root[data-theme="light"][data-pal="rose"]{--bg:#fdf8f8;--surface:#fff;--surface2:#fbefef;--line:#f3e0e0;--fg:#33232a;--muted:#7a6a70;--accent:#b5476b;--accent2:#d06a8b;--accent-deep:#8c3050;--accent-soft:#f9e4eb;--accent-glow:rgba(181,71,107,.25);--gold:#d39b3a;--gold-soft:#faf0dc;--hl:#d39b3a;--pink:#d06a8b;--sky:#4f93b8;--hdr1:#8c3050;--hdr2:#b5476b;--hdr3:#d0787f;--hero:linear-gradient(135deg,#fbe9ef,#fdf4e3);--fabg:linear-gradient(135deg,#d39b3a,#e8b960);--shadow:0 1px 2px rgba(90,30,50,.05),0 6px 18px rgba(90,30,50,.08)}
@@ -386,6 +386,23 @@ body.scrolling .fab{opacity:.25;transform:scale(.85)}
 @media print{ body.printing-report .top,body.printing-report .tabs,body.printing-report .fab,body.printing-report #view>.row{display:none!important} body.printing-report main{padding:0!important} }
 .reqrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.reqrow:last-child{border-bottom:0}
 .danger-zone{border-color:#e7a5a5;background:linear-gradient(0deg,#fff6f6,var(--surface))}
+
+/* ===== تحسينات الوضوح والتصميم (ديسمبر 2026) ===== */
+/* تباين أوضح للنصوص الذهبية والتحذيرية في الوضع الفاتح */
+[data-theme="light"] .pill.gold{color:#7a5a0c}
+[data-theme="light"] .pill.warn{color:#8a5600}
+[data-theme="light"] .ring>div{color:#8a6410}
+[data-theme="light"] .ayah-num{color:#8a6410}
+[data-theme="light"] .pill:not(.good):not(.bad):not(.warn):not(.gold):not(.acc):not(.info){color:#55615b}
+/* الجوائز غير المحققة: تبقى مقروءة، ويخفت رمزها فقط */
+.badge.off{opacity:1;filter:none;background:var(--surface2)}
+.badge.off .ic{opacity:.45;filter:grayscale(1)}
+/* أزرار الاختيار أكبر وأسهل لمسًا */
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+/* مسافة أسفل الصفحة على الحاسوب حتى لا تغطي الأزرار العائمة آخر المحتوى */
+@media (min-width:1000px){ main{padding-bottom:120px} }
+/* حركة أهدأ لمن يفضّل تقليل الحركة */
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important} }
 </style>
 </head><body><div class="app">
   <header class="top">

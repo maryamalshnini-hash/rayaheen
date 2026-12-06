@@ -46,5 +46,13 @@ rep("addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(
 # 5) العنوان
 rep("<title>تعاهُد — حفظ وتسميع وقراءة ومتشابهات بخط المصحف</title>", "<title>تعاهُد · نسخة رياحين</title>")
 
+
+# 6) تحسينات صغيرة في الوصول والعرض (تُطبَّق على نسخة رياحين)
+for old,new in [('<select id="cmpJ" style="margin-top:6px">','<select id="cmpJ" aria-label="الجزء" style="margin-top:6px">'),
+                ('<select id="cmpS" style="margin-top:6px">','<select id="cmpS" aria-label="السورة" style="margin-top:6px">')]:
+    if s.count(old)==1: s=s.replace(old,new)
+if "/*ryh-css*/" not in s:
+    s=s.replace("</head>","<style>/*ryh-css*/html,body{overflow-x:clip}</style>\n</head>",1)
+
 open(p, "w", encoding="utf-8").write(s)
 print("ok")

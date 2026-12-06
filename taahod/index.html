@@ -554,6 +554,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
 :root.fullq .fabs{display:none!important}
 :root[data-lay=balls] .mchip{left:auto;right:14px}
 </style>
+<style>/*ryh-css*/html,body{overflow-x:clip}</style>
 </head>
 <body>
 <button class="skipb" id="skipBlind">لمستخدمي قارئ الشاشة: اضغط هنا لتفعيل وضع المكفوفين، ثم اضغط علامة الاستفهام لسماع الاختصارات</button>
@@ -913,7 +914,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  <div data-cp="new">
   <div class="fbq"><label>المتسابقون <small class="note">(اسم واحد إن كنت تتسابق مع نفسك)</small></label><div class="pls" id="cmpPls"></div><div class="pladd"><input type="text" id="cmpName" maxlength="30" placeholder="اسم متسابق"><button class="btn sm" id="cmpAdd">أضف</button></div></div>
   <div class="fbq"><label>النطاق</label><div class="fbs" id="cmpSc"><button data-sc="r">المقطع المختار</button><button data-sc="j">جزء</button><button data-sc="s">سورة</button></div>
-   <select id="cmpJ" style="margin-top:6px"></select><select id="cmpS" style="margin-top:6px"></select></div>
+   <select id="cmpJ" aria-label="الجزء" style="margin-top:6px"></select><select id="cmpS" aria-label="السورة" style="margin-top:6px"></select></div>
   <div class="fbq"><label>أنواع الأسئلة</label><div class="fbs" id="cmpTy"><button data-t="1">أكمل بصوتك</button><button data-t="2">أين وردت الآية؟</button><button data-t="4">بماذا خُتمت؟</button></div></div>
   <div class="fbq"><label>عدد الأسئلة لكل متسابق</label><div class="fbs" id="cmpN"><button data-n="3">٣</button><button data-n="5">٥</button><button data-n="10">١٠</button></div></div>
   <div class="fbq"><label>طول «أكمل»</label><div class="fbs" id="cmpL"><button data-l="2">قصير</button><button data-l="4">متوسط</button><button data-l="7">طويل</button></div></div>
