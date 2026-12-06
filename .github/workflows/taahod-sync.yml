@@ -1,0 +1,53 @@
+name: مزامنة تعاهد مع النسخة الأصلية
+# كل ساعة: إذا نُشر إصدار جديد من تعاهد في موقعه الأصلي (kmasskmass-svg/quran-review)
+# يُنزَّل، ويُحوَّل إلى نسخة رياحين بأداة tools/taahod-rayaheen-patch.py، ويُنشر في مجلد taahod/.
+# إن تغيّر في الأصل سطر تعتمد عليه الأداة فشلت المزامنة وبقيت النسخة السابقة تعمل كما هي.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: taahod-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      BASE: https://raw.githubusercontent.com/kmasskmass-svg/quran-review/main
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: مقارنة الإصدار
+        id: v
+        run: |
+          set -e
+          curl -fsSL "$BASE/version.json?t=$(date +%s)" -o /tmp/version.json
+          NEW=$(python3 -c "import json;print(json.load(open('/tmp/version.json'))['build'])")
+          OLD=$(python3 -c "import json;print(json.load(open('taahod/version.json'))['build'])" 2>/dev/null || echo 0)
+          echo "الأصل: $NEW — رياحين: $OLD"
+          echo "new=$NEW" >> "$GITHUB_OUTPUT"
+          if [ "$NEW" != "$OLD" ]; then echo "update=1" >> "$GITHUB_OUTPUT"; fi
+      - name: تنزيل الإصدار الجديد وتحويله إلى نسخة رياحين
+        if: steps.v.outputs.update == '1'
+        run: |
+          set -e
+          mkdir -p /tmp/t
+          for f in app.html gharib.json tafsir.json asbab.json; do curl -fsSL "$BASE/$f?t=$(date +%s)" -o "/tmp/t/$f"; done
+          python3 tools/taahod-rayaheen-patch.py /tmp/t/app.html
+          cp /tmp/t/app.html taahod/index.html
+          cp /tmp/t/gharib.json /tmp/t/tafsir.json /tmp/t/asbab.json taahod/
+          cp /tmp/version.json taahod/version.json
+      - name: النشر
+        if: steps.v.outputs.update == '1'
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add taahod
+          if git diff --cached --quiet; then echo "لا تغيير"; exit 0; fi
+          git commit -m "تحديث تعاهد تلقائيًّا إلى الإصدار ${{ steps.v.outputs.new }}"
+          git push
+          gh workflow run pages.yml --ref main
