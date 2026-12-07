@@ -410,6 +410,9 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .rbtools .rbclose{width:auto!important;padding:0 12px;background:#d6473f!important;color:#fff;font-weight:700;margin-inline-start:auto;border-radius:10px}
 #rHostV{cursor:zoom-in}
 .recsheet{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:9995;background:var(--surface,#fff);color:var(--fg,#1d2925);border:2px solid var(--accent,#0f7a5c);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center;max-width:94vw;width:420px}
+
+/* مؤشر الحديث عند المعلمة */
+.rtile.talk{box-shadow:0 0 0 3px #2e9e5b,0 0 18px rgba(46,158,91,.55)!important}
 </style>
 </head><body><div class="app">
   <header class="top">
@@ -2353,18 +2356,20 @@ function meetPast(m,days=30){ const out=[]; const off=(m.tzOff||0)*60000; const 
   for(let i=0;i<=days;i++){ const d=new Date(Date.UTC(ln.getUTCFullYear(),ln.getUTCMonth(),ln.getUTCDate()-i,hh,mm)); const ymd=d.toISOString().slice(0,10); const ok=m.repeat==="weekly"?(m.days||[]).includes(d.getUTCDay()):(m.date===ymd); const start=d.getTime()+off; const created=+String(m.id).slice(1)||0; if(ok&&start<=now&&start+((m.dur||60)*60000)>=created) out.push({m,start,key:m.id+"@"+ymd,ymd}); } return out; }
 function fmtMeet(t){ try{ return new Intl.DateTimeFormat("ar",{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}).format(new Date(t)); }catch(e){ return new Date(t).toLocaleString(); } }
 function meetState(o){ const now=Date.now(); if(now>=o.start-15*60000&&now<=o.end) return "open"; return now<o.start?"soon":"done"; }
-async function myCircleDoc(){ const email=(isTeacher()||ST.ownCircle)?CLOUD.user.email:ST.teacherEmail; if(!email) return null; const d=await CLOUD.db.collection("teachers").doc(email).get(); return d.exists?Object.assign({email},d.data()):null; }
+async function myCircleDoc(opt){ const email=(isTeacher()||ST.ownCircle)?CLOUD.user.email:ST.teacherEmail; if(!email) return null; const d=await CLOUD.db.collection("teachers").doc(email).get(opt); return d.exists?Object.assign({email},d.data()):null; }
 async function nextMeetingsForMe(){ if(!cloudOn()) return []; try{ const T=await myCircleDoc(); if(!T) return []; return (T.meetings||[]).flatMap(m=>meetOccurrences(m,7)).sort((a,b)=>a.start-b.start).map(o=>Object.assign(o,{T})); }catch(e){ return []; } }
 async function markMeetAttendance(o){ ST.meetAtt=ST.meetAtt||{}; if(!ST.meetAtt[o.key]){ ST.meetAtt[o.key]=Date.now(); save(); if(typeof PTS!=="undefined") PTS.add(10,"حضور لقاء الحلقة","meet:"+o.key); try{ await CLOUD.push(true); }catch(e){} } }
 function embedKind(u){ try{ const h=new URL(u).hostname; if(/(^|\.)daily\.co$/.test(h)) return "daily"; if(h==="8x8.vc"||/(^|\.)8x8\.vc$/.test(h)) return "jaas"; }catch(e){} return null; }
 async function joinMeeting(o){ if(o.m.link){ await markMeetAttendance(o); if(embedKind(o.m.link)){ go("embedmeet",{url:o.m.link,title:o.m.title}); return; } const w=Math.min(900,screen.availWidth*0.55|0); const win=window.open(o.m.link,"rayaheenMeet",innerWidth>900?`popup,width=${w},height=${screen.availHeight-80},left=${screen.availWidth-w},top=0`:""); if(!win) window.open(o.m.link,"_blank","noopener"); return; } const T=o.T||await myCircleDoc(); const host=!!(T&&CLOUD.user.email&&T.email.toLowerCase()===CLOUD.user.email.toLowerCase()); go("room",{roomId:roomIdFor(T,o),title:o.m.title,o,host}); }
-VIEWS.meetings=async function(){
+VIEWS._meetings=async function(){
   const manage=isTeacher()||ST.ownCircle;
   view.innerHTML=`<div class="row between"><button class="btn sec sm" id="back">→ رجوع</button></div><div class="hero"><div><div class="eyebrow">مباشر</div><h1>لقاءات الحلقة</h1><p class="small muted">${manage?"حدّدي مواعيد لقاءات حلقتك المباشرة (صوت وصورة)، فتظهر لطالباتك مع زر الانضمام، ويُسجَّل حضورهن تلقائيًا.":"لقاءات حلقتك المباشرة مع معلمتك. يُفتح زر الانضمام قبل الموعد بربع ساعة، ويُسجَّل حضورك تلقائيًا (+10 نقاط)."}</p></div>${ART.ear}</div><div id="mtBox"><div class="card"><p class="muted">جارٍ التحميل…</p></div></div>`;
   $("#back").onclick=()=>history.length>1?history.back():go("home");
   if(!cloudOn()){ $("#mtBox").innerHTML=`<div class="note warn">سجّلي الدخول أولًا.</div>`; return; }
-  let T=null; try{ T=await myCircleDoc(); }catch(e){}
+  let T=null, failed=false; const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
+  try{ T=await withTimeout(myCircleDoc(),10000); }catch(e){ try{ T=await withTimeout(myCircleDoc({source:"server"}),10000); }catch(e2){ failed=true; } }
   if(!$("#mtBox")) return;
+  if(failed){ $("#mtBox").innerHTML=`<div class="card"><p>تعذّر تحميل اللقاءات، وغالبًا السبب ضعف الاتصال.</p><p class="small muted">تأكدي من الإنترنت ثم أعيدي المحاولة. وإن تكرر فأغلقي التطبيق وافتحيه من جديد.</p><button class="btn sm" id="mtRetry" style="margin-top:8px">🔄 إعادة المحاولة</button></div>`; $("#mtRetry").onclick=()=>go("meetings"); return; }
   if(!T&&!manage){ $("#mtBox").innerHTML=`<div class="card"><p>لم تنضمّي إلى حلقة بعد.</p><button class="btn sm" data-go="teachers" style="margin-top:8px">🏫 غرفة المعلمات</button></div>`; view.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go)); return; }
   const meetings=(T&&T.meetings)||[]; const occ=meetings.flatMap(m=>meetOccurrences(m,14)).sort((a,b)=>a.start-b.start);
   const occHtml=occ.length?occ.slice(0,10).map(o=>{ const st=meetState(o); const done=ST.meetAtt&&ST.meetAtt[o.key]; return `<div class="row between" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${esc(o.m.title||"لقاء الحلقة")}</b><div class="small muted">${fmtMeet(o.start)} · ${o.m.dur||60} دقيقة${o.m.notes?" · "+esc(o.m.notes):""}</div></div><div class="row" style="gap:6px">${st==="open"?`<span class="pill good">● الآن</span>`:""}${done&&!manage?`<span class="pill good">✓ حضرتِ</span>`:""}<button class="btn ${st==="open"?"":"sec"} sm" data-join="${esc(o.key)}" ${st==="open"||manage?"":"disabled"}>${manage?"🎥 بدء اللقاء":st==="open"?"🎥 انضمام":"يُفتح قبل الموعد بربع ساعة"}</button></div></div>`; }).join(""):`<p class="muted small">لا لقاءات مجدولة خلال الأسبوعين القادمين.</p>`;
@@ -2478,6 +2483,8 @@ VIEWS.myrecs=async function(){
       b.disabled=true; try{ await MYREC.remove(r); c.remove(); toast("حُذف التسجيل"); }catch(err){ b.disabled=false; toast(CLOUD.msg(err)); } }; });
 };
 
+// أي خطأ في صفحة اللقاءات يظهر برسالة وزر إعادة المحاولة، لا «جارٍ التحميل» إلى الأبد
+VIEWS.meetings=async function(){ try{ await VIEWS._meetings(); }catch(e){ console.warn("meetings",e); const b=$("#mtBox"); if(b) b.innerHTML=`<div class="card"><p>حدث خطأ في عرض اللقاءات.</p><p class="small muted">${esc(String(e&&e.message||e))}</p><button class="btn sm" id="mtRetry" style="margin-top:8px">🔄 إعادة المحاولة</button></div>`; const r=$("#mtRetry"); if(r) r.onclick=()=>go("meetings"); } };
 // ===== غرفة اللقاء داخل الموقع — نموذج «المعلمة محور الاتصال» يتسع لنحو 50 مشاركة =====
 // كل طالبة تتصل بالمعلمة فقط. المعلمة تُرسل لكل طالبة: صوتها + صورتها/شاشتها + مزيجًا صوتيًا لمن أُذن لهن بالتحدث + الفيديو المثبّت.
 // الإشارات وحالة الغرفة والمحادثة عبر Firestore: rooms/{id} (الحالة) · peers · signals · chat
@@ -2493,7 +2500,7 @@ async function roomJoin(roomId,title,{host=false,video=false}={}){ ROOM.title=ti
   ROOM.noMic=false;
   try{ ROOM.local=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}); }
   catch(e){ if(host) throw e; ROOM.local=new MediaStream(); ROOM.noMic=true; toast("لم يُسمح بالمايك: ستسمعين اللقاء فقط. للتحدث اسمحي بالمايك من إعدادات المتصفح ثم أعيدي الدخول"); }
-  ROOM.mic=host; ROOM.local.getAudioTracks().forEach(t=>t.enabled=host);
+  ROOM.mic=host; ROOM.local.getAudioTracks().forEach(t=>t.onended=()=>setTimeout(roomReacquireMic,600)); ROOM.local.getAudioTracks().forEach(t=>t.enabled=host);
   if(video) await roomCamOn(true);
   if(host){ ROOM.ctx=new (window.AudioContext||window.webkitAudioContext)(); await rref().set({host:ROOM.me,hostName:ST.fullName||ST.name||"",speakers:[],open:false,spotlight:null,startedAt:Date.now(),title:title||""}); }
   const meRef=rref().collection("peers").doc(ROOM.me);
@@ -2516,6 +2523,7 @@ async function roomJoin(roomId,title,{host=false,video=false}={}){ ROOM.title=ti
   ROOM.votes={};
   ROOM.unsub.push(rref().collection("chat").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if(ch.type!=="added") return; const m=ch.doc.data(); if(m.vote){ const o=ROOM.votes[m.from]; if(!o||o.poll!==m.vote||o.at<=m.at) ROOM.votes[m.from]={poll:m.vote,opt:m.opt,at:m.at}; roomRenderPoll(); return; } if(m.react){ if(m.at>t0-5000) roomFloat(m); return; } ROOM.chat.push(m); if(ROOM.panel!=="chat"&&m.from!==ROOM.me) ROOM.unread++; }); ROOM.chat.sort((a,b)=>a.at-b.at); roomRenderPanel(); roomRenderBar(); }));
   window.addEventListener("pagehide",roomLeave);
+  if(host){ clearInterval(ROOM.talkT); ROOM.talkT=setInterval(roomTalkTick,300); }
   if(host) setTimeout(()=>{ if(ROOM.ctx&&ROOM.ctx.state!=="running") roomNeedTap(); },2000);
   roomRender();
 }
@@ -2530,6 +2538,22 @@ function roomSyncHostAudio(au,sp){ if(!au) return; au.querySelectorAll("audio[da
 function roomPop(el){ const bar=$("#roomBar"); if(!el||!bar) return; const r=bar.getBoundingClientRect(); el.style.bottom=(Math.max(8,innerHeight-r.top+8))+"px"; }
 // تكبير الشاشة/السبورة عند الطالبة
 function roomFullscreen(v){ try{ if(document.fullscreenElement){ document.exitFullscreen(); return; } if(v.requestFullscreen) v.requestFullscreen().catch(()=>{}); else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }catch(e){} }
+// إعادة تشغيل المايك: بعد انقطاعه، أو بعد أن تسمح الطالبة به في المتصفح
+async function roomReacquireMic(){ if(!ROOM.id||ROOM.reacq) return false; ROOM.reacq=true;
+  try{ const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); const t=s.getAudioTracks()[0]; if(!t) throw new Error("no track");
+    const hadNo=ROOM.noMic, old=ROOM.local; if(hadNo&&!ROOM.host&&ROOM.canSpeak) ROOM.mic=true; t.enabled=!!ROOM.mic; t.onended=()=>setTimeout(roomReacquireMic,600); ROOM.local=s; ROOM.noMic=false;
+    if(ROOM.host){ for(const P of Object.values(ROOM.peers)){ const tr=P.pc&&P.pc.getTransceivers()[0]; if(tr) await tr.sender.replaceTrack(t).catch(()=>{}); } }
+    else { const P=ROOM.hostId&&ROOM.peers[ROOM.hostId]; const tr=P&&P.pc&&P.pc.getTransceivers()[0]; if(!hadNo&&tr&&tr.sender&&tr.currentDirection!=="recvonly") await tr.sender.replaceTrack(t).catch(()=>{}); else if(ROOM.hostId) roomCallHost(ROOM.hostId); }
+    try{ old&&old.getTracks().forEach(x=>{ if(x!==t) x.stop(); }); }catch(e){}
+    roomSetMe({muted:!ROOM.mic}); roomRenderBar(); toast(hadNo?(ROOM.mic?"🎙️ صار المايك مسموحًا، وأنتِ تتحدثين الآن":"🎙️ صار المايك مسموحًا. اضغطي 🎙️ للتحدث حين تأذن المعلمة"):"🎙️ عاد المايك يعمل"); return true; }
+  catch(e){ toast("المايك ممنوع في المتصفح. في الآيفون: الإعدادات ← Safari ← الميكروفون ← سماح، ثم اضغطي 🎙️ مرة أخرى"); return false; }
+  finally{ ROOM.reacq=false; } }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&typeof ROOM!=="undefined"&&ROOM.id&&ROOM.local&&!ROOM.noMic&&ROOM.local.getAudioTracks().some(t=>t.readyState==="ended")) roomReacquireMic(); });
+// مؤشر من تتحدث عند المعلمة: يضيء مربع الطالبة حين يصل صوتها فعلًا
+function roomTalkTick(){ if(!ROOM.id||!ROOM.host||!ROOM.ctx) return; const on=new Set();
+  for(const id of speakerIds()){ const P=ROOM.peers[id]; const src=roomSource(id); if(!src) continue; if(!P.an||P.anSrc!==src){ P.an=ROOM.ctx.createAnalyser(); P.an.fftSize=512; src.connect(P.an); P.anSrc=src; P.buf=new Float32Array(512); }
+    P.an.getFloatTimeDomainData(P.buf); let q=0; for(const x of P.buf) q+=x*x; if(Math.sqrt(q/P.buf.length)>0.015) on.add(id); }
+  document.querySelectorAll("#rStage [data-tile]").forEach(el=>el.classList.toggle("talk",on.has(el.dataset.tile))); }
 // ---------- الطالبة ----------
 async function roomCallHost(hostId){ const old=ROOM.peers[hostId]; if(old&&old.pc){ try{ old.pc.close(); }catch(e){} }
   const P=ROOM.peers[hostId]; const pc=new RTCPeerConnection({iceServers:ICE_SERVERS}); P.pc=pc; P.streams={}; P.pending=[];
@@ -2587,7 +2611,7 @@ async function roomSignal(m){ try{
 function roomDrop(id){ const P=ROOM.peers[id]; if(!P) return; if(ROOM.host) roomUnmix(id); try{ P.pc&&P.pc.close(); }catch(e){} delete ROOM.peers[id];
   if(ROOM.host&&(ROOM.state.speakers.includes(id)||ROOM.state.spotlight===id)) hostSetState({speakers:ROOM.state.speakers.filter(x=>x!==id),spotlight:ROOM.state.spotlight===id?null:ROOM.state.spotlight}); roomRender(); }
 async function roomLeave(){ if(!ROOM.id||ROOM.closing) return; if(ROOM.rec) await roomRecStop(); if(ROOM.board){ try{ await roomToggleBoard(); }catch(e){} } ROOM.closing=true; const id=ROOM.id, me=ROOM.me, host=ROOM.host;
-  (ROOM.unsub||[]).forEach(u=>{ try{u();}catch(e){} }); clearInterval(ROOM.hb);
+  (ROOM.unsub||[]).forEach(u=>{ try{u();}catch(e){} }); clearInterval(ROOM.hb); clearInterval(ROOM.talkT);
   Object.values(ROOM.peers||{}).forEach(P=>{ try{ P.pc&&P.pc.close(); }catch(e){} try{ P.sinkEl&&(P.sinkEl.srcObject=null); }catch(e){} });
   [ROOM.local,ROOM.camTrack&&new MediaStream([ROOM.camTrack]),ROOM.screenTrack&&new MediaStream([ROOM.screenTrack])].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));
   try{ ROOM.ctx&&ROOM.ctx.close(); }catch(e){}
@@ -2595,7 +2619,7 @@ async function roomLeave(){ if(!ROOM.id||ROOM.closing) return; if(ROOM.rec) awai
   const tb=document.getElementById("rTapSound"); if(tb) tb.remove(); Object.assign(ROOM,newRoomState()); }
 function roomSetMe(patch){ if(!ROOM.id) return; rref().collection("peers").doc(ROOM.me).set(patch,{merge:true}).catch(()=>{}); }
 // ---------- أزرار التحكم ----------
-function roomToggleMic(){ if(!ROOM.local) return; if(ROOM.noMic){ toast("المايك غير مسموح في المتصفح: اسمحي به من إعدادات المتصفح ثم أعيدي الدخول"); return; } if(!ROOM.host&&!ROOM.mic&&!ROOM.canSpeak){ toast("ارفعي يدك لتأذن لكِ المعلمة بالتحدث"); return; } ROOM.mic=!ROOM.mic; ROOM.local.getAudioTracks().forEach(t=>t.enabled=ROOM.mic); roomSetMe({muted:!ROOM.mic}); if(ROOM.mic&&ROOM.hand) roomToggleHand(); roomRenderBar(); roomRender(); }
+function roomToggleMic(){ if(!ROOM.local) return; if(ROOM.noMic||!ROOM.local.getAudioTracks().some(t=>t.readyState==="live")){ roomReacquireMic(); return; } if(!ROOM.host&&!ROOM.mic&&!ROOM.canSpeak){ toast("ارفعي يدك لتأذن لكِ المعلمة بالتحدث"); return; } ROOM.mic=!ROOM.mic; ROOM.local.getAudioTracks().forEach(t=>t.enabled=ROOM.mic); roomSetMe({muted:!ROOM.mic}); if(ROOM.mic&&ROOM.hand) roomToggleHand(); roomRenderBar(); roomRender(); }
 async function roomCamOn(silent){ try{ const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:360},facingMode:"user"}}); ROOM.camTrack=s.getVideoTracks()[0]; ROOM.cam=true; return true; }catch(e){ if(!silent) toast("تعذّر تشغيل الكاميرا"); return false; } }
 async function roomToggleCam(){ if(ROOM.cam){ ROOM.camTrack&&ROOM.camTrack.stop(); ROOM.camTrack=null; ROOM.cam=false; } else if(!(await roomCamOn())) return;
   if(ROOM.host) await roomHostVideo(); else { const P=ROOM.hostId&&ROOM.peers[ROOM.hostId]; const t=P&&P.pc&&P.pc.getTransceivers()[1]; if(t){ if(ROOM.camTrack&&t.direction!=="sendrecv"){ roomCallHost(ROOM.hostId); } else await t.sender.replaceTrack(ROOM.camTrack||null).catch(()=>{}); } }
