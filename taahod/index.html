@@ -380,6 +380,7 @@ aside#drawer.open{transform:none;visibility:visible;transition:transform .3s eas
 .dnb{position:relative;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 12px;text-align:start;font-size:15px;font-weight:500;
  border-inline-start:4px solid var(--gold)}
 .dnb:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 7%,var(--card))}
+.dnb#vcBtn{grid-column:1/-1;background:linear-gradient(90deg,color-mix(in srgb,#c0392b 12%,var(--card)),color-mix(in srgb,var(--gold) 18%,var(--card)));font-weight:600}
 .dnb#rngBtn{grid-column:1/-1;background:color-mix(in srgb,var(--green2) 70%,var(--card))}
 .dfoot{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .dfoot .fcard{padding:12px 14px}
@@ -448,6 +449,12 @@ aside#drawer.open{transform:none;visibility:visible;transition:transform .3s eas
 header.top{grid-template-columns:auto 1fr auto auto}
 .hamb.fsb{color:#f3e6c2}
 .tip{font-weight:400;line-height:1.7;font-size:14.5px}
+.vcs{display:flex;align-items:center;gap:8px;padding:6px 12px;background:linear-gradient(90deg,color-mix(in srgb,#c0392b 14%,var(--card)),color-mix(in srgb,var(--gold) 16%,var(--card)));border-bottom:1px solid color-mix(in srgb,var(--gold) 45%,transparent);font-size:14.5px;line-height:1.5;position:relative;z-index:14}
+.vcs #vcsT{flex:1;min-width:0}.vcs b{color:var(--gold)}.vcs .vcsi{font-size:18px}.vcs .btn{flex:0 0 auto;min-height:34px}
+.vcs .vcsx{flex:0 0 auto;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;min-width:32px;min-height:32px}
+.vcs .vcbar{display:block;height:5px;border-radius:4px;background:color-mix(in srgb,var(--green) 15%,transparent);margin-top:3px;overflow:hidden;direction:rtl}.vcs .vcbar i{display:block;height:100%;background:var(--green);border-radius:4px}
+.dnew{display:inline-block;background:#c0392b;color:#fff;font-size:11px;border-radius:99px;padding:0 7px;margin-inline-start:6px;vertical-align:middle;font-weight:600}
+:root.fullq .vcs{display:none!important}
 .fsx{display:none}
 :root.fullq header.top,:root.fullq .sbar,:root.fullq #modeSw,:root.fullq .pnav,:root.fullq #tjLeg,:root.fullq .qbar,:root.fullq .bar2,:root.fullq .upd,:root.fullq .mchip,:root.fullq .mdr:not(.open),:root.fullq #mutTab,:root.fullq footer{display:none!important}
 :root.fullq body{padding:0;background:var(--paper);overflow:hidden}
@@ -521,7 +528,31 @@ header.top{grid-template-columns:auto 1fr auto auto}
 .fbplea{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));font-weight:600;line-height:1.8}
 .cosec{border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:14px;padding:10px 14px;margin:0 0 12px;background:var(--card)}
 .cosec h4{margin:2px 0 4px;color:var(--gold);font-size:17px}.cosec.hl{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 45%,transparent)}
-#coBar b,#lkBar b{color:var(--gold)}
+#coBar b,#lkBar b,#ksBar b,#vcBar b{color:var(--gold)}
+.howto{margin:8px 0;border:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:12px;padding:8px 12px;background:color-mix(in srgb,var(--gold) 7%,var(--card))}.howto summary{cursor:pointer;font-weight:700;color:var(--gold);font-size:16px;min-height:32px;display:flex;align-items:center}.howto h5{margin:10px 0 4px;font-size:15px}.howto ol,.howto ul{margin:0;padding-inline-start:22px;line-height:1.9}.howto li{margin:2px 0}
+.vxcall{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;margin:10px 0;background:linear-gradient(135deg,color-mix(in srgb,#c0392b 16%,var(--card)),color-mix(in srgb,var(--gold) 22%,var(--card)));border:1.5px solid color-mix(in srgb,var(--gold) 60%,transparent)}.vxcall b{color:var(--gold);font-size:17px}.vxcall .btn{align-self:flex-start}
+.vxcv{display:flex;justify-content:center;margin:8px 0}.vxcv canvas{max-width:100%;max-height:42svh;border-radius:12px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5);background:#000}
+.vxbg button{background:linear-gradient(135deg,var(--a),var(--b))!important;color:#fff}.vxsc{line-height:1.8}
+.vccam{position:fixed;top:calc(var(--hh,64px) + 70px);left:10px;width:110px;height:146px;object-fit:cover;border-radius:12px;border:3px solid #ff5252;z-index:40;transform:scaleX(-1);background:#000;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.vcdots i.vid{background:#c0392b}
+/* أثناء تسجيل «ختمتي بصوتي» والاستماع إليها: تظهر الآيات كلها مقروءة مهما كانت إعدادات الإخفاء، وتبرز الآية الحالية */
+.vron .frame .w,.vron .frame .en{visibility:visible!important;opacity:1!important;color:var(--ink)!important;filter:none!important}
+.vron .frame .w.h,.vron .frame .w.o{background:none!important}
+.vron .frame .w.vrc{background:color-mix(in srgb,#ff5252 18%,transparent)!important;border-radius:6px}
+.vron .frame .w:not(.vrc):not(.pl),.vron .frame .en:not(.vrc):not(.pl){opacity:.45!important}
+.nwf{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:12px;padding:10px 12px;margin-bottom:8px}.nwf b{color:var(--gold);font-size:17px}.nwf p{margin:4px 0 8px;line-height:1.8}#newD summary{cursor:pointer;font-weight:600;margin:6px 0}
+#vcBar.rec{background:#7a1f1f;border-bottom-color:#ff8a80}#vcBar .vct{font-variant-numeric:tabular-nums;opacity:.85}#vcBar #vcAutoB[aria-pressed="true"]{background:var(--gold);color:#2a1d00;border-color:var(--gold)}#vcBar .vct.cd{color:#ffd54f;font-weight:700;opacity:1}#vcBar.rec #vcTxt::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5252;margin-inline-end:6px;animation:vcbl 1s infinite}@keyframes vcbl{50%{opacity:.2}}
+.vcsum{margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);line-height:1.8}
+.vcsum .khbar{margin-top:6px;--kc:var(--green);direction:rtl}
+.frame .w.vrc{color:var(--ink)!important;opacity:1!important;background:color-mix(in srgb,#ff5252 26%,transparent)}
+.vcmap{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0}.vcmap button{border:1px solid var(--line);border-radius:6px;min-height:34px;font-size:12px;padding:0;cursor:pointer;color:var(--ink);background:linear-gradient(to top,color-mix(in srgb,var(--green) 70%,transparent) var(--f),transparent var(--f)),var(--card)}
+.vcmap button[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:1px}
+.vcdots{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0 8px}.vcdots i{width:9px;height:9px;border-radius:2px;background:color-mix(in srgb,var(--muted) 35%,transparent)}.vcdots i.on{background:var(--green)}
+.frame .w.vrc,.frame .en.vrc{background:color-mix(in srgb,#ff5252 22%,transparent);border-radius:6px}
+.frame .w.kdim,.frame .en.kdim{opacity:.1;filter:blur(1.2px);transition:opacity .3s}
+.frame .w.kgw{text-decoration:underline 2px var(--gold);text-underline-offset:.35em}
+#ksB .ayx{font-family:Hafs,serif;font-size:1.45em;line-height:2;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}#ksB .ayx .kg{color:var(--gold);text-decoration:underline 2px;text-underline-offset:.35em}
+#ksB .tfi{margin-top:10px}
 .cotbl{width:100%;border-collapse:collapse;font-size:14px}.cotbl td,.cotbl th{border-bottom:1px solid var(--line);padding:6px;text-align:start}
 
 /* ===== الثيمات ===== */
@@ -565,6 +596,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  <button class="rtop" id="rngTop" aria-label="اختر المقطع"><span id="rngTopL">اختر المقطع</span></button>
 </header>
 <div class="bar2 tip" id="tipBar" hidden><span id="tipTxt"></span><button class="btn sm pri" id="tipTry">جرّبها</button><button class="btn sm" id="tipOk">فهمت</button><button class="btn sm" id="tipOff" title="لا تعرض ميزة اليوم">لا تعرضها</button></div>
+<div class="vcs" id="vcStrip" hidden role="region" aria-label="ختمتي بصوتي"><span class="vcsi" aria-hidden="true">🎙️</span><span id="vcsT"></span><button class="btn sm pri" id="vcsGo"></button><button class="vcsx" id="vcsX" aria-label="إخفاء الشريط اليوم" title="إخفاء اليوم">×</button></div>
 <div class="upd" id="updBar" hidden><span>يتوفر إصدار جديد من التطبيق.</span><button class="btn sm pri" id="updOpen">تحديث</button><button class="btn sm" id="updLater">لاحقًا</button></div>
 <div class="tbar" id="testBar" hidden><span id="tbInfo"></span><span class="tbs" id="tbStars" aria-live="off"></span><span class="tbt" id="tbTime"></span><button class="btn sm" id="tbPause">إيقاف مؤقت</button><button class="btn sm" id="tbSkip">تخطّ السؤال</button><button class="btn sm" id="tbEnd">إنهاء الاختبار</button></div>
 <div class="hmbar" id="hmBar" hidden><span>وضع الشرح: اضغط أي زر أو خيار لتعرف عمله، دون أن يعمل.</span><button class="btn sm pri" id="hmEnd">إنهاء الشرح</button></div>
@@ -572,6 +604,9 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
 <div class="bar2 vb" id="vBar" hidden><span id="vTxt"></span><span class="lg"><span><i class="lc"></i> استدركته</span><span><i class="lr"></i> ذُكِّرت به</span></span><button class="btn sm" id="vPrev">› السابقة</button><button class="btn sm" id="vNext">التالية ‹</button><button class="btn sm pri" id="vBack">عودة إلى موضعي</button></div>
 <div class="bar2 rb" id="rBar" hidden><span id="rTxt"></span><button class="btn sm" id="rSkip">تخطّ الآية</button><button class="btn sm" id="rEnd">إنهاء المراجعة</button></div>
 <div class="mdr" id="mutDrawer" aria-hidden="true"><div class="mdr-in"><div class="mdr-h"><b id="mdrT">المتشابهات</b><button class="btn sm" id="mdrClose">طيّ ▲</button></div><div id="mdrBody" class="mut"></div></div><button class="mdr-tab" id="mutTab" hidden aria-controls="mutDrawer" aria-expanded="false"></button></div>
+<video id="vcCamV" class="vccam" muted playsinline autoplay hidden></video>
+<div class="bar2 vcb" id="vcBar" hidden role="region" aria-label="ختمتي بصوتي"><span id="vcTxt" aria-live="off"></span><span class="vct" id="vcTime"></span><button class="btn sm pri" id="vcNext">حفظتها، التالية ‹</button><button class="btn sm" id="vcRedo">أعد الآية</button><button class="btn sm" id="vcPrev">› السابقة</button><button class="btn sm" id="vcAutoB" aria-pressed="false">تلقائي</button><button class="btn sm" id="vcPause" hidden>إيقاف مؤقت</button><button class="btn sm" id="vcStop">إنهاء</button></div>
+<div class="bar2" id="ksBar" hidden role="region" aria-label="ختمة المعاني والتفسير"><span id="ksTxt"></span><button class="btn sm pri" id="ksRead">قرأتها ✓</button><button class="btn sm" id="ksEndB">إنهاء</button></div>
 <div class="bar2" id="coBar" hidden><span id="coTxt"></span><button class="btn sm" id="coAgain">أعد</button><button class="btn sm" id="coSkip">التالي</button><button class="btn sm pri" id="coEnd">إنهاء</button></div>
 <video id="tsPrev" muted playsinline autoplay hidden aria-hidden="true"></video>
 <div class="tsrec" id="tsBar" hidden role="region" aria-label="التسجيل"><span id="tsTxt" aria-live="off"></span><button class="tsstop" id="tsStop">■ إيقاف التسجيل</button><button class="btn sm" id="tsCancel">إلغاء</button><small id="tsHint">التسميع الآلي متوقف أثناء التسجيل</small></div>
@@ -592,7 +627,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  <aside id="drawer" aria-hidden="true">
  <div class="dh"><div><b>تعاهُد</b><small>القائمة · <span class="betal">نسخة تجريبية</span></small></div><button class="dclose" id="drClose" aria-label="إغلاق القائمة">×</button></div>
  <nav class="dnav" aria-label="القائمة">
-  <button class="dnb" id="rngBtn"><span id="rngLbl">اختر المقطع</span></button><button class="dnb" id="setBtn">الإعدادات</button><button class="dnb" id="histBtn">السجل</button><button class="dnb" id="posBtn">موضعي وختماتي</button><button class="dnb" id="testBtn">اختبار</button><button class="dnb" id="statBtn">إحصائيات</button><button class="dnb" id="guideBtn">الدليل</button><button class="dnb" id="instBtn" hidden>ثبّت التطبيق</button>
+  <button class="dnb" id="rngBtn"><span id="rngLbl">اختر المقطع</span></button><button class="dnb" id="vcBtn">🎙️ ختمتي بصوتي <b class="dnew">جديد</b></button><button class="dnb" id="setBtn">الإعدادات</button><button class="dnb" id="histBtn">السجل</button><button class="dnb" id="posBtn">موضعي وختماتي</button><button class="dnb" id="testBtn">اختبار</button><button class="dnb" id="statBtn">إحصائيات</button><button class="dnb" id="guideBtn">الدليل</button><button class="dnb" id="instBtn" hidden>ثبّت التطبيق</button>
   <button class="dnb" id="fsBtn2">المصحف بملء الشاشة</button>
   <button class="dnb" id="coMemBtn">ساعدني في الحفظ</button>
   <button class="dnb" id="coFixBtn">ثبّت حفظي</button>
@@ -713,6 +748,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  <div class="row" style="padding:8px 0"><button class="btn" id="testSnd">جرّب صوت الخطأ</button></div>
  <label class="f">الاهتزاز عند الخطأ (الجوال) <input type="checkbox" id="oVib"></label>
  <label class="f">النجوم والتشجيع في الاختبار والمسابقة <input type="checkbox" id="oCheer"></label>
+ <label class="f">شريط «ختمتي بصوتي» فوق المصحف <input type="checkbox" id="oVcs"></label>
  <label class="f">إظهار ما يسمعه التطبيق أثناء التسميع <input type="checkbox" id="oHcap"></label>
  <label class="f">عرض «ميزة اليوم» عند فتح التطبيق <input type="checkbox" id="oTip"></label>
  <label class="f">علّم ما استدركته من أخطاء بخط متقطع <input type="checkbox" id="oMark"></label>
@@ -818,9 +854,9 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  <h3 id="posT">موضعي وختماتي</h3>
  <section class="ps"><h2>موضع التوقف</h2><p id="bmTxt" class="pt"></p>
   <div class="row"><button class="btn pri" id="bmGo">تابع من موضعي</button><button class="btn" id="bmSave">احفظ موضعي الآن</button><button class="btn" id="bmPast">راجع الصفحات السابقة بأخطائها</button></div></section>
- <section class="ps"><h2>ختماتي</h2><p class="note" style="margin-top:0">لك ما شئت من الختمات: للحفظ (تسميع)، وللقراءة نظرًا، وللتعلّم مع الشيخ. ولكل ختمة اسم ولون وتاريخ بداية وهدف، ويقارن التطبيق إنجازك بالخطة.</p>
+ <section class="ps"><h2>ختماتي</h2><p class="note" style="margin-top:0">لك ما شئت من الختمات: للحفظ (تسميع)، وللقراءة نظرًا، وللتعلّم مع الشيخ، ولغريب الكلمات، وللتفسير. ولكل ختمة اسم ولون وتاريخ بداية وهدف، ويقارن التطبيق إنجازك بالخطة.</p>
   <div id="khList"></div>
-  <div class="row"><button class="btn pri" id="khAdd">＋ ختمة جديدة</button><button class="btn" id="khCmpBtn">مقارنة الإنجاز</button></div>
+  <div class="row"><button class="btn pri" id="khAdd">＋ ختمة جديدة</button><button class="btn" id="khCmpBtn">مقارنة الإنجاز</button><button class="btn" id="khVc">ختمتي بصوتي</button></div>
   <details id="khArch"><summary>الختمات المكتملة (<span id="khArchN">٠</span>)</summary><div id="khDoneL"></div></details></section>
  <section class="ps"><h2>مراجعة مواضع الأخطاء</h2><p id="rvTxt" class="pt"></p>
   <label class="f">عدد مرات تكرار كل آية <select id="rvRep"><option value="1">مرة واحدة</option><option value="2">مرتان</option><option value="3">٣ مرات</option><option value="5">٥ مرات</option><option value="7">٧ مرات</option><option value="10">١٠ مرات</option></select></label>
@@ -833,7 +869,7 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
 <div class="dlg" id="rvDoneDlg" role="dialog" aria-modal="true" aria-labelledby="rvDT"><div class="box" style="max-width:460px"><h3 id="rvDT">انتهت مراجعة الأخطاء</h3><p id="rvDS"></p><div class="row"><button class="btn pri" data-close>إغلاق</button></div></div></div>
 <div class="dlg" id="newDlg" role="dialog" aria-modal="true" aria-labelledby="newT"><div class="box" style="max-width:500px">
  <h3 id="newT">ما الجديد في تعاهُد</h3><p class="note" id="newV" style="margin-top:0"></p>
- <ul id="newL" style="margin:0 0 12px;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px"></ul>
+ <div id="newF"></div><details id="newD"><summary>تحسينات أخرى</summary><ul id="newL" style="margin:8px 0 12px;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px"></ul></details>
  <p class="note">تجد شرح كل ميزة في «الدليل».</p>
  <div class="row"><button class="btn pri" data-close>بارك الله فيك</button><button class="btn" id="newGuide">افتح الدليل</button></div>
 </div></div>
@@ -1020,8 +1056,9 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
 </div></div>
 <div class="dlg" id="khDlg" role="dialog" aria-modal="true" aria-labelledby="khT"><div class="box sbox2" style="max-width:560px">
  <div class="sth"><h3 id="khT">ختمة جديدة</h3><button class="btn sm" data-close>إغلاق</button></div>
- <div class="fbq"><label>نوع الختمة</label><div class="fbs" id="khTy"><button data-t="hifz">حفظ (تسميع)</button><button data-t="nazar">قراءة نظرًا</button><button data-t="teach">تعلّم مع الشيخ</button></div></div>
+ <div class="fbq"><label>نوع الختمة</label><div class="fbs" id="khTy"><button data-t="hifz">حفظ (تسميع)</button><button data-t="nazar">قراءة نظرًا</button><button data-t="teach">تعلّم مع الشيخ</button><button data-t="gharib">غريب الكلمات</button><button data-t="tafsir">التفسير</button></div></div>
  <p class="note" id="khTyN"></p>
+ <div class="fbq" id="khUnitR" hidden><label>عرض التفسير</label><div class="fbs" id="khUnit"><button data-u="aya">آية آية</button><button data-u="page">وجهًا وجهًا</button></div></div>
  <label class="f">اسم الختمة <input id="khName" maxlength="40" placeholder="مثل: ختمة رمضان"></label>
  <div class="fbq"><label>لون علامتها</label><div class="fbs khcol" id="khCol"></div></div>
  <div class="khr"><label class="f">من سورة <select id="khS0"></select></label><label class="f">إلى سورة <select id="khS1"></select></label></div>
@@ -1029,6 +1066,92 @@ kbd{display:inline-block;min-width:26px;text-align:center;border:1px solid var(-
  <div class="fbq"><label>أو اختر مدة</label><div class="fbs" id="khDur"><button data-d="7">أسبوع</button><button data-d="30">شهر</button><button data-d="60">شهران</button><button data-d="90">٣ أشهر</button><button data-d="365">سنة</button><button data-d="0">بلا هدف</button></div></div>
  <p class="khplan" id="khPlan"></p>
  <div class="row"><button class="btn pri" id="khSave">ابدأ الختمة</button><button class="btn" id="khDel" hidden>احذف الختمة</button></div>
+</div></div>
+<div class="dlg" id="vcDlg" role="dialog" aria-modal="true" aria-labelledby="vcT"><div class="box sbox2" style="max-width:600px">
+ <div class="sth"><h3 id="vcT">ختمتي بصوتي</h3><button class="btn sm" data-close>إغلاق</button></div>
+ <p class="note" style="margin-top:0">سجّل القرآن بصوتك آية آية، على مهل وفي أوقات متفرقة، حتى تكتمل لك ختمة كاملة بصوتك الحقيقي. وتستمع إليها، وتجعل صوتك هو الشيخ في «ساعدني في الحفظ» والاستماع والتلقين. وتُحفظ التسجيلات على جهازك وحده.</p>
+
+ <details class="howto" id="vcHow"><summary>📘 كيف تعمل؟ خطوة خطوة</summary>
+  <h5>التسجيل</h5>
+  <ol>
+   <li>اختر النطاق من الأزرار أسفل: الكل، أو جزء، أو حزب، أو سورة، أو وجه، أو آيات. أو اضغط رقم جزء في الخريطة.</li>
+   <li>إن أردت أن تظهر صورتك في المقطع ففعّل «سجّل بالكاميرا» (وانتبه لحجمه)، وإلا فيُسجَّل الصوت وحده.</li>
+   <li>اضغط «ابدأ التسجيل» (أو «أكمل التسجيل»)، واسمح للمتصفح باستعمال المايكروفون (والكاميرا) أول مرة.</li>
+   <li>تُغلق النافذة ويظهر المصحف، والآية التي تسجّلها بارزة بخلفية حمراء، وفي الأعلى شريط أحمر فيه اسمها والوقت.</li>
+   <li>اقرأ الآية كاملة، ثم اضغط «حفظتها، التالية»؛ فتُحفظ ويبدأ تسجيل الآية بعدها مباشرة دون ضغطة أخرى.</li>
+   <li>وإن فعّلت «انتقل إلى الآية التالية وحدك» (أو زر «تلقائي» في الشريط الأحمر) فلا تحتاج إلى الضغط: اقرأ الآية ثم اسكت، فيعدّ لك «تنتقل بعد…» ثم يحفظها ويبدأ التالية. والسكوت المعتبر ثانية أو ثانية ونصف أو ثانيتان ونصف كما تختار، ولا ينتقل قبل أن تقرأ قدرًا يناسب طول الآية، فإن عدت إلى القراءة أثناء العدّ ألغاه.</li>
+   <li>إن أخطأت فاضغط «أعد الآية» فيُمحى تسجيلها ويبدأ من جديد، و«السابقة» لتعيد الآية التي قبلها.</li>
+   <li>اضغط «إنهاء» متى شئت؛ فيُحفظ ما سجّلته (والآية التي كنت فيها إن طالت أكثر من ثانية ونصف)، وتكمل لاحقًا من حيث توقفت.</li>
+   <li>وكلما فتحت التطبيق رأيت فوق المصحف شريطًا بنسبتك، وزر «أكمل» فيه يبدأ التسجيل مباشرة من أول آية لم تسجّلها.</li>
+  </ol>
+  <h5>الاستماع واستعمال صوتك</h5>
+  <ol>
+   <li>«استمع بصوتي» يشغّل ما سجّلته في النطاق متتابعًا، والآية المقروءة بارزة، وفي الشريط «إيقاف مؤقت» و«التالية» و«السابقة».</li>
+   <li>فعّل «اجعل صوتي هو الشيخ» ليصير صوتك المسموع في «ساعدني في الحفظ» و«علّمني القراءة» والاستماع والتلقين، وما لم تسجّله يقرؤه القارئ المختار.</li>
+  </ol>
+  <h5>مقطع الفيديو</h5>
+  <ol>
+   <li>اختر نطاقًا سجّلته (سورة قصيرة أو وجهًا أنسب)، ثم «اصنع مقطعًا من هذا النطاق».</li>
+   <li>اختر المقاس والخلفية واسم السورة والبسملة واسم القارئ، وتراها في المعاينة فورًا، ويظهر لك تقدير المدة والحجم.</li>
+   <li>اضغط «اصنع المقطع» وأبقِ الشاشة مفتوحة؛ يُصنع بمدة التلاوة نفسها وتسمعها أثناء ذلك.</li>
+   <li>ثم «شارك المقطع» إلى واتساب وغيره، أو «احفظه في جهازي».</li>
+  </ol>
+  <h5>الحجم والحفظ</h5>
+  <ul>
+   <li>الصوت وحده: نحو نصف ميغابايت لكل دقيقة، والمصحف كله نحو ١٥٠–٢٥٠ ميغابايت.</li>
+   <li>الكاميرا: نحو ٥ ميغابايت للدقيقة، أي نحو ١٠٠ ميغابايت لجزء عمّ.</li>
+   <li>المقطع: نحو ٤ ميغابايت للدقيقة بالصوت، ونحو ١٢ بالكاميرا، وواتساب لا يرسل أكثر من نحو ١٠٠ ميغابايت.</li>
+   <li>التسجيلات في متصفح جهازك وحده، فاحفظ منها نسخة من «نسخة احتياطية وحذف» أسفل النافذة، لتنقلها إلى جهاز آخر أو تحفظها من الضياع.</li>
+   <li>التسجيل يعمل في رابط التطبيق في المتصفح، لا داخل صفحة Claude.</li>
+  </ul>
+ </details>
+ <div class="vcsum" id="vcAll"></div>
+ <div class="vcmap" id="vcMap" role="group" aria-label="الأجزاء الثلاثون: اضغط جزءًا لتختاره"></div>
+ <h2 style="font-size:16px;color:var(--ink);margin:12px 0 6px">النطاق</h2>
+ <div class="tabs" role="tablist" id="vTabs"><button role="tab" data-t="m">الكل</button><button role="tab" data-t="j">جزء</button><button role="tab" data-t="h">حزب</button><button role="tab" data-t="s">سورة</button><button role="tab" data-t="p">وجه</button><button role="tab" data-t="a">آيات</button></div>
+ <div data-vpane="j" hidden><label class="f">الجزء <select id="vJ"></select></label></div>
+ <div data-vpane="h" hidden><label class="f">الحزب <select id="vH"></select></label></div>
+ <div data-vpane="s" hidden><label class="f">السورة <select id="vS"></select></label></div>
+ <div data-vpane="p" hidden><label class="f">الوجه (الصفحة) <input type="number" id="vP" min="1" max="604" value="1"></label></div>
+ <div data-vpane="a" hidden><label class="f">السورة <select id="vAS"></select></label><label class="f">من الآية <input type="number" id="vA1" min="1" value="1"></label><label class="f">إلى الآية <input type="number" id="vA2" min="1" value="1"></label></div>
+ <div class="vcsum" id="vcScope"></div>
+ <div class="vcdots" id="vcDots" aria-hidden="true"></div>
+ <div class="row"><button class="btn pri" id="vcRec">⏺ أكمل التسجيل</button><button class="btn" id="vcPlay">▶ استمع بصوتي</button><button class="btn" id="vcReAll">أعد تسجيل النطاق كله</button></div>
+ <div class="vxcall"><b>🎬 جديد: اصنع من تلاوتك مقطع فيديو</b><span>تظهر فيه الآيات بخط المصحف مع صوتك، لتحفظه أو ترسله في واتساب.</span><button class="btn pri" id="vcVid">اصنع مقطعًا من هذا النطاق</button></div>
+ <label class="f">انتقل إلى الآية التالية وحدك حين أسكت بعد إتمامها، دون ضغط «التالية» <input type="checkbox" id="vcAutoC"></label>
+ <div class="fbq" id="vcGapR"><label>مدة السكوت قبل الانتقال</label><div class="fbs" id="vcGap"><button data-g="1">ثانية</button><button data-g="1.5">ثانية ونصف</button><button data-g="2.5">ثانيتان ونصف</button></div></div>
+ <p class="note" id="vcAutoN">يستمع التطبيق إلى صوتك: فإذا قرأت قدرًا يناسب طول الآية ثم سكتّ المدة المختارة حفظها وبدأ التي بعدها. فإن كنت تقف وقفات طويلة داخل الآية فاختر مدة أطول، وإن انتقل قبل أن تُتم فاضغط «السابقة».</p>
+ <label class="f">سجّل بالكاميرا (فيديو): يظهر وجهك في المقطع والآية فوقه <input type="checkbox" id="vcCam"></label>
+ <p class="note warn" id="vcCamN" hidden>⚠️ تسجيل الكاميرا كبير الحجم: نحو ٥ ميغابايت لكل دقيقة تلاوة على جهازك، أي نحو ١٠٠ ميغابايت لجزء عمّ، ونحو ٦ غيغابايت للمصحف كله. فاجعله للسور القصيرة والأوجه التي تريد مقطعها، واجعل الصوت وحده لبقية الختمة. والصوت وحده نحو نصف ميغابايت للدقيقة.</p>
+ <label class="f">اجعل صوتي هو الشيخ في الاستماع والتلقين و«ساعدني في الحفظ» و«علّمني القراءة» (وما لم أسجّله يقرؤه القارئ المختار) <input type="checkbox" id="vcMine"></label>
+ <p class="note" id="vcNote"></p>
+ <details><summary>نسخة احتياطية وحذف</summary>
+  <p class="note">التسجيلات محفوظة في متصفح هذا الجهاز. احفظ منها نسخة في ملف لتنقلها إلى جهاز آخر أو تحفظها من الضياع إذا مُسحت بيانات المتصفح.</p>
+  <div class="row"><button class="btn" id="vcExp">احفظ نسخة من تسجيلاتي</button><button class="btn" id="vcImp">استعد نسخة</button><input type="file" id="vcFile" accept=".taahud,application/octet-stream" hidden><button class="btn" id="vcDel">احذف تسجيلات هذا النطاق</button></div></details>
+</div></div>
+<div class="dlg" id="vxDlg" role="dialog" aria-modal="true" aria-labelledby="vxT"><div class="box sbox2" style="max-width:620px">
+ <div class="sth"><h3 id="vxT">🎬 مقطع فيديو من تلاوتك</h3><button class="btn sm" data-close>إغلاق</button></div>
+ <p class="vxsc" id="vxScope"></p>
+ <div class="vxcv"><canvas id="vxCv" width="720" height="1280" aria-label="معاينة المقطع"></canvas></div>
+ <div id="vxSet">
+  <div class="fbq"><label>المقاس</label><div class="fbs" id="vxFmt"><button data-f="p">طولي (للجوال والحالات)</button><button data-f="l">عرضي (يوتيوب)</button><button data-f="q">مربع</button></div></div>
+  <div class="fbq"><label>الخلفية</label><div class="fbs vxbg" id="vxBg"><button data-b="green" style="--a:#0b3b2f;--b:#145c48">أخضر</button><button data-b="night" style="--a:#06100d;--b:#132a24">ليلي</button><button data-b="paper" style="--a:#f6eedb;--b:#fffaf0;color:#1e2b25">ورقي</button><button data-b="gold" style="--a:#3a2a10;--b:#6b4c1c">ذهبي</button><button data-b="sky" style="--a:#0d2a3e;--b:#1d5576">أزرق</button></div></div>
+  <label class="f">اسم السورة في أعلى المقطع <input type="checkbox" id="vxSura"></label>
+  <label class="f">البسملة في أول السورة <input type="checkbox" id="vxBasm"></label>
+  <label class="f">علامة «تعاهُد» في أسفله <input type="checkbox" id="vxMark"></label>
+  <label class="f">اسم القارئ (اختياري) <input id="vxName" maxlength="40" placeholder="مثل: عبدالله"></label>
+  <p class="note warn" id="vxWarn"></p>
+  <div class="row"><button class="btn pri" id="vxGo">🎬 اصنع المقطع</button></div>
+ </div>
+ <div id="vxRun" hidden><div class="khbar" style="--kc:var(--green);direction:rtl"><i id="vxBar" style="width:0"></i></div><p id="vxProg" aria-live="polite"></p><p class="note">أبقِ الشاشة مفتوحة على التطبيق حتى ينتهي؛ تسمع التلاوة أثناء الصنع.</p><div class="row"><button class="btn" id="vxCancel">إلغاء</button></div></div>
+ <div id="vxDone" hidden><video id="vxOut" controls playsinline style="width:100%;max-height:50svh;border-radius:12px;background:#000"></video><p id="vxInfo"></p>
+  <div class="row"><button class="btn pri" id="vxShare">شارك المقطع</button><button class="btn" id="vxSave">احفظه في جهازي</button><button class="btn" id="vxAgain">اصنع مقطعًا آخر</button></div></div>
+</div></div>
+<div class="dlg" id="ksDlg" role="dialog" aria-modal="true" aria-labelledby="ksT"><div class="box sbox2" style="max-width:600px">
+ <div class="sth"><h3 id="ksT">معاني الكلمات</h3></div>
+ <div id="ksB"></div>
+ <p class="note" id="ksSrc"></p>
+ <div class="row"><button class="btn pri" id="ksNext">التالي ‹</button><button class="btn" id="ksAgain">أعد قراءة الآية</button><button class="btn" id="ksStop">أوقف الختمة</button></div>
 </div></div>
 <div class="dlg" id="khCmp" role="dialog" aria-modal="true" aria-labelledby="khCT"><div class="box sbox2" style="max-width:640px">
  <div class="sth"><h3 id="khCT">مقارنة الإنجاز</h3><button class="btn sm" data-close>إغلاق</button></div>
@@ -1106,14 +1229,14 @@ const toastEl=$('#toast');let tT;function toast(m,...a){try{say(String(m))}catch
 function toast0(m,ms){toastEl.textContent=m;toastEl.style.width=m.length>80?'min(92vw,380px)':'';toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),ms||2600)}
 
 /* ---------- settings ---------- */
-const DEF={tajweed:false,shuba:false,snd:'wood',mode:'hifz',mutMode:'all',mutMin:3,mutAuto:false,vol:3,blen:3,markErr:false,alert:true,vib:true,cheer:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
+const DEF={tajweed:false,shuba:false,snd:'wood',mode:'hifz',mutMode:'all',mutMin:3,mutAuto:false,vol:3,blen:3,markErr:false,alert:true,vib:true,cheer:true,vcStrip:true,before:3,words:1,hes:8,strict:2,peek:5,ghost:false,first:false,out:true,scale:1,autoRec:false,reciter:'Husary_Muallim_128kbps',rep:'1',rate:'1',showPlay:true};
 const set=Object.assign({},DEF,store.get('set',{}));
 if(store.get('sv',0)<3){set.before=3;set.markErr=false;set.strict=2}
 if(store.get('sv',0)<4){set.vol=3;set.blen=3}
 if(store.get('sv',0)<5){set.snd='uhoh';store.set('sv',5);store.set('set',set)}
 const SND_KEYS=['wood','drop','tick'];
 if(store.get('sv',0)<7){if(!SND_KEYS.includes(set.snd))set.snd='wood';store.set('sv',7);store.set('set',set)}
-const binds={oTaj:'tajweed',oShu:'shuba',oSnd:'snd',oMutMode:'mutMode',oMutMin:'mutMin',oMutAuto:'mutAuto',oVol:'vol',oBlen:'blen',oMark:'markErr',oAlert:'alert',oVib:'vib',oCheer:'cheer',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
+const binds={oTaj:'tajweed',oShu:'shuba',oSnd:'snd',oMutMode:'mutMode',oMutMin:'mutMin',oMutAuto:'mutAuto',oVol:'vol',oBlen:'blen',oMark:'markErr',oAlert:'alert',oVib:'vib',oCheer:'cheer',oVcs:'vcStrip',oBefore:'before',oWords:'words',oHes:'hes',oStrict:'strict',oPeek:'peek',oGhost:'ghost',oFirst:'first',oOut:'out',oScale:'scale',autoRec:'autoRec',rep:'rep',rate:'rate',showPlay:'showPlay',reciter:'reciter'};
 
 /* ---------- data ---------- */
 let D,AY=[],GW=[],ayaAt={},pageLines={};
@@ -1142,7 +1265,7 @@ const V={on:false};const RV={on:false,list:[],i:0,rep:1,r:0,clean:true,mastered:
 const T={on:false,qs:[],qi:0,res:[],t0:0,pausedMs:0,pauseAt:0,paused:false,limit:0,label:'',cfg:null};
 const S={g0:0,g1:-1,pos:0,uttBase:0,st:null,fl:null,nErr:0,nStuck:0,nHint:0,nPeek:0,errs:[],errPos:-1,errHere:0,t0:0,tAcc:0,running:false,lastProg:0,view:1,follow:true,done:false,label:''};
 // st: 0 outside,1 hidden,2 recited,3 hinted,4 skipped ; fl bit1 error
-function setRange(g0,g1,label){try{LK.cand.clear();LK.done.clear();LK.cur=null;$('#lkBar').hidden=true}catch(e){}if(MD.on&&(g0!==S.g0||g1!==S.g1)){MD.on=false;$('#mdBar').hidden=true}if(LS.only&&!String(label).startsWith('تطبيق:'))lsEnd();
+function setRange(g0,g1,label){if(KS&&KS.on&&!KS.keep)ksEnd();try{LK.cand.clear();LK.done.clear();LK.cur=null;$('#lkBar').hidden=true}catch(e){}if(MD.on&&(g0!==S.g0||g1!==S.g1)){MD.on=false;$('#mdBar').hidden=true}if(LS.only&&!String(label).startsWith('تطبيق:'))lsEnd();
  saveSess();lastMutAya=-1;mdrReset();if(V.on){V.on=false;$('#vBar').hidden=true}
  if(!S.st){S.st=new Uint8Array(GW.length);S.fl=new Uint8Array(GW.length)}
  S.st.fill(0);S.fl.fill(0);for(let i=g0;i<=g1;i++)S.st[i]=1;
@@ -1187,9 +1310,10 @@ function paint(g){const el=wEl[g];if(!el)return;const st=S.st?S.st[g]:0;const W=
  let c='w '+['o','h','r','n','x'][st];if(set.markErr&&S.fl&&S.fl[g]&1&&st===2)c+=' e2';if(V.on){const x=ERRW[g];if(x){if(x[1])c+=' er';else if(x[0])c+=' ec'}}if(set.shuba&&SHU&&SHU.has(g))c+=' shd';
  if(set.first&&st===1&&(g===AY[W.ay].g0))c+=' f';
  if(st===1&&g===S.pos&&!S.done)c+=' cur';
- if(el.classList.contains('pk'))c+=' pk';if(el.classList.contains('pl'))c+=' pl';
+ if(el.classList.contains('pk'))c+=' pk';if(el.classList.contains('pl'))c+=' pl';if(el.classList.contains('vrc'))c+=' vrc';
+ if(KS&&KS.on&&KS.solo!=null){if(W.ay!==KS.solo)c+=' kdim';else if(KS.gw&&KS.gw.has(g))c+=' kgw'}
  el.className=c;if(st===1&&!S.nazar&&!c.includes(' pk'))el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');
- const e=eEl[g];if(e){const vis=st!==1;e.className='en '+(st===0?'o':vis?'':'h')+(e.classList.contains('pk')?' pk':'')+(e.classList.contains('pl')?' pl':'')}
+ const e=eEl[g];if(e){const vis=st!==1;e.className='en '+(st===0?'o':vis?'':'h')+(e.classList.contains('pk')?' pk':'')+(e.classList.contains('pl')?' pl':'')+(e.classList.contains('vrc')?' vrc':'')+(KS&&KS.on&&KS.solo!=null&&W.ay!==KS.solo?' kdim':'')}
 }
 const ORNSVG='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 3l4.5 12.5L37 20l-12.5 4.5L20 37l-4.5-12.5L3 20l12.5-4.5z" fill="var(--paper)"/><circle cx="20" cy="20" r="4.5" fill="currentColor" stroke="none"/></svg>';
 const ORN=['tr','tl','br','bl'].map(c=>`<i class="orn ${c}" aria-hidden="true">${ORNSVG}</i>`).join('');
@@ -1447,7 +1571,7 @@ function peek(mode){if(!D)return;const cur=GW[Math.min(S.pos,S.g1)];if(S.view!==
 function clearPeek(){clearTimeout(peekT);for(const el of pageEl.querySelectorAll('.pk'))el.classList.remove('pk');for(const g in wEl)paint(+g)}
 
 /* ---------- stats / UI ---------- */
-function updStats(){try{if(MD.on)mdBar()}catch(e){}try{sbUpd()}catch(e){}try{fxRun()}catch(e){}
+function updStats(){try{if(KS&&KS.on)ksCheck()}catch(e){}try{if(MD.on)mdBar()}catch(e){}try{sbUpd()}catch(e){}try{fxRun()}catch(e){}
 const tot=S.g1-S.g0+1,done=Math.max(0,Math.min(tot,S.pos-S.g0));
  $('#progTxt').textContent=AR(done)+' / '+AR(tot)+' كلمة';$('#progBar').style.width=(tot?done/tot*100:0)+'%';
  const A=AY[GW[Math.min(S.pos,S.g1)].ay];$('#curAya').textContent=clean(D.suras[A.s-1][0])+'، الآية '+AR(A.a);
@@ -1522,7 +1646,7 @@ if(IN_ART)$('#audNote').textContent='تشغيل أصوات القراء يعمل
 let HOLD={on:false,mic:false};
 function micHold(on){if(on){if(HOLD.on)return;HOLD.on=true;HOLD.mic=!!S.running;if(S.running&&eng){eng.stop();if(!UI.blind)toast('أُوقف الاستماع إليك أثناء تلاوة الشيخ، ويعود بعدها')}}
  else{if(!HOLD.on)return;HOLD.on=false;if(HOLD.mic&&eng&&!S.running&&!S.done){HOLD.mic=false;S.uttBase=S.pos;S.lastProg=Date.now();try{eng.start()}catch(e){}}HOLD.mic=false}}
-function playFrom(k){if(!$('#talqin').checked)micHold(true);const A=AY[k];PQ={k,left:+set.rep};aud.src=`https://everyayah.com/data/${set.reciter}/${String(A.s).padStart(3,'0')}${String(A.a).padStart(3,'0')}.mp3`;aud.playbackRate=+set.rate;
+function playFrom(k){if(!$('#talqin').checked)micHold(true);const A=AY[k];PQ={k,left:+set.rep};aud.src=vcU(k)||`https://everyayah.com/data/${set.reciter}/${String(A.s).padStart(3,'0')}${String(A.a).padStart(3,'0')}.mp3`;aud.playbackRate=+set.rate;
  showPlaying(k);aud.play().catch(()=>{$('#audNote').textContent='تعذر تشغيل الصوت؛ تحقق من الاتصال بالإنترنت.'})}
 function showPlaying(k){for(const el of pageEl.querySelectorAll('.pl'))el.classList.remove('pl');if(k==null)return;const A=AY[k];
  if(GW[A.g0].p!==S.view){S.view=GW[A.g0].p;render()}if(set.showPlay&&!$('#talqin').checked)for(let g=A.g0;g<=A.g1;g++){wEl[g]&&wEl[g].classList.add('pl');eEl[g]&&eEl[g].classList.add('pl')}for(let g=A.g0;g<=A.g1;g++)paint(g)}
@@ -1562,7 +1686,7 @@ function saveSess(){if(T.on||RV.on||!S.st||!S.id||S.pos<=S.g0)return;const x=sta
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSess()});
 addEventListener('pagehide',saveSess);
 function splitErr(){const c=[],r=[];for(let g=S.g0;g<=S.g1;g++){if(S.st[g]===3)r.push(g);else if(S.st[g]===2&&(S.fl[g]&1))c.push(g)}return{c,r}}
-function finish(){if(CO.on&&!T.on){S.done=true;if(eng&&S.running)eng.stop();coDone();return}if(MD.on&&!T.on){S.done=true;if(eng&&S.running)eng.stop();logPass(S.g0,S.g1+1);mdReport();return}if(RV.on){S.done=true;logPass(S.pos,S.g1+1);rvDone();return}S.done=true;const wasRun=S.running;if(eng&&S.running)eng.stop();if(T.on){testQDone(wasRun);return}const{acc}=stats();logPass(S.g0,S.g1+1);if(S.kh)khDone(S.kh);S.ryhSent=false;if(RYH){try{const x=stats(),sp=splitErr(),A0=AY[GW[S.g0].ay],A1=AY[GW[S.g1].ay];const ref=g=>{const A=AY[GW[g].ay];return{w:GW[g].t,s:A.s,a:A.a}};S.ryhSent=ryhPost({type:'result',label:S.label,s:A0.s,a1:A0.a,s2:A1.s,a2:A1.a,acc:x.acc,tot:x.tot,done:x.done,err:S.nErr,hint:S.nHint,peek:S.nPeek,stuck:S.nStuck,dur:x.dur,nazar:!!S.nazar,forgot:sp.r.map(ref),fixed:sp.c.map(ref)})}catch(e){}}
+function finish(){if(KS&&KS.on&&!KS.fin&&!T.on){if(KS.waiting)return;if(ksCheck())return}if(CO.on&&!T.on){S.done=true;if(eng&&S.running)eng.stop();coDone();return}if(MD.on&&!T.on){S.done=true;if(eng&&S.running)eng.stop();logPass(S.g0,S.g1+1);mdReport();return}if(RV.on){S.done=true;logPass(S.pos,S.g1+1);rvDone();return}S.done=true;const wasRun=S.running;if(eng&&S.running)eng.stop();if(T.on){testQDone(wasRun);return}const{acc}=stats();logPass(S.g0,S.g1+1);if(S.kh)khDone(S.kh);S.ryhSent=false;if(RYH){try{const x=stats(),sp=splitErr(),A0=AY[GW[S.g0].ay],A1=AY[GW[S.g1].ay];const ref=g=>{const A=AY[GW[g].ay];return{w:GW[g].t,s:A.s,a:A.a}};S.ryhSent=ryhPost({type:'result',label:S.label,s:A0.s,a1:A0.a,s2:A1.s,a2:A1.a,acc:x.acc,tot:x.tot,done:x.done,err:S.nErr,hint:S.nHint,peek:S.nPeek,stuck:S.nStuck,dur:x.dur,nazar:!!S.nazar,forgot:sp.r.map(ref),fixed:sp.c.map(ref)})}catch(e){}}if(KS&&KS.on)ksEnd();
  for(const g in wEl)paint(+g);
  $('#repT').textContent=S.nazar?'تمت القراءة، بارك الله فيك':'تمت المراجعة، بارك الله فيك';$('#repAcc').textContent=AR(acc)+'٪';$('#repSub').textContent=S.label+' — نسبة الكلمات التي قرأتها دون خطأ أو تلميح'+(S.ryhSent&&!S.nazar?' · ✓ أُرسلت الدرجة إلى حسابك في رياحين':'');
  const sp=splitErr();$('#repStats').innerHTML=[['e',sp.c.length,'استدركتها'],['n',sp.r.length,'ذُكِّرت بها'],['',S.nPeek,'نظرات'],['',S.nStuck,'توقفات']].map(x=>`<div class="${x[0]}"><b>${AR(x[1])}</b><span>${x[2]}</span></div>`).join('');
@@ -1721,7 +1845,7 @@ if(!standalone()&&!IN_ART&&!RYH)$('#instBtn').hidden=false;// يظهر لكل م
 $('#instBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;if(instEvt){instEvt.prompt();instEvt.userChoice.then(c=>{if(c&&c.outcome==='accepted')$('#instBtn').hidden=true}).finally(()=>{instEvt=null})}else openInst()});
 $('#instNow').onclick=()=>{if(!instEvt)return;close('instDlg');instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;$('#instBtn').hidden=true})};
 /* ---------- updates ---------- */
-const APP_BUILD=77,APP_LABEL='1.77',APP_NOTES=["دقة السماع: الكلمتان الموصولتان بهمزة وصل إذا دمجهما المتعرّف أو قسمهما في غير موضعهما: «أمتّنا اثنتين» ← «امتنتين»، و«وأحييتنا اثنتين» ← «واحييت لثنتين»، و«ربنا اغفر» ← «ربنغفر»", "دقة السماع: التاء المربوطة في الوصل إذا كتبها المتعرّف مفتوحة (كلمةُ ربك ← كلمت، رحمة الله ← رحمت)، والهاء بين حرفين إذا أسقطها (وقِهِم ← وقيم، وقم)", "دقة السماع: الحروف المقطّعة بأسمائها متصلة أو منفصلة (حم ← حميم، حاميم؛ يس ← ياسين؛ طسم ← طاسين ميم؛ عسق ← عين سينقاف)، و«ذي/ذو» قبل «ال» (ذي الطول ← بالطول، ذي القوة ← ذلقوة)، والهاء إذا كتبها المتعرّف همزة (وهمّت ← وأمت)", "لا تظهر الكلمة قبل أن يقرأها القارئ: أُلغيت المعاينة الباهتة لما بعد موضعه، ولا تظهر آخر كلمة في السماع المؤقت حتى تثبت", "دقة السماع: النون والميم المتقاربتان في الإدغام والإقلاب والإخفاء: «وكن من» ← «وكم من» أو «وكمّن»، و«لكنت» ← «لكم منت»، و«من بعد» ← «مم بعد»", "دقة السماع: الحرف المشدد إذا كتبه المتعرّف مكررًا أو مفردًا (ضرّه ← ضرره، هنّ ممسكات ← هن مسكات)، وجمع المؤنث إذا كتبه مفردًا أو بنون (كاشفات ← كاشفة، كاشفاتن)، وهاء الصلة (رحمتِهِ ← رحمتي، رحمتو)", "دقة السماع: «اللذي/اللتي/اللاتي» كما يكتبها المتعرّف تُقبل، والذال إذا كتبها زايًا أو دالًا (ذي ← زي، دي، ذلك ← زلك)، و«ذي انتقام» إذا كتبها «ذي الانتقام» أو «الذي انتقام»", "«أسهل طريقة للحفظ»: حُذف تبويب المطوية وكل ما يتعلق بها، وبقي مختصر الكتاب وحده", "حُذفت نغمات الفرح من الاختبار والمسابقة، فلا موسيقى فيهما، وبقيت النجوم وعبارات التشجيع", "تهنئة الكلمات المتتالية لا تظهر عند انتهاء السؤال، حتى لا تزاحم بطاقة النجوم", "الاختبار والمسابقة صارا أكثر حماسًا: نجوم لكل سؤال (من ١ إلى ٣)، وتشجيع ونجوم متطايرة، و🔥 للإجابات المتتالية، وتهنئة أثناء التسميع على الكلمات المتتالية بلا خطأ، ومطر نجوم وعدّاد ورقم قياسي في النتيجة، ونجوم كل متسابق في الترتيب", "همزة الوصل بعد الفاء والواو: «فامنن» تُسمع «فمن» أو «فممن» أو «فمنن»، و«فاجمعوا» «فجمعوا»، فتُقبل", "الأعداد: إذا كتبها المتعرّف أرقامًا (تسع وتسعون ← ٩٩) طابقها التطبيق بألفاظها، في الأعداد المركّبة والمئات والألوف", "دقة السماع: «ال» الشمسية في الوصل كـ«ذي الذكر» تُسمع «للذكر»، والكلمتان إذا قسمهما المتعرّف في غير موضعهما كـ«ولات حين» تُسمع «ولا تحين»", "دقة السماع عند الوصل: «صالِ الجحيم» و«نجزي المحسنين» و«لمن المرسلين» و«لهم المنصورون» تُقبل كما تُنطق موصولة، والتنوين المنطوق نونًا كـ«مليمٌ فلولا»، والضاد في «المدحضين»", "إصلاح: لا يُظهر التطبيق الكلمة التالية قبل أن تتمّ قراءتها؛ فالكلمة التي بدأتها ولم تُتمّها تنتظر حتى تُتمّها", "الضاد: صار التطبيق يقبلها إذا التقطها المتعرّف ظاءً أو طاءً أو دالًا (مثل «ولقد ضل» تُسمع «طل»)، في كل كلمات القرآن", "«أخطأ التطبيق في سماعي»: تعدّل بنفسك الصورة التي يقبلها التطبيق، وتراجع ما قبلته وتحذفه", "تنبيه: «تعاهُد» نسخة تجريبية، فساهم معنا في تصحيح كل خطأ وتوفير كل ميزة", "جديد: «أخطأ التطبيق في سماعي»: إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»، فترى ما سمعه منك، وتلغي احتسابها، ويقبلها جهازك مستقبلًا، وتبلّغ المطوّر ليصلحه للجميع", "إصلاح: كلمات الإدغام مثل «كِدتَّ» و«عَبَدتُّم» و«أَحَطتُ» لم تعد تُعدّ خطأً حين يلتقطها المتعرّف كما تُنطق", "تنبيه دائم أعلى المصحف إذا كان «التلقين» أو «وضع المكفوفين» مفعّلًا، مع زر لإطفائه بضغطة، وتأكيد قبل تفعيل وضع المكفوفين من الإعدادات", "تعريف بصوت بدء الاستماع وانتهائه في أندرويد: يصدر من المتصفح لا من التطبيق، وليس تنبيهًا على خطأ (يظهر مرة واحدة، وفي الدليل)", "إصلاح «علّمني القراءة» و«ساعدني في الحفظ»: يُغلق المايكروفون تمامًا قبل أن يبدأ الشيخ فلا يُخفض صوته، ويأتي دورك فور انتهاء الشيخ دون انتظار السكتة الطويلة في آخر ملف الآية، وتُجهَّز الآية التالية مسبقًا", "إصلاح «علّمني القراءة»: لا يلتقط التطبيق صوت الشيخ ولا ينبّه أثناء قراءته، ويبدأ الاستماع إليك بعد أن ينتهي", "سهولة الوصول: زر لتفعيل وضع المكفوفين يصل إليه قارئ الشاشة أولًا، وأزرار Enter والمسافة صارت تعمل على الأزرار بلوحة المفاتيح، والتنقل يبقى داخل النوافذ", "إصلاح «اقرأ وأرسل للتصحيح»: زر «إيقاف التسجيل» صار ظاهرًا دائمًا في أسفل الشاشة، وزر التسميع يوقف التسجيل، ويعود التسميع الآلي بعده", "إصلاح: إسقاط واو العطف أو فائه (أو زيادتهما) في أول الآية أو أثنائها صار يُعدّ خطأً، ولا تظهر الكلمة حتى تقرأها كاملة", "جديد: «اقرأ وأرسل للتصحيح»: سجّل قراءتك صوتًا أو فيديو وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح", "زر «ثبّت التطبيق» يظهر دائمًا ما دام التطبيق غير مثبّت، وشرح التثبيت صار يشمل كروم آيفون وهواوي وشاومي وفايرفوكس", "جديد: ختمات متعددة للحفظ والقراءة والتعلّم، لكل منها اسم ولون وتاريخ بداية وتاريخ هدف، مع مقارنة الإنجاز بالخطة ورسم يومي", "بصمة الصوت أدق: تقيس الطبقة والنبرة وسرعة التلاوة على سورة الفاتحة", "جديد: «أسهل طريقة للحفظ»: مختصر كتاب الشيخ د. عبدالمحسن القاسم في الحفظ والمراجعة والإتقان، مع الفروق بينهما، وزر يطبّق الطريقة", "جديد: «بصمة الصوت»: سجّل صوتك وأنت تقرأ، فيقترح عليك التطبيق أقرب القرّاء إلى طبقة صوتك، ويجعله شيخك بضغطة", "التكرار صار مفتوحًا: تكتب العدد الذي تريده في «ساعدني في الحفظ» (الافتراضي ١٠)، و«ثبّت حفظي» (الافتراضي ٢٠)، و«علّمني القراءة» (الافتراضي ٣)", "«ثبّت حفظي»: خيار تكرار الوجه كاملًا إذا أخطأت فيه، بدل الآية وحدها", "جديد: ستة ثيمات للتطبيق: المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي", "جديد: «كرات عائمة» للأدوات بدل القائمة الجانبية، وتكبير خط الواجهة", "جديد: وضع المكفوفين وضعاف البصر: إعلانات لقارئ الشاشة، وإسماع الكلمة بصوت القارئ، واختصارات لوحة المفاتيح", "جديد: «ساعدني في الحفظ»: تحفظ آية آية، تسمعها من الشيخ ثم تسمّعها من حفظك العدد الذي تختاره، وتربطها بما قبلها", "جديد: «ثبّت حفظي»: إذا أخطأت في آية لم تنتقل حتى تكررها عشرين مرة أو العدد الذي تختاره", "جديد: «علّمني القراءة»: يقرأ الشيخ الآية ثم تقرؤها، ويبيّن لك التطبيق الكلمة التي أخطأت فيها", "جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"];
+const APP_BUILD=83,APP_LABEL='1.83',APP_NOTES=["«ختمتي بصوتي»: الانتقال التلقائي إلى الآية التالية حين تسكت بعد إتمامها، بلا ضغط «التالية»، مع اختيار مدة السكوت وزر «تلقائي» في شريط التسجيل، وتنتقل الشاشة إلى الآية التي تسجّلها أو تسمعها", "«ختمتي بصوتي»: شرح «كيف تعمل؟ خطوة خطوة» داخل النافذة للتسجيل والاستماع والمقطع والحجم والنسخة الاحتياطية، ويُفتح وحده لمن لم يسجّل بعد", "«ختمتي بصوتي»: تظهر الآيات كاملة مقروءة أثناء التسجيل والاستماع، ولو كان إخفاء ما خارج المقطع مفعّلًا، وتبرز الآية التي تسجّلها", "مقطع فيديو من «ختمتي بصوتي»: الآيات بخط المصحف مع صوتك، بثلاثة مقاسات وخمس خلفيات واسم السورة والبسملة واسم القارئ، مع تقدير الحجم، والحفظ والمشاركة", "التسجيل بالكاميرا في «ختمتي بصوتي»، مع التنبيه لحجمه، وصورتك في المقطع والآية فوقها", "«ختمتي بصوتي» بارزة: شريط فوق المصحف بنسبة ما سجّلته وزر «أكمل» يبدأ التسجيل من حيث توقفت، وأول القائمة، وكرة عائمة، وميزة اليوم", "ختمتي بصوتي: سجّل القرآن بصوتك آية آية لختمة كاملة أو جزء أو حزب أو سورة أو وجه أو آيات، واستمع إليها، واجعل صوتك هو الشيخ، مع نسخة احتياطية", "ختمة غريب الكلمات: آية فيها غريب تظهر وحدها، وبعد قراءتها تظهر معاني كلماتها من «الميسر في غريب القرآن الكريم»", "ختمة التفسير: آية آية أو وجهًا وجهًا، وبعد القراءة يظهر التفسير من «التفسير الميسر»", "دقة السماع: الكلمتان الموصولتان بهمزة وصل إذا دمجهما المتعرّف أو قسمهما في غير موضعهما: «أمتّنا اثنتين» ← «امتنتين»، و«وأحييتنا اثنتين» ← «واحييت لثنتين»، و«ربنا اغفر» ← «ربنغفر»", "دقة السماع: التاء المربوطة في الوصل إذا كتبها المتعرّف مفتوحة (كلمةُ ربك ← كلمت، رحمة الله ← رحمت)، والهاء بين حرفين إذا أسقطها (وقِهِم ← وقيم، وقم)", "دقة السماع: الحروف المقطّعة بأسمائها متصلة أو منفصلة (حم ← حميم، حاميم؛ يس ← ياسين؛ طسم ← طاسين ميم؛ عسق ← عين سينقاف)، و«ذي/ذو» قبل «ال» (ذي الطول ← بالطول، ذي القوة ← ذلقوة)، والهاء إذا كتبها المتعرّف همزة (وهمّت ← وأمت)", "لا تظهر الكلمة قبل أن يقرأها القارئ: أُلغيت المعاينة الباهتة لما بعد موضعه، ولا تظهر آخر كلمة في السماع المؤقت حتى تثبت", "دقة السماع: النون والميم المتقاربتان في الإدغام والإقلاب والإخفاء: «وكن من» ← «وكم من» أو «وكمّن»، و«لكنت» ← «لكم منت»، و«من بعد» ← «مم بعد»", "دقة السماع: الحرف المشدد إذا كتبه المتعرّف مكررًا أو مفردًا (ضرّه ← ضرره، هنّ ممسكات ← هن مسكات)، وجمع المؤنث إذا كتبه مفردًا أو بنون (كاشفات ← كاشفة، كاشفاتن)، وهاء الصلة (رحمتِهِ ← رحمتي، رحمتو)", "دقة السماع: «اللذي/اللتي/اللاتي» كما يكتبها المتعرّف تُقبل، والذال إذا كتبها زايًا أو دالًا (ذي ← زي، دي، ذلك ← زلك)، و«ذي انتقام» إذا كتبها «ذي الانتقام» أو «الذي انتقام»", "«أسهل طريقة للحفظ»: حُذف تبويب المطوية وكل ما يتعلق بها، وبقي مختصر الكتاب وحده", "حُذفت نغمات الفرح من الاختبار والمسابقة، فلا موسيقى فيهما، وبقيت النجوم وعبارات التشجيع", "تهنئة الكلمات المتتالية لا تظهر عند انتهاء السؤال، حتى لا تزاحم بطاقة النجوم", "الاختبار والمسابقة صارا أكثر حماسًا: نجوم لكل سؤال (من ١ إلى ٣)، وتشجيع ونجوم متطايرة، و🔥 للإجابات المتتالية، وتهنئة أثناء التسميع على الكلمات المتتالية بلا خطأ، ومطر نجوم وعدّاد ورقم قياسي في النتيجة، ونجوم كل متسابق في الترتيب", "همزة الوصل بعد الفاء والواو: «فامنن» تُسمع «فمن» أو «فممن» أو «فمنن»، و«فاجمعوا» «فجمعوا»، فتُقبل", "الأعداد: إذا كتبها المتعرّف أرقامًا (تسع وتسعون ← ٩٩) طابقها التطبيق بألفاظها، في الأعداد المركّبة والمئات والألوف", "دقة السماع: «ال» الشمسية في الوصل كـ«ذي الذكر» تُسمع «للذكر»، والكلمتان إذا قسمهما المتعرّف في غير موضعهما كـ«ولات حين» تُسمع «ولا تحين»", "دقة السماع عند الوصل: «صالِ الجحيم» و«نجزي المحسنين» و«لمن المرسلين» و«لهم المنصورون» تُقبل كما تُنطق موصولة، والتنوين المنطوق نونًا كـ«مليمٌ فلولا»، والضاد في «المدحضين»", "إصلاح: لا يُظهر التطبيق الكلمة التالية قبل أن تتمّ قراءتها؛ فالكلمة التي بدأتها ولم تُتمّها تنتظر حتى تُتمّها", "الضاد: صار التطبيق يقبلها إذا التقطها المتعرّف ظاءً أو طاءً أو دالًا (مثل «ولقد ضل» تُسمع «طل»)، في كل كلمات القرآن", "«أخطأ التطبيق في سماعي»: تعدّل بنفسك الصورة التي يقبلها التطبيق، وتراجع ما قبلته وتحذفه", "تنبيه: «تعاهُد» نسخة تجريبية، فساهم معنا في تصحيح كل خطأ وتوفير كل ميزة", "جديد: «أخطأ التطبيق في سماعي»: إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»، فترى ما سمعه منك، وتلغي احتسابها، ويقبلها جهازك مستقبلًا، وتبلّغ المطوّر ليصلحه للجميع", "إصلاح: كلمات الإدغام مثل «كِدتَّ» و«عَبَدتُّم» و«أَحَطتُ» لم تعد تُعدّ خطأً حين يلتقطها المتعرّف كما تُنطق", "تنبيه دائم أعلى المصحف إذا كان «التلقين» أو «وضع المكفوفين» مفعّلًا، مع زر لإطفائه بضغطة، وتأكيد قبل تفعيل وضع المكفوفين من الإعدادات", "تعريف بصوت بدء الاستماع وانتهائه في أندرويد: يصدر من المتصفح لا من التطبيق، وليس تنبيهًا على خطأ (يظهر مرة واحدة، وفي الدليل)", "إصلاح «علّمني القراءة» و«ساعدني في الحفظ»: يُغلق المايكروفون تمامًا قبل أن يبدأ الشيخ فلا يُخفض صوته، ويأتي دورك فور انتهاء الشيخ دون انتظار السكتة الطويلة في آخر ملف الآية، وتُجهَّز الآية التالية مسبقًا", "إصلاح «علّمني القراءة»: لا يلتقط التطبيق صوت الشيخ ولا ينبّه أثناء قراءته، ويبدأ الاستماع إليك بعد أن ينتهي", "سهولة الوصول: زر لتفعيل وضع المكفوفين يصل إليه قارئ الشاشة أولًا، وأزرار Enter والمسافة صارت تعمل على الأزرار بلوحة المفاتيح، والتنقل يبقى داخل النوافذ", "إصلاح «اقرأ وأرسل للتصحيح»: زر «إيقاف التسجيل» صار ظاهرًا دائمًا في أسفل الشاشة، وزر التسميع يوقف التسجيل، ويعود التسميع الآلي بعده", "إصلاح: إسقاط واو العطف أو فائه (أو زيادتهما) في أول الآية أو أثنائها صار يُعدّ خطأً، ولا تظهر الكلمة حتى تقرأها كاملة", "جديد: «اقرأ وأرسل للتصحيح»: سجّل قراءتك صوتًا أو فيديو وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح", "زر «ثبّت التطبيق» يظهر دائمًا ما دام التطبيق غير مثبّت، وشرح التثبيت صار يشمل كروم آيفون وهواوي وشاومي وفايرفوكس", "جديد: ختمات متعددة للحفظ والقراءة والتعلّم، لكل منها اسم ولون وتاريخ بداية وتاريخ هدف، مع مقارنة الإنجاز بالخطة ورسم يومي", "بصمة الصوت أدق: تقيس الطبقة والنبرة وسرعة التلاوة على سورة الفاتحة", "جديد: «أسهل طريقة للحفظ»: مختصر كتاب الشيخ د. عبدالمحسن القاسم في الحفظ والمراجعة والإتقان، مع الفروق بينهما، وزر يطبّق الطريقة", "جديد: «بصمة الصوت»: سجّل صوتك وأنت تقرأ، فيقترح عليك التطبيق أقرب القرّاء إلى طبقة صوتك، ويجعله شيخك بضغطة", "التكرار صار مفتوحًا: تكتب العدد الذي تريده في «ساعدني في الحفظ» (الافتراضي ١٠)، و«ثبّت حفظي» (الافتراضي ٢٠)، و«علّمني القراءة» (الافتراضي ٣)", "«ثبّت حفظي»: خيار تكرار الوجه كاملًا إذا أخطأت فيه، بدل الآية وحدها", "جديد: ستة ثيمات للتطبيق: المدينة، والليل، والورق العتيق، والأزرق الهادئ، والبنفسجي الوقور، والتباين العالي", "جديد: «كرات عائمة» للأدوات بدل القائمة الجانبية، وتكبير خط الواجهة", "جديد: وضع المكفوفين وضعاف البصر: إعلانات لقارئ الشاشة، وإسماع الكلمة بصوت القارئ، واختصارات لوحة المفاتيح", "جديد: «ساعدني في الحفظ»: تحفظ آية آية، تسمعها من الشيخ ثم تسمّعها من حفظك العدد الذي تختاره، وتربطها بما قبلها", "جديد: «ثبّت حفظي»: إذا أخطأت في آية لم تنتقل حتى تكررها عشرين مرة أو العدد الذي تختاره", "جديد: «علّمني القراءة»: يقرأ الشيخ الآية ثم تقرؤها، ويبيّن لك التطبيق الكلمة التي أخطأت فيها", "جديد: «مسابقة الحفظ»: تحدّي اليوم، ومسابقة مع نفسك أو غيرك، وأسئلة: أكمل بصوتك، وأين وردت الآية، وبماذا خُتمت", "لوحة ترتيب مشتركة: أرسل نتيجتك فتظهر مع نتائج كل من أجاب عن التحدي نفسه، ولتحدّي اليوم لوحة لكل مستوى", "«أنشئ تحديًا وأرسله»: ينظّم المعلم مسابقة لطلابه دون أن يشارك فيها، ويتابع ترتيبهم في لوحة الترتيب", "شرح وافٍ لطريقة المسابقة في أعلى نافذتها", "رمز تحدٍّ ورابط تشاركه، فيجيب غيرك عن الأسئلة نفسها", "جديد: «المدارسة»: قراءة بالتناوب على جهاز واحد مع تقرير لكل مشارك", "نافذة «رأيك» تظهر بعد خمسة أيام من الاستعمال، ثم مرة كل يومين حتى تكتب رأيك، دون أن تمنعك من التطبيق"],APP_FEAT=[["🎬 مقطع فيديو من تلاوتك", "من «ختمتي بصوتي» اصنع مقطعًا تظهر فيه الآيات بخط المصحف مع صوتك، طوليًّا للحالات أو عرضيًّا ليوتيوب، وأرسله في واتساب.", "vc"], ["📹 التسجيل بالكاميرا", "سجّل آياتك بالفيديو فتظهر صورتك في المقطع والآية فوقها. حجمه كبير، فاجعله للسور القصيرة.", "vc"], ["🎙️ ختمتي بصوتي", "سجّل القرآن بصوتك الحقيقي آية آية حتى تكتمل لك ختمة كاملة بصوتك. وفوق المصحف شريط بنسبتك، وزر «أكمل» يبدأ التسجيل من حيث توقفت.", "vc"], ["📖 ختمة غريب الكلمات", "تقرأ نظرًا، فإذا جاءت آية فيها غريب ظهرت وحدها، فإذا قرأتها ظهرت معاني كلماتها، ثم «التالي».", "gharib"], ["📚 ختمة التفسير", "تقرأ آية آية أو وجهًا وجهًا، وبعد كل آية أو وجه يظهر تفسيره من «التفسير الميسر».", "tafsir"]];
 $('#verLbl').addEventListener('click',()=>showNew());$('#verLbl').style.cursor='pointer';$('#verLbl').title='ما الجديد';
 $('#verLbl').textContent=APP_LABEL.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let updInfo=null;
@@ -1740,7 +1864,11 @@ $('#updLater').onclick=()=>{$('#updBar').hidden=true;try{sessionStorage.setItem(
 $('#updNow').onclick=()=>{try{if(eng&&S.running)eng.stop()}catch(e){}saveSess();stopPlay();const u=new URL(location.href);u.searchParams.set('v',updInfo.build);u.hash='';location.replace(u.href)};
 $('#updCheck').onclick=()=>checkUpd(true);
 // نافذة «ما الجديد» تظهر مرة واحدة عند أول فتح لإصدار جديد
-function showNew(){$('#newV').textContent='الإصدار '+AR(APP_LABEL);$('#newL').replaceChildren(...APP_NOTES.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));open('newDlg')}
+const NEWGO={vc:()=>vcOpen(),gharib:()=>{KF.type='gharib';store.set('khLastTy','gharib');khForm(null)},tafsir:()=>{store.set('khLastTy','tafsir');khForm(null)}};
+function showNew(){$('#newV').textContent='الإصدار '+AR(APP_LABEL);const F=APP_FEAT||[];
+ $('#newF').innerHTML=F.map((f,i)=>`<div class="nwf"><b>${H(f[0])}</b><p>${H(f[1])}</p>${f[2]&&NEWGO[f[2]]?`<button class="btn sm pri" data-nw="${f[2]}">جرّبها</button>`:''}</div>`).join('');
+ $$('#newF [data-nw]').forEach(b=>b.onclick=()=>{close('newDlg');setTimeout(NEWGO[b.dataset.nw],200)});
+ $('#newL').replaceChildren(...APP_NOTES.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));$('#newD').open=!F.length;open('newDlg')}
 $('#newGuide').onclick=()=>{close('newDlg');open('guideDlg')};
 {const seen=store.get('seenBuild',0),old=!!(store.get('last',null)||store.get('hist',null));if(APP_NOTES.length&&(seen?seen<APP_BUILD:old))setTimeout(showNew,1200);store.set('seenBuild',APP_BUILD)}
 setTimeout(()=>checkUpd(false),4000);setInterval(()=>checkUpd(false),15*60*1000);
@@ -1771,7 +1899,7 @@ $('#bmGo').onclick=()=>{close('posDlg');resume(store.get('bm',null))};
 $('#bmSave').onclick=()=>bmSave(true);
 // khatmas
 /* ---------- الختمات المتعددة ---------- */
-const KHT={hifz:'ختمة حفظ',nazar:'ختمة قراءة',teach:'ختمة تعلّم'},KHC=['#1f7a5c','#b8862b','#7a4fb5','#2a6fb0','#c0563b','#2b8f8f','#9c3d6e','#5b6b2f'];
+const KHT={hifz:'ختمة حفظ',nazar:'ختمة قراءة',teach:'ختمة تعلّم',gharib:'ختمة غريب الكلمات',tafsir:'ختمة التفسير'},KHC=['#1f7a5c','#b8862b','#7a4fb5','#2a6fb0','#c0563b','#2b8f8f','#9c3d6e','#5b6b2f'];
 const DAY=864e5,dISO=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},dParse=v=>{if(!v)return 0;const[a,b,c]=v.split('-').map(Number);return new Date(a,b-1,c).getTime()},d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 function khLoad(){let L=store.get('khs',null);if(L)return L;L={list:[],last:null,seq:0};const K=store.get('kh',{});
  for(const t of['hifz','nazar']){const k=K[t];if(!k)continue;(k.done||[]).forEach(d=>L.list.push({id:++L.seq,type:t,name:KHT[t]+' '+AR(d.n),color:KHC[t==='hifz'?0:1],g0:0,g1:GW.length-1,g:GW.length-1,start:d.start,goal:0,end:d.end,hist:[]}));
@@ -1806,7 +1934,10 @@ function khFill(){if(!D)return;const L=khLoad();const act=L.list.filter(k=>!k.en
 function khStart(id){if(T.on){toast('أنهِ الاختبار أولًا');return}const k=khGet(id);if(!k)return;if(RV.on)rvEnd(true);if(CO.on)coEnd();
  khSet(id,(x,L)=>{L.last=id});let g=Math.max(k.g0,Math.min(k.g,k.g1));const a=AY[GW[g].ay];g=a.g0;
  if(k.type==='teach'){close('posDlg');setMode('nazar');setRange(a.g0,k.g1,k.name);coSet.until=true;CO.kh=id;coStart('teach');if(!CO.on){CO.kh=null;toast($('#coMsg').textContent||'تعذر البدء')}else toast('تابع '+k.name);return}
- setMode(k.type);setRange(a.g0,k.g1,k.name);S.kh=id;for(let x=a.g0;x<g;x++){S.st[x]=2;S.logged.add(x)}S.pos=g;S.uttBase=g;S.view=GW[g].p;render();updStats();close('posDlg');toast('تابع '+k.name+'، بارك الله فيك')}
+ const study=k.type==='gharib'||k.type==='tafsir';if(KS&&KS.on)ksEnd();
+ setMode(study?'nazar':k.type);KS.keep=study;setRange(a.g0,k.g1,k.name);KS.keep=false;S.kh=id;for(let x=a.g0;x<g;x++){S.st[x]=2;S.logged.add(x)}S.pos=g;S.uttBase=g;S.view=GW[g].p;render();updStats();close('posDlg');
+ if(study){ksStart(k,g).then(ok=>{if(ok)toast('تابع '+k.name+': اقرأ نظرًا بالمايكروفون أو اضغط «قرأتها» بعد كل آية')});return}
+ toast('تابع '+k.name+'، بارك الله فيك')}
 function khTrack(id,g){khSet(id,k=>{if(g>k.g)k.g=Math.min(g,k.g1);const t=dISO(Date.now());k.hist=k.hist||[];const h=k.hist[k.hist.length-1];if(h&&h[0]===t)h[1]=k.g;else k.hist.push([t,k.g]);if(k.hist.length>800)k.hist.splice(0,k.hist.length-800)})}
 function khDone(id){id=id||S.kh;const k=khGet(id);if(!k||k.end)return;khTrack(id,k.g1);khSet(id,k=>{k.g=k.g1;k.end=Date.now()});const e=khEval(khGet(id));const[,stt]=khStatus(khGet(id),e);toast('تمّت «'+k.name+'»، تقبّل الله منك. '+stt);S.kh=null}
 const sure=(b,fn)=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.t;fn()}else{b.dataset.t=b.textContent;b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.t}},3000)}};
@@ -1819,12 +1950,12 @@ function khForm(id){if(!D)return;const k=id?khGet(id):null;KF.id=id||null;KF.typ
  $('#khD0').value=dISO(k?k.start:Date.now());$('#khD1').value=k&&k.goal?dISO(k.goal):'';
  $('#khT').textContent=k?(k.end?'ختمة مكتملة':'تعديل الختمة'):'ختمة جديدة';$('#khSave').textContent=k?'احفظ':'ابدأ الختمة';$('#khSave').hidden=!!(k&&k.end);$('#khDel').hidden=!k;
  $('#khS0').disabled=$('#khS1').disabled=!!(k&&k.g>k.g0);
- pickBtns('#khTy','t',KF.type,v=>{KF.type=v;khPrev()});$$('#khTy button').forEach(b=>b.disabled=!!(k&&k.g>k.g0&&b.dataset.t!==k.type));
+ KF.unit=k&&k.unit||'aya';pickBtns('#khUnit','u',KF.unit,v=>KF.unit=v);pickBtns('#khTy','t',KF.type,v=>{KF.type=v;khPrev()});$$('#khTy button').forEach(b=>b.disabled=!!(k&&k.g>k.g0&&b.dataset.t!==k.type));
  $('#khCol').innerHTML=KHC.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="لون"></button>`).join('');pickBtns('#khCol','c',KF.color,v=>KF.color=v);
  pickBtns('#khDur','d','-',v=>{const t0=dParse($('#khD0').value)||Date.now();$('#khD1').value=+v?dISO(t0+(+v-1)*DAY):'';khPrev()});
  khPrev();open('khDlg')}
 function khPrev(){const s0=+$('#khS0').value,s1=+$('#khS1').value,t0=dParse($('#khD0').value),t1=dParse($('#khD1').value);
- $('#khTyN').textContent={hifz:'تسمّع من حفظك والتطبيق يتابعك، ويحفظ موضعك في الختمة.',nazar:'تقرأ من المصحف والتطبيق يتابعك وينبّهك على الخطأ.',teach:'يقرأ الشيخ الآية ثم تقرؤها، آية آية، بطريقة «علّمني القراءة».'}[KF.type];
+ $('#khTyN').textContent={hifz:'تسمّع من حفظك والتطبيق يتابعك، ويحفظ موضعك في الختمة.',nazar:'تقرأ من المصحف والتطبيق يتابعك وينبّهك على الخطأ.',teach:'يقرأ الشيخ الآية ثم تقرؤها، آية آية، بطريقة «علّمني القراءة».',gharib:'تقرأ نظرًا، والآيات التي ليس فيها غريب تتتابع. فإذا جاءت آية فيها غريب ظهرت وحدها وكلماتها الغريبة مسطَّرة، فإذا قرأتها ظهرت معانيها من «الميسر في غريب القرآن الكريم»، ثم تضغط «التالي».',tafsir:'تقرأ نظرًا، فإذا أتممت الآية (أو الوجه) ظهر تفسيرها من «التفسير الميسر»، ثم تضغط «التالي».'}[KF.type];$('#khUnitR').hidden=KF.type!=='tafsir';
  if(!s0||!s1||s1<s0){$('#khPlan').textContent='«إلى سورة» يجب أن تكون بعد «من سورة» أو هي نفسها.';return}
  const g0=khSuraG(s0),g1=khSuraG(s1,1),pg=GW[g1].p-GW[g0].p+1;let t=`المقدار: <b>${pgW(pg)}</b>`;
  if(t1){if(t1<t0){$('#khPlan').innerHTML=t+'<br>تاريخ الهدف قبل تاريخ البداية!';return}const n=Math.round((t1-t0)/DAY)+1;t+=` في <b>${dayW(n)}</b>، فوِردك اليومي نحو <b>${pgF(pg/n)}</b>${pg/n>=20?' (وهو كثير؛ فكّر في مدة أطول)':''}.`}else t+='، بلا تاريخ هدف.';
@@ -1832,8 +1963,8 @@ function khPrev(){const s0=+$('#khS0').value,s1=+$('#khS1').value,t0=dParse($('#
 ['#khS0','#khS1','#khD0','#khD1'].forEach(q=>$(q).addEventListener('input',khPrev));
 $('#khSave').onclick=()=>{const s0=+$('#khS0').value,s1=+$('#khS1').value;if(s1<s0){toast('راجع السورتين');return}const t0=dParse($('#khD0').value)||Date.now(),t1=dParse($('#khD1').value);if(t1&&t1<t0){toast('تاريخ الهدف قبل البداية');return}
  const nm=$('#khName').value.trim();const L=khLoad();store.set('khLastTy',KF.type);
- if(KF.id){khSet(KF.id,k=>{k.name=nm||k.name;k.color=KF.color;k.start=t0;k.goal=t1||0;if(!(k.g>k.g0)){k.type=KF.type;k.g0=khSuraG(s0);k.g1=khSuraG(s1,1);k.g=k.g0}});close('khDlg');khFill();toast('حُفظت التعديلات');return}
- const n=L.list.filter(k=>k.type===KF.type).length+1;const k={id:++L.seq,type:KF.type,name:nm||KHT[KF.type]+' '+AR(n),color:KF.color,g0:khSuraG(s0),g1:khSuraG(s1,1),start:t0,goal:t1||0,end:0,hist:[]};k.g=k.g0;
+ if(KF.id){khSet(KF.id,k=>{k.name=nm||k.name;k.color=KF.color;if(k.type==='tafsir'||KF.type==='tafsir')k.unit=KF.unit;k.start=t0;k.goal=t1||0;if(!(k.g>k.g0)){k.type=KF.type;k.g0=khSuraG(s0);k.g1=khSuraG(s1,1);k.g=k.g0}});close('khDlg');khFill();toast('حُفظت التعديلات');return}
+ const n=L.list.filter(k=>k.type===KF.type).length+1;const k={id:++L.seq,type:KF.type,unit:KF.type==='tafsir'?KF.unit:undefined,name:nm||KHT[KF.type]+' '+AR(n),color:KF.color,g0:khSuraG(s0),g1:khSuraG(s1,1),start:t0,goal:t1||0,end:0,hist:[]};k.g=k.g0;
  L.list.push(k);L.last=k.id;khSave(L);close('khDlg');khFill();toast('أُنشئت «'+k.name+'»');setTimeout(()=>khStart(k.id),300)};
 $('#khDel').onclick=e=>sure(e.currentTarget,()=>{const L=khLoad();L.list=L.list.filter(k=>k.id!==KF.id);if(S.kh===KF.id)S.kh=null;khSave(L);close('khDlg');khFill();toast('حُذفت الختمة')});
 $('#khAdd').onclick=()=>khForm(null);
@@ -1859,6 +1990,247 @@ function khCompare(id){const L=khLoad();const sel=id?L.list.filter(k=>k.id===id)
  else h+='<p class="note">لا ختمات بعد.</p>';
  $('#khCmpB').innerHTML=h;$('#khCT').textContent=sel.length?'إنجاز الختمة':'مقارنة الإنجاز';open('khCmp')}
 $('#khCmpBtn').onclick=()=>khCompare(null);
+/* ---------- ختمتي بصوتي: تسجيل حقيقي آية آية، محفوظ على الجهاز ---------- */
+var VC={keys:new Set(),vid:new Set(),u:{},ready:false,prep:false};
+let VDBP=null;function vdb(){if(!window.indexedDB)return Promise.reject('noidb');return VDBP||(VDBP=new Promise((res,rej)=>{const r=indexedDB.open('taahud-voice',1);r.onupgradeneeded=()=>r.result.createObjectStore('ay');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+function vReq(mode,fn){return vdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('ay',mode),st=tx.objectStore('ay');let out;const q=fn(st);if(q&&'onsuccess' in q)q.onsuccess=()=>out=q.result;tx.oncomplete=()=>res(out);tx.onerror=tx.onabort=()=>rej(tx.error)}))}
+const vKey=k=>AY[k].s+':'+AY[k].a,vIdx=key=>{const[a,b]=key.split(':').map(Number);return ayaAt[a]&&ayaAt[a][b]};
+async function vcInit(){try{VC.vid=new Set();const ks=new Set();await vdb().then(db=>new Promise(res=>{const tx=db.transaction('ay','readonly');const c=tx.objectStore('ay').openCursor();c.onsuccess=()=>{const r=c.result;if(!r)return;ks.add(r.key);if(r.value&&r.value.v)VC.vid.add(r.key);r.continue()};tx.oncomplete=res;tx.onerror=res}));VC.keys=ks;VC.ready=true;if(set.myVoice)vcPrep()}catch(e){VC.ready=false}}
+// روابط التشغيل تُجهّز مرة واحدة (لا تنسخ الصوت في الذاكرة، بل تشير إليه)
+async function vcPrep(){if(VC.prep)return;VC.prep=true;try{await vdb().then(db=>new Promise(res=>{const tx=db.transaction('ay','readonly');const c=tx.objectStore('ay').openCursor();c.onsuccess=()=>{const r=c.result;if(!r){res();return}if(!VC.u[r.key]&&r.value&&r.value.b)VC.u[r.key]=URL.createObjectURL(r.value.b);r.continue()};tx.oncomplete=res;tx.onerror=res}))}catch(e){VC.prep=false}}
+const vcU=k=>set.myVoice&&VC&&VC.u[vKey(k)]||null;
+// النطاق
+const vset=Object.assign({tab:'m',j:1,h:1,s:1,p:1,as:1,a1:1,a2:7},store.get('vset',{}));
+function vcScope(){const c=vset;let a0,a1,lab;
+ if(c.tab==='m'){a0=0;a1=AY.length-1;lab='المصحف كاملًا'}
+ else if(c.tab==='j'){a0=AY.findIndex(x=>x.j===c.j);a1=AY.length-1-[...AY].reverse().findIndex(x=>x.j===c.j);lab='الجزء '+AR(c.j)}
+ else if(c.tab==='h'){a0=HIZB[c.h-1];a1=c.h<60?HIZB[c.h]-1:AY.length-1;lab='الحزب '+AR(c.h)}
+ else if(c.tab==='s'){a0=ayaAt[c.s][1];a1=a0+D.suras[c.s-1][1]-1;lab='سورة '+clean(D.suras[c.s-1][0])}
+ else if(c.tab==='p'){const p=Math.max(1,Math.min(604,c.p|0));a0=AY.findIndex(x=>x.p>=p);a1=AY.length-1-[...AY].reverse().findIndex(x=>x.p<=p);lab='الوجه '+AR(p)}
+ else{const n=D.suras[c.as-1][1];const x1=Math.max(1,Math.min(n,c.a1|0)),x2=Math.max(x1,Math.min(n,c.a2|0));a0=ayaAt[c.as][x1];a1=ayaAt[c.as][x2];lab='سورة '+clean(D.suras[c.as-1][0])+' '+(x1===x2?AR(x1):AR(x1)+'–'+AR(x2))}
+ return{a0,a1,lab}}
+const ayW=n=>n===1?'آية واحدة':n===2?'آيتان':AR(n)+' '+(n>=3&&n<=10?'آيات':'آية');
+function vcCount(a0,a1){let n=0;for(let k=a0;k<=a1;k++)if(VC.keys.has(vKey(k)))n++;return n}
+function vcFill(){if(!$('#vJ').options.length){$('#vJ').innerHTML=[...Array(30)].map((_,i)=>`<option value="${i+1}">الجزء ${AR(i+1)}</option>`).join('');
+  $('#vH').innerHTML=HIZB.map((a,i)=>`<option value="${i+1}">الحزب ${AR(i+1)} — ${clean(D.suras[AY[a].s-1][0])} ${AR(AY[a].a)}</option>`).join('');
+  const so=D.suras.map((x,i)=>`<option value="${i+1}">${AR(i+1)}. ${clean(x[0])}</option>`).join('');$('#vS').innerHTML=so;$('#vAS').innerHTML=so}
+ const ids={vJ:'j',vH:'h',vS:'s',vP:'p',vAS:'as',vA1:'a1',vA2:'a2'};for(const[i,k]of Object.entries(ids))$('#'+i).value=vset[k];
+ $$('#vTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===vset.tab));$$('[data-vpane]').forEach(p=>p.hidden=p.dataset.vpane!==vset.tab);
+ const tot=VC.keys.size,N=AY.length;$('#vcAll').innerHTML=`سجّلت بصوتك <b>${ayW(tot)}</b> من ${AR(N)} — <b>${String(Math.floor(tot/N*1000)/10).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫')}٪</b> من المصحف${tot===N?' 🎉 ختمة كاملة بصوتك، تقبّل الله منك':''}<div class="khbar"><i style="width:${tot/N*100}%"></i></div>`;
+ const J=[...Array(30)].map(()=>[0,0]);AY.forEach(a=>{J[a.j-1][1]++;if(VC.keys.has(vKey(a.k)))J[a.j-1][0]++});
+ $('#vcMap').innerHTML=J.map((x,i)=>`<button data-j="${i+1}" style="--f:${Math.round(x[0]/x[1]*100)}%" aria-pressed="${vset.tab==='j'&&vset.j===i+1}" aria-label="الجزء ${i+1}: ${Math.round(x[0]/x[1]*100)} بالمئة">${AR(i+1)}</button>`).join('');
+ $$('#vcMap button').forEach(b=>b.onclick=()=>{vset.tab='j';vset.j=+b.dataset.j;vcSave()});
+ const{a0,a1,lab}=vcScope(),m=a1-a0+1,n=vcCount(a0,a1);
+ $('#vcScope').innerHTML=`${H(lab)}: سجّلت <b>${AR(n)}</b> من ${ayW(m)}${n===m?' — اكتمل هذا النطاق':n?' — بقي '+ayW(m-n):''}<div class="khbar"><i style="width:${n/m*100}%"></i></div>`;
+ $('#vcDots').innerHTML=m<=400?[...Array(m)].map((_,i)=>`<i class="${VC.vid.has(vKey(a0+i))?'on vid':VC.keys.has(vKey(a0+i))?'on':''}"></i>`).join(''):'';
+ $('#vcRec').textContent=n===m?'⏺ النطاق مكتمل':n?'⏺ أكمل التسجيل':'⏺ ابدأ التسجيل';$('#vcRec').disabled=n===m||!VCAN;$('#vcReAll').disabled=!VCAN;$('#vcPlay').disabled=!n;$('#vcDel').disabled=!n;$('#vcExp').disabled=!tot;
+ if(!vcFill.did){vcFill.did=1;$('#vcHow').open=!tot}$('#vcAutoC').checked=!!vset.auto;$('#vcGapR').hidden=$('#vcAutoN').hidden=!vset.auto;pickBtns('#vcGap','g',String(vset.gap||1.5),v=>{vset.gap=+v;store.set('vset',vset)});$('#vcMine').checked=!!set.myVoice;$('#vcCam').checked=!!vset.cam;vcCamNote();$('#vcVid').disabled=!n;$('#vcCam').disabled=!VCAN;
+ $('#vcNote').textContent=!VCAN?(IN_ART?'التسجيل يعمل في نسخة الموقع (رابط التطبيق في المتصفح)، لأن هذه الصفحة لا تصل إلى المايكروفون مباشرة.':'متصفحك لا يدعم التسجيل أو حفظ الصوت؛ جرّب كروم أو سفاري بآخر إصدار.'):'اقرأ الآية كاملة ثم اضغط «حفظتها، التالية»، فيبدأ تسجيل الآية التي بعدها مباشرة. وما سجّلته يبقى، فتكمل متى شئت من حيث توقفت.'}
+function vcSave(){store.set('vset',vset);vcFill()}
+const VCAN=!IN_ART&&!!(navigator.mediaDevices&&window.MediaRecorder&&window.indexedDB);
+async function vcOpen(){if(!D)return;if(!VC.ready)await vcInit();vcFill();open('vcDlg');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+$$('#vTabs button').forEach(b=>b.onclick=()=>{vset.tab=b.dataset.t;vcSave()});
+[['vJ','j'],['vH','h'],['vS','s'],['vP','p'],['vAS','as'],['vA1','a1'],['vA2','a2']].forEach(([i,k])=>$('#'+i).addEventListener('change',()=>{vset[k]=+$('#'+i).value;if(k==='as'){vset.a1=1;vset.a2=D.suras[vset.as-1][1]}vcSave()}));
+$('#vcMine').onchange=()=>{set.myVoice=$('#vcMine').checked;store.set('set',set);if(set.myVoice){vcPrep();toast(VC.keys.size?'صار صوتك هو الشيخ فيما سجّلته، وما لم تسجّله يقرؤه القارئ المختار':'فُعّل، وسيُستعمل صوتك فيما تسجّله من الآيات')}};
+// التسجيل
+const VR={on:false,list:[],i:0,st:null,rec:null,ch:[],t0:0,saved:0,tm:0,mode:'rec',aud:null};
+function vrMark(k,on){if(k==null)return;const A=AY[k];if(on&&GW[A.g0].p!==S.view){S.view=GW[A.g0].p;render()}for(let g=A.g0;g<=A.g1;g++){wEl[g]&&wEl[g].classList.toggle('vrc',on);eEl[g]&&eEl[g].classList.toggle('vrc',on)}
+ if(on&&wEl[A.g0])try{wEl[A.g0].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){}}
+function vrBar(){const k=VR.list[VR.i];const b=$('#vcBar');b.hidden=!VR.on;if(!VR.on)return;const rec=VR.mode==='rec';b.classList.toggle('rec',rec);
+ $('#vcTxt').innerHTML=(rec?'تسجيل ':'بصوتك: ')+'<b>'+refTxt(k)+'</b> '+(VR.cont?'(سجّلت '+AR(VC.keys.size)+' من '+AR(AY.length)+')':'('+AR(VR.i+1)+' من '+AR(VR.list.length)+')');
+ $('#vcNext').textContent=rec?(VR.i+1<VR.list.length?'حفظتها، التالية ‹':'حفظتها، وانتهيت'):'التالية ‹';$('#vcRedo').hidden=!rec;$('#vcPrev').hidden=VR.i===0;$('#vcPause').hidden=rec;$('#vcAutoB').hidden=!rec;$('#vcAutoB').setAttribute('aria-pressed',!!vset.auto);$('#vcAutoB').textContent=vset.auto?'تلقائي ✓':'تلقائي';$('#vcPause').textContent=VR.aud&&VR.aud.paused?'استئناف':'إيقاف مؤقت'}
+function vrTick(){if(!VR.on||VR.mode!=='rec'){$('#vcTime').textContent='';return}const el=$('#vcTime');if(VR.cd!=null){el.textContent='↵ تنتقل بعد '+AR(Math.max(0,VR.cd).toFixed(1)).replace('.','٫');el.classList.add('cd');return}el.classList.remove('cd');const t=Math.floor((Date.now()-VR.t0)/1000);el.textContent=AR(Math.floor(t/60))+':'+AR(String(t%60).padStart(2,'0'))}
+// الانتقال التلقائي: يقيس شدة الصوت، فإذا قُرئ قدر يناسب طول الآية ثم سُكت المدة المختارة انتقل
+function vadStart(){vadStop();try{const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC(),src=ac.createMediaStreamSource(VR.st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);VR.vad={ac,an,buf:new Float32Array(an.fftSize),nf:null};VR.vadT=setInterval(vadTick,100)}catch(e){VR.vad=null}}
+function vadStop(){clearInterval(VR.vadT);VR.vadT=0;VR.cd=null;try{VR.vad&&VR.vad.ac.close()}catch(e){}VR.vad=null}
+function vadTick(){const V=VR.vad;if(!V||!VR.on||VR.mode!=='rec'||!VR.rec)return;V.an.getFloatTimeDomainData(V.buf);let s=0;for(const x of V.buf)s+=x*x;const db=10*Math.log10(s/V.buf.length+1e-12);
+ V.nf=Math.max(-75,V.nf==null?db:db<V.nf?db:V.nf+0.08);const now=Date.now(),voice=db>V.nf+14&&db>-50;if(voice){VR.vt+=100;VR.lastV=now}
+ if(!vset.auto||VR.busy){VR.cd=null;return}const k=VR.list[VR.i],A=AY[k],need=Math.max(800,(A.g1-A.g0+1)*350),gap=(vset.gap||1.5)*1000,sil=now-VR.lastV;
+ if(VR.vt>=need&&sil>=350){VR.cd=(gap-sil)/1000;if(sil>=gap){VR.busy=true;VR.cd=null;vrNext()}}else VR.cd=null}
+async function vrStart(all,custom){if(T.on){toast('أنهِ الاختبار أولًا');return}const{a0,a1,lab}=vcScope();let list=[];if(custom)list=custom;else for(let k=a0;k<=a1;k++)if(all||!VC.keys.has(vKey(k)))list.push(k);if(!list.length){toast('سجّلت هذا النطاق كله');return}
+ const cam=!!vset.cam;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:cam?{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}}:false})}catch(e){toast(cam?'لم يُسمح باستعمال الكاميرا والمايكروفون. اسمح بهما من إعدادات المتصفح ثم أعد المحاولة':'لم يُسمح باستعمال المايكروفون. اسمح به من إعدادات المتصفح ثم أعد المحاولة');return}
+ if(cam){const v=$('#vcCamV');v.srcObject=st;v.hidden=false;v.play().catch(()=>{})}
+ try{stopPlay()}catch(e){}try{if(CO.on)coEnd();if(eng&&S.running)eng.stop(true)}catch(e){}
+ Object.assign(VR,{on:true,mode:'rec',list,i:0,st,saved:0,lab,pm:set.mode,cont:!!custom,cam});vadStart();document.documentElement.classList.add('vron');if(set.mode!=='nazar')setMode('nazar');close('vcDlg');vrRec();VR.tm=setInterval(vrTick,200);
+ toast('اقرأ الآية المعلَّمة بالأحمر، ثم اضغط «حفظتها، التالية»')}
+function vrRec(){const k=VR.list[VR.i];vrMark(k,true);VR.ch=[];const mt=tsMime(VR.cam);const o=VR.cam?{audioBitsPerSecond:64000,videoBitsPerSecond:600000}:{audioBitsPerSecond:48000};if(mt&&mt[0])o.mimeType=mt[0];
+ let r;try{r=new MediaRecorder(VR.st,o)}catch(e){r=new MediaRecorder(VR.st)}VR.rec=r;r.ondataavailable=e=>{if(e.data&&e.data.size)VR.ch.push(e.data)};r.start(1000);VR.t0=Date.now();VR.vt=0;VR.lastV=Date.now();VR.busy=false;vrBar();vrTick();if(UI.blind)say('سجّل '+refTxt(k))}
+// يوقف تسجيل الآية الحالية، ويحفظه إذا طُلب
+function vrCut(keep){return new Promise(res=>{const r=VR.rec,k=VR.list[VR.i],dur=(Date.now()-VR.t0)/1000;VR.rec=null;vrMark(k,false);if(!r||r.state==='inactive'){res(false);return}
+ r.onstop=async()=>{if(!keep||dur<0.8||!VR.ch.length){res(false);return}const b=new Blob(VR.ch,{type:r.mimeType||'audio/webm'}),key=vKey(k);
+  try{await vReq('readwrite',st=>st.put({b,m:b.type,t:Date.now(),d:Math.round(dur*10)/10,v:VR.cam?1:0},key));VC.keys.add(key);if(VR.cam)VC.vid.add(key);else VC.vid.delete(key);if(VC.u[key])URL.revokeObjectURL(VC.u[key]);VC.u[key]=URL.createObjectURL(b);VR.saved++;store.set('vcLast',k);res(true)}
+  catch(e){toast('تعذر حفظ التسجيل؛ قد تكون مساحة المتصفح ممتلئة');res(false)}};r.stop()})}
+async function vrNext(){if(VR.mode==='play'){vpNext();return}const ok=await vrCut(true);if(!ok)toast('التسجيل قصير جدًا فلم يُحفظ');VR.i++;if(VR.i>=VR.list.length){vrEnd(true);return}vrRec()}
+async function vrRedo(){await vrCut(false);vrRec()}
+async function vrPrev(){if(VR.mode==='play'){vpGo(VR.i-1);return}await vrCut(false);VR.i=Math.max(0,VR.i-1);vrRec()}
+async function vrEnd(done){if(!VR.on)return;if(VR.mode==='rec'){await vrCut(!done&&(Date.now()-VR.t0)>1500);try{VR.st.getTracks().forEach(t=>t.stop())}catch(e){}const v=$('#vcCamV');v.hidden=true;v.srcObject=null}else{if(VR.aud){VR.aud.pause();VR.aud.onended=null}vrMark(VR.list[VR.i],false)}
+ clearInterval(VR.tm);vadStop();const was=VR.mode,n=VR.saved;VR.on=false;document.documentElement.classList.remove('vron');$('#vcBar').hidden=true;if(VR.pm&&VR.pm!==set.mode)setMode(VR.pm);
+ if(was==='rec'){toast(n?'حُفظت '+ayW(n)+' بصوتك'+(done?'، وأتممت النطاق، بارك الله فيك':''):'لم تُحفظ آيات في هذه الجلسة');if(!VR.cont)setTimeout(vcOpen,400)}vcStripU()}
+// الاستماع إلى ختمتي
+function vcPlayStart(){if(T.on){toast('أنهِ الاختبار أولًا');return}const{a0,a1}=vcScope();const list=[];for(let k=a0;k<=a1;k++)if(VC.keys.has(vKey(k)))list.push(k);if(!list.length)return;
+ try{stopPlay()}catch(e){}try{if(CO.on)coEnd();if(eng&&S.running)eng.stop(true)}catch(e){}
+ VR.aud=VR.aud||new Audio();Object.assign(VR,{on:true,mode:'play',list,i:0,saved:0,pm:set.mode});document.documentElement.classList.add('vron');if(set.mode!=='nazar')setMode('nazar');close('vcDlg');VR.tm=setInterval(vrTick,1000);vpGo(0)}
+async function vpGo(i){if(i<0)i=0;if(i>=VR.list.length){vrEnd(true);toast('انتهى الاستماع إلى ختمتك');return}vrMark(VR.list[VR.i],false);VR.i=i;const k=VR.list[i],key=vKey(k);
+ let u=VC.u[key];if(!u){try{const r=await vReq('readonly',st=>st.get(key));if(r&&r.b)u=VC.u[key]=URL.createObjectURL(r.b)}catch(e){}}
+ if(!u){vpGo(i+1);return}vrMark(k,true);for(let g=AY[k].g0;g<=AY[k].g1;g++){wEl[g]&&wEl[g].classList.remove('vrc');wEl[g]&&wEl[g].classList.add('pl')}
+ const a=VR.aud;a.onended=()=>vpNext();a.src=u;a.playbackRate=+set.rate||1;a.play().catch(()=>toast('تعذر التشغيل'));vrBar()}
+function vpNext(){const k=VR.list[VR.i];for(let g=AY[k].g0;g<=AY[k].g1;g++)wEl[g]&&wEl[g].classList.remove('pl');vpGo(VR.i+1)}
+$('#vcNext').onclick=vrNext;$('#vcRedo').onclick=vrRedo;$('#vcPrev').onclick=vrPrev;$('#vcStop').onclick=()=>{if(VR.mode==='play'){const k=VR.list[VR.i];if(k!=null)for(let g=AY[k].g0;g<=AY[k].g1;g++)wEl[g]&&wEl[g].classList.remove('pl')}vrEnd(false)};
+$('#vcPause').onclick=()=>{const a=VR.aud;if(!a)return;if(a.paused)a.play();else a.pause();vrBar()};
+$('#vcRec').onclick=()=>vrStart(false);$('#vcReAll').onclick=e=>sure(e.currentTarget,()=>vrStart(true));$('#vcPlay').onclick=vcPlayStart;
+$('#vcBtn').onclick=()=>{drawerOpen&&drawerOpen(false);vcOpen()};$('#khVc').onclick=()=>{close('posDlg');vcOpen()};
+$('#vcDel').onclick=e=>sure(e.currentTarget,async()=>{const{a0,a1}=vcScope();const ks=[];for(let k=a0;k<=a1;k++){const key=vKey(k);if(VC.keys.has(key))ks.push(key)}
+ try{await vReq('readwrite',st=>{ks.forEach(x=>st.delete(x))});ks.forEach(x=>{VC.keys.delete(x);VC.vid.delete(x);if(VC.u[x]){URL.revokeObjectURL(VC.u[x]);delete VC.u[x]}});toast('حُذفت '+ayW(ks.length));vcFill()}catch(e){toast('تعذر الحذف')}});
+// النسخة الاحتياطية: ملف واحد فيه فهرس ثم التسجيلات متتابعة
+$('#vcExp').onclick=async()=>{const idx=[],parts=[];try{await vdb().then(db=>new Promise(res=>{const tx=db.transaction('ay','readonly');const c=tx.objectStore('ay').openCursor();c.onsuccess=()=>{const r=c.result;if(!r)return;idx.push([r.key,r.value.m||'',r.value.t||0,r.value.d||0,r.value.b.size]);parts.push(r.value.b);r.continue()};tx.oncomplete=res}))}catch(e){toast('تعذر قراءة التسجيلات');return}
+ const f=new Blob(['TAAHUD-VOICE-1\n',JSON.stringify(idx)+'\n',...parts],{type:'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='ختمتي-بصوتي-'+dISO(Date.now())+'.taahud';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('حُفظت نسخة فيها '+ayW(idx.length))};
+$('#vcImp').onclick=()=>$('#vcFile').click();
+$('#vcFile').onchange=async()=>{const f=$('#vcFile').files[0];$('#vcFile').value='';if(!f)return;try{const head=new Uint8Array(await f.slice(0,Math.min(f.size,4e6)).arrayBuffer());let n1=head.indexOf(10),n2=head.indexOf(10,n1+1);const dec=new TextDecoder();
+  if(dec.decode(head.slice(0,n1))!=='TAAHUD-VOICE-1'||n2<0)throw 0;const idx=JSON.parse(dec.decode(head.slice(n1+1,n2)));let off=n2+1,n=0;
+  for(const[key,m,t,d,sz]of idx){const b=f.slice(off,off+sz,m||'audio/webm');off+=sz;if(vIdx(key)==null)continue;const bb=new Blob([await b.arrayBuffer()],{type:m||'audio/webm'});await vReq('readwrite',st=>st.put({b:bb,m,t,d,v:/^video/.test(m)?1:0},key));VC.keys.add(key);if(/^video/.test(m))VC.vid.add(key);if(VC.u[key]){URL.revokeObjectURL(VC.u[key]);delete VC.u[key]}n++}
+  VC.prep=false;if(set.myVoice)vcPrep();toast('استُعيدت '+ayW(n));vcFill()}catch(e){toast('الملف ليس نسخة صحيحة من «ختمتي بصوتي»')}};
+// شريط «ختمتي بصوتي» فوق المصحف
+function vcNextK(){const N=AY.length,last=store.get('vcLast',-1);for(let i=1;i<=N;i++){const k=(last+i)%N;if(!VC.keys.has(vKey(k)))return k}return -1}
+function vcContinue(){const N=AY.length,s0=vcNextK();if(s0<0){vcOpen();return}const list=[];for(let i=0;i<N;i++){const k=(s0+i)%N;if(!VC.keys.has(vKey(k)))list.push(k)}vrStart(false,list)}
+function vcStripU(){const el=$('#vcStrip');if(!el)return;const d=new Date().toISOString().slice(0,10);
+ const hide=set.vcStrip===false||!D||!VC.ready||S.running||T.on||(CO&&CO.on)||VR.on||(KS&&KS.on)||(MD&&MD.on)||store.get('vcsDay')===d||!$('#tipBar').hidden||document.documentElement.classList.contains('fullq');
+ if(hide){el.hidden=true;return}const n=VC.keys.size,N=AY.length,pc=String(Math.floor(n/N*1000)/10).replace('.','٫');let t,b;
+ if(!n){t='<b>ختمتي بصوتي</b>: سجّل القرآن بصوتك آية آية حتى تكتمل لك ختمة كاملة بصوتك';b='ابدأ'}
+ else if(n<N){const nx=vcNextK();t=`<b>ختمتي بصوتي</b>: ${n/N<.01?'سجّلت '+ayW(n):AR(pc)+'٪ من المصحف'}${nx>=0?' — التالية: '+refTxt(nx):''}<span class="vcbar"><i style="width:${n/N*100}%"></i></span>`;b='أكمل ⏺'}
+ else{t='🎉 أتممت ختمة كاملة بصوتك، تقبّل الله منك';b='استمع ▶'}
+ const key=t+b;if(el.dataset.k!==key){$('#vcsT').innerHTML=t;$('#vcsGo').textContent=b;el.dataset.k=key}el.hidden=false}
+$('#vcsGo').onclick=()=>{const n=VC.keys.size;if(!n){vcOpen();return}if(n>=AY.length){vset.tab='m';store.set('vset',vset);vcPlayStart();return}if(!VCAN){vcOpen();return}vcContinue()};
+$('#vcsX').onclick=()=>{store.set('vcsDay',new Date().toISOString().slice(0,10));$('#vcStrip').hidden=true;toast('أُخفي الشريط اليوم، وتجده في القائمة، ويُطفأ من الإعدادات')};
+setInterval(()=>{try{vcStripU()}catch(e){}},1200);
+/* ---------- مقطع فيديو من «ختمتي بصوتي»: الآيات تظهر مع صوتك ---------- */
+const VXT={green:['#0b3b2f','#145c48','#f3e6c4','#d9b86a'],night:['#06100d','#132a24','#ece6d6','#cfa04c'],paper:['#f6eedb','#fffaf0','#1e2b25','#a87a26'],gold:['#3a2a10','#6b4c1c','#fbf0d6','#f0cf7a'],sky:['#0d2a3e','#1d5576','#eef6fb','#9fd0ea']};
+const VXS={p:[720,1280,'طولي (للجوال والحالات)'],l:[1280,720,'عرضي (يوتيوب والحاسب)'],q:[960,960,'مربع']};
+const vxo=Object.assign({fmt:'p',bg:'green',sura:true,basm:true,name:'',mark:true},store.get('vxo',{}));
+const MB=x=>{const v=x/1048576;return(v<10?AR(v.toFixed(1)).replace('.','٫'):AR(Math.round(v)))+' ميغابايت'},MIN=s=>{s=Math.round(s);const m=Math.floor(s/60),r=s%60;return m?AR(m)+' د '+AR(r)+' ث':AR(r)+' ث'};
+async function vxList(){const{a0,a1,lab}=vcScope();const L=[];for(let k=a0;k<=a1;k++){const key=vKey(k);if(!VC.keys.has(key))continue;try{const r=await vReq('readonly',st=>st.get(key));if(r&&r.b)L.push({k,r})}catch(e){}}return{L,lab,a0,a1}}
+async function vxOpen(){if(!VC.keys.size){toast('سجّل آيات بصوتك أولًا');return}const{L,lab,a0,a1}=await vxList();if(!L.length){toast('لم تسجّل شيئًا في هذا النطاق؛ اختر نطاقًا سجّلته');return}
+ VX.L=L;VX.lab=lab;const miss=(a1-a0+1)-L.length,dur=L.reduce((a,x)=>a+(+x.r.d||0),0)+5,cam=L.filter(x=>x.r.v).length;
+ const rate=(cam?1.6e6:0.55e6)+96e3,size=dur*rate/8;VX.est={dur,size,cam};
+ $('#vxScope').innerHTML=`${H(lab)}: ${ayW(L.length)}${miss?` (ولم تسجّل ${ayW(miss)} منه، فلا تظهر في المقطع)`:''}.<br>مدة المقطع نحو <b>${MIN(dur)}</b>، وحجمه نحو <b>${MB(size)}</b>${cam?'، وفيه '+ayW(cam)+' مسجّلة بالكاميرا':''}.`;
+ $('#vxWarn').innerHTML=(size>50*1048576?'⚠️ <b>المقطع كبير.</b> واتساب لا يرسل أكثر من نحو ١٠٠ ميغابايت، فاختر نطاقًا أقصر (سورة قصيرة أو وجهًا). ':'')+'يُصنع المقطع بمدة التلاوة نفسها، فأبقِ الشاشة مفتوحة على التطبيق حتى ينتهي.';
+ pickBtns('#vxFmt','f',vxo.fmt,v=>{vxo.fmt=v;store.set('vxo',vxo);vxPrev()});pickBtns('#vxBg','b',vxo.bg,v=>{vxo.bg=v;store.set('vxo',vxo);vxPrev()});
+ $('#vxSura').checked=vxo.sura;$('#vxBasm').checked=vxo.basm;$('#vxMark').checked=vxo.mark;$('#vxName').value=vxo.name;
+ $('#vxSet').hidden=false;$('#vxRun').hidden=true;$('#vxDone').hidden=true;close('vcDlg');open('vxDlg');await document.fonts.load('40px Hafs').catch(()=>{});vxPrev()}
+['vxSura','vxBasm','vxMark'].forEach(i=>$('#'+i).addEventListener('change',()=>{vxo[{vxSura:'sura',vxBasm:'basm',vxMark:'mark'}[i]]=$('#'+i).checked;store.set('vxo',vxo);vxPrev()}));
+$('#vxName').addEventListener('input',()=>{vxo.name=$('#vxName').value.trim().slice(0,40);store.set('vxo',vxo);vxPrev()});
+const VX={on:false,L:[],cv:null};
+// رسم إطار واحد
+function vxWrap(c,words,maxW,fs){c.font=fs+'px Hafs';const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+function vxLayout(c,k,box){const A=AY[k],words=[];for(let g=A.g0;g<=A.g1;g++)words.push(GW[g].t);words.push(A.num);
+ let fs=Math.round(box.w/7);const minF=Math.round(box.w/20);let lines;
+ for(;fs>=minF;fs-=2){lines=vxWrap(c,words,box.w,fs);if(lines.length*fs*1.9<=box.h)return{fs,pages:[lines],wc:[words.length]}}
+ fs=minF;lines=vxWrap(c,words,box.w,fs);const per=Math.max(1,Math.floor(box.h/(fs*1.9)));const pages=[],wc=[];for(let i=0;i<lines.length;i+=per){const pg=lines.slice(i,i+per);pages.push(pg);wc.push(pg.join(' ').split(' ').length)}return{fs,pages,wc}}
+function vxFrame(c,W,Hh,st){const T=VXT[vxo.bg],cam=st.video&&st.video.readyState>=2;
+ if(cam){const v=st.video,vr=v.videoWidth/v.videoHeight,cr=W/Hh;let sw=v.videoWidth,sh=v.videoHeight,sx=0,sy=0;if(vr>cr){sw=sh*cr;sx=(v.videoWidth-sw)/2}else{sh=sw/cr;sy=(v.videoHeight-sh)/2}
+  c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(v,sx,sy,sw,sh,0,0,W,Hh);c.restore();const g=c.createLinearGradient(0,Hh*.35,0,Hh);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.35,'rgba(0,0,0,.62)');g.addColorStop(1,'rgba(0,0,0,.85)');c.fillStyle=g;c.fillRect(0,0,W,Hh)}
+ else{const g=c.createLinearGradient(0,0,W,Hh);g.addColorStop(0,T[0]);g.addColorStop(1,T[1]);c.fillStyle=g;c.fillRect(0,0,W,Hh);
+  const m=Math.round(Math.min(W,Hh)*.035);c.strokeStyle=T[3];c.lineWidth=3;c.strokeRect(m,m,W-2*m,Hh-2*m);c.lineWidth=1.2;c.strokeRect(m+9,m+9,W-2*m-18,Hh-2*m-18)}
+ const ink=cam?'#fff':T[2],gold=cam?'#f0cf7a':T[3];c.direction='rtl';c.textAlign='center';c.textBaseline='middle';const u=Math.min(W,Hh)/100;
+ if(vxo.sura&&st.s&&!cam){c.fillStyle=gold;c.font=Math.round(u*7.5)+'px Hafs';c.fillText('سُورَةُ '+D.suras[st.s-1][0],W/2,Hh*.1)}
+ else if(vxo.sura&&st.s&&cam){c.fillStyle=gold;c.font=Math.round(u*5)+'px Hafs';c.fillText('سُورَةُ '+D.suras[st.s-1][0],W/2,Hh*.5)}
+ c.globalAlpha=st.alpha==null?1:st.alpha;
+ if(st.big){c.fillStyle=ink;c.font=Math.round(u*(st.bigS||7.5))+'px Hafs';const ls=st.big.split('\n');ls.forEach((l,i)=>c.fillText(l,W/2,Hh/2+(i-(ls.length-1)/2)*u*11))}
+ if(st.lines){c.fillStyle=ink;c.font=st.fs+'px Hafs';const lh=st.fs*1.9,cy=cam?Hh*.74:Hh*.5;st.lines.forEach((l,i)=>c.fillText(l,W/2,cy+(i-(st.lines.length-1)/2)*lh))}
+ c.globalAlpha=1;
+ c.font=Math.round(u*3.8)+"px 'IBM Plex Sans Arabic',system-ui,sans-serif";c.fillStyle=gold;
+ if(st.ref)c.fillText(st.ref,W/2,Hh*(cam?.93:.86));
+ const foot=[vxo.name?'بصوت '+vxo.name:'',vxo.mark?'تعاهُد':''].filter(Boolean).join('  ·  ');if(foot){c.globalAlpha=.85;c.fillText(foot,W/2,Hh*(cam?.97:.93));c.globalAlpha=1}}
+function vxPrev(){const[W,Hh]=VXS[vxo.fmt];const cv=$('#vxCv');cv.width=W;cv.height=Hh;const c=cv.getContext('2d');const x=VX.L[0];if(!x)return;const k=x.k;
+ const box=vxBox(W,Hh,false);const Lt=vxLayout(c,k,box);vxFrame(c,W,Hh,{s:AY[k].s,lines:Lt.pages[0],fs:Lt.fs,ref:refTxt(k)});
+ $('#vxCv').style.aspectRatio=W+'/'+Hh}
+const vxBox=(W,Hh,cam)=>cam?{w:W*.86,h:Hh*.3}:{w:W*.82,h:Hh*.62};
+// الصنع
+async function vxMake(){if(VX.on)return;const L=VX.L;if(!L.length)return;const[W,Hh]=VXS[vxo.fmt];const cv=$('#vxCv');cv.width=W;cv.height=Hh;const c=cv.getContext('2d');
+ // عنصر واحد وسياق صوت واحد يُنشآن داخل ضغطة الزر، لأن سفاري لا يسمح بالتشغيل بعدها
+ let AC=VX.AC;try{if(!AC){AC=VX.AC=new(window.AudioContext||window.webkitAudioContext)();VX.el=document.createElement('video');VX.el.playsInline=true;VX.el.setAttribute('playsinline','');VX.src=AC.createMediaElementSource(VX.el);VX.src.connect(AC.destination)}}catch(e){toast('متصفحك لا يدعم صنع المقطع');return}
+ const el=VX.el;try{AC.resume()}catch(e){}el.src=URL.createObjectURL(L[0].r.b);el.muted=true;el.play().then(()=>{el.pause();el.muted=false}).catch(()=>{el.muted=false});
+ await document.fonts.load('40px Hafs').catch(()=>{});
+ const dest=AC.createMediaStreamDestination();VX.src.connect(dest);const vs=cv.captureStream?cv.captureStream(25):null;if(!vs||!window.MediaRecorder){toast('متصفحك لا يدعم صنع المقطع؛ جرّب كروم أو سفاري بآخر إصدار');return}
+ const ms=new MediaStream([...vs.getVideoTracks(),...dest.stream.getAudioTracks()]);const mt=tsMime(true);const anyCam=L.some(x=>x.r.v);
+ const o={videoBitsPerSecond:anyCam?1500000:500000,audioBitsPerSecond:96000};if(mt&&mt[0])o.mimeType=mt[0];let rec;try{rec=new MediaRecorder(ms,o)}catch(e){rec=new MediaRecorder(ms)}
+ const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ VX.on=true;VX.cancel=false;$('#vxSet').hidden=true;$('#vxRun').hidden=false;$('#vxDone').hidden=true;let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+ const st={s:AY[L[0].k].s};let raf=0;const loop=()=>{vxFrame(c,W,Hh,st);raf=requestAnimationFrame(loop)};const tick=setInterval(()=>vxFrame(c,W,Hh,st),120);loop();
+ if(AC.state==='suspended')try{await AC.resume()}catch(e){}
+ rec.start(1000);const t0=Date.now();const wait=ms_=>new Promise(r=>setTimeout(r,ms_));const prog=(i,t)=>{$('#vxBar').style.width=(i/L.length*100)+'%';$('#vxProg').textContent=t};
+ const fade=async(set_)=>{for(let a=1;a>=0;a-=.2){st.alpha=a;await wait(40)}set_();for(let a=0;a<=1.01;a+=.2){st.alpha=a;await wait(40)}st.alpha=1};
+ try{
+  // البداية: اسم السورة والبسملة
+  const k0=L[0].k,A0=AY[k0];if(vxo.basm&&A0.a===1&&A0.s!==1&&A0.s!==9){st.big=BASM;st.bigS=W>Hh?6:6.8;st.ref='';prog(0,'البسملة');await wait(2600)}else{st.big='';await wait(800)}
+  let lastS=A0.s;
+  for(let i=0;i<L.length&&!VX.cancel;i++){const{k,r}=L[i],A=AY[k];prog(i,'يُصنع: '+refTxt(k)+' ('+AR(i+1)+' من '+AR(L.length)+')');
+   if(A.s!==lastS){lastS=A.s;await fade(()=>{st.s=A.s;st.lines=null;st.big=vxo.basm&&A.a===1&&A.s!==9?BASM:'';st.ref=''});if(st.big)await wait(2200)}
+   const cam=!!r.v;const box=vxBox(W,Hh,cam);const Lt=vxLayout(c,k,box);if(el.src)URL.revokeObjectURL(el.src);el.muted=false;el.src=URL.createObjectURL(r.b);el.currentTime=0;
+   await new Promise(res=>{el.onloadeddata=res;el.onerror=res;el.load();setTimeout(res,3000)});
+   await fade(()=>{st.big='';st.s=A.s;st.lines=Lt.pages[0];st.fs=Lt.fs;st.ref=refTxt(k);st.video=cam?el:null});
+   const D_=Math.max(.5,+r.d||1),tot=Lt.wc.reduce((a,b)=>a+b,0);const marks=[];let acc=0;Lt.wc.forEach(w=>{acc+=w;marks.push(acc/tot*D_)});
+   const pt=setInterval(()=>{const t=el.currentTime;let p=marks.findIndex(m=>t<m);if(p<0)p=marks.length-1;if(st.lines!==Lt.pages[p])st.lines=Lt.pages[p]},100);
+   await new Promise(res=>{el.onended=res;el.onerror=res;el.play().catch(res);setTimeout(res,(D_+4)*1000)});clearInterval(pt);
+   st.video=null;await wait(350)}
+  if(!VX.cancel){await fade(()=>{st.lines=null;st.ref='';st.video=null;st.big='صَدَقَ ٱللَّهُ ٱلۡعَظِيمُ';st.bigS=W>Hh?6:7});prog(L.length,'يُختم المقطع…');await wait(2200)}
+ }finally{cancelAnimationFrame(raf);clearInterval(tick);try{wl&&wl.release()}catch(e){}}
+ await new Promise(r=>{rec.onstop=r;try{rec.stop()}catch(e){r()}});try{VX.src.disconnect(dest);el.pause()}catch(e){}VX.on=false;
+ if(VX.cancel){$('#vxSet').hidden=false;$('#vxRun').hidden=true;toast('أُلغي صنع المقطع');return}
+ const type=(rec.mimeType||(mt&&mt[0])||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm';const blob=new Blob(ch,{type});
+ VX.out=new File([blob],('تعاهد-'+VX.lab).replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-')+'.'+ext,{type});
+ $('#vxRun').hidden=true;$('#vxDone').hidden=false;const pv=$('#vxOut');if(pv.src)URL.revokeObjectURL(pv.src);pv.src=URL.createObjectURL(VX.out);
+ const h264=/avc|h264/i.test(rec.mimeType||'');$('#vxInfo').innerHTML=`صُنع المقطع: ${MIN((Date.now()-t0)/1000)}، وحجمه <b>${MB(blob.size)}</b>، بصيغة ${ext.toUpperCase()}${ext==='mp4'&&!h264&&rec.mimeType?'. وقد صنعه متصفحك بترميز لا يقبله واتساب في بعض الأجهزة؛ فإن رفضه فحدّث كروم أو استعمل سفاري':''}${ext==='webm'?'. وهذه الصيغة لا يقبلها واتساب في بعض الأجهزة؛ فإن رفضها فافتح التطبيق في كروم بآخر إصدار أو سفاري لتخرج بصيغة MP4':''}.`;
+ $('#vxShare').hidden=!(navigator.canShare&&navigator.canShare({files:[VX.out]}))}
+$('#vxGo').onclick=vxMake;$('#vxCancel').onclick=()=>{VX.cancel=true};
+$('#vxSave').onclick=()=>{if(!VX.out)return;const a=document.createElement('a');a.href=URL.createObjectURL(VX.out);a.download=VX.out.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)};
+$('#vxShare').onclick=async()=>{try{await navigator.share({files:[VX.out],title:'تلاوتي — '+VX.lab})}catch(e){}};
+$('#vxAgain').onclick=()=>{$('#vxDone').hidden=true;$('#vxSet').hidden=false;vxPrev()};
+$('#vcVid').onclick=vxOpen;
+$('#vcAutoC').onchange=()=>{vset.auto=$('#vcAutoC').checked;store.set('vset',vset);vcFill()};
+$('#vcAutoB').onclick=()=>{vset.auto=!vset.auto;store.set('vset',vset);VR.lastV=Date.now();vrBar();toast(vset.auto?'الانتقال التلقائي يعمل: اقرأ الآية ثم اسكت قليلًا':'أُوقف الانتقال التلقائي')};
+$('#vcCam').onchange=()=>{vset.cam=$('#vcCam').checked;store.set('vset',vset);vcCamNote()};
+function vcCamNote(){$('#vcCamN').hidden=!vset.cam}
+/* ---------- ختمة غريب الكلمات وختمة التفسير ---------- */
+var KS={on:false,type:'',kh:null,unit:'aya',cur:null,solo:null,gw:null,waiting:false,fin:false,mic:false,keep:false,from:null,G:null,T:null};
+const ksName=()=>KS.type==='gharib'?'ختمة غريب الكلمات':'ختمة التفسير';
+function ksStop(k){if(KS.type==='gharib')return !!KS.G[vKey(k)];if(KS.unit==='aya')return true;return k>=AY[GW[S.g1].ay].k||AY[k+1].p!==AY[k].p}
+// كلمات الآية التي شُرحت في «الميسر في غريب القرآن»: ما بين ﴿﴾ في الشرح
+function ksGw(k){const out=new Set(),t=KS.G[vKey(k)];if(!t)return out;const terms=new Set();(t.match(/﴿([^﴾]+)﴾/g)||[]).forEach(x=>toks(x.slice(1,-1)).forEach(w=>{if(w.length>1)terms.add(w)}));
+ const A=AY[k];for(let g=A.g0;g<=A.g1;g++){const w=GW[g].k;if(terms.has(w)||[...terms].some(x=>x.length>2&&skel(x)===skel(w)))out.add(g)}return out}
+async function ksStart(k,g){try{KS.G=await xload('gharib');KS.T=await xload('tafsir')}catch(e){toast('تعذر تحميل المعاني والتفسير؛ حدّث الصفحة');return false}
+ const a=AY[GW[g].ay];Object.assign(KS,{on:true,type:k.type,kh:k.id,unit:k.unit||'aya',cur:a.k,solo:null,waiting:false,fin:false,from:a.k});ksFocus();return true}
+function ksBarU(){const b=$('#ksBar');b.hidden=!KS.on;if(!KS.on)return;const k=KS.cur;if(k==null)return;const st=ksStop(k);
+ $('#ksTxt').innerHTML=H(ksName())+' — <b>'+refTxt(k)+'</b>: '+(KS.type==='gharib'?(st?'آية فيها غريب، اقرأها ثم ترى معاني كلماتها':'اقرأ متتابعًا حتى تأتي آية فيها غريب'):KS.unit==='aya'?'اقرأ الآية ثم ترى تفسيرها':'اقرأ الوجه ثم ترى تفسيره')}
+function ksFocus(){if(!KS.on)return;const k=KS.cur;const solo=k!=null&&(KS.type==='gharib'||KS.unit==='aya')&&ksStop(k)?k:null;KS.solo=solo;KS.gw=solo!=null&&KS.type==='gharib'?ksGw(solo):null;
+ if(k!=null&&GW[AY[k].g0].p!==S.view&&S.pos<=AY[k].g1){S.view=GW[AY[k].g0].p;render()}else for(const g in wEl)paint(+g);ksBarU()}
+// يُستدعى بعد كل تقدم في القراءة
+function ksCheck(){if(!KS.on||KS.waiting||KS.cur==null)return false;let moved=false;
+ while(KS.cur!=null&&(S.pos>AY[KS.cur].g1)){if(ksStop(KS.cur)){KS.waiting=true;KS.mic=!!(eng&&S.running);if(KS.mic)eng.stop();ksShow(KS.cur);return true}
+  KS.cur=KS.cur+1<=AY[GW[S.g1].ay].k?KS.cur+1:null;moved=true}
+ if(moved)ksFocus();return false}
+function ksShow(k){const key=vKey(k),A=AY[k];let h='',src='';
+ const ayTxt=a=>{const gw=KS.type==='gharib'?ksGw(a.k):null;let t='';for(let g=a.g0;g<=a.g1;g++)t+=(gw&&gw.has(g)?'<span class="kg">'+H(GW[g].t)+'</span>':H(GW[g].t))+' ';return t+'<span class="ayn">'+a.num+'</span>'};
+ if(KS.type==='gharib'){$('#ksT').textContent='معاني الكلمات — '+refTxt(k);h=`<div class="ayx">${ayTxt(A)}</div><div class="tfi"><p>${qmark(KS.G[key]||'')}</p></div>`;src='المصدر: «الميسر في غريب القرآن الكريم»، مجمع الملك فهد لطباعة المصحف الشريف.'}
+ else if(KS.unit==='aya'){$('#ksT').textContent='التفسير — '+refTxt(k);h=`<div class="ayx">${ayTxt(A)}</div><div class="tfi"><p>${qmark(KS.T[key]||'لا تفسير لهذه الآية في المصدر.')}</p></div>`;src='المصدر: «التفسير الميسر»، مجمع الملك فهد لطباعة المصحف الشريف.'}
+ else{const p=A.p,first=Math.max(KS.from,AY.findIndex(x=>x.p===p),AY[GW[S.g0].ay].k);$('#ksT').textContent='تفسير الوجه '+AR(p)+' — '+refTxt(first)+(first<k?' إلى '+AR(A.a):'');
+  for(let x=first;x<=k;x++){const B=AY[x];h+=`<div class="tfi"><h5>${refTxt(x)}</h5><p>${qmark(KS.T[vKey(x)]||'')}</p></div>`}src='المصدر: «التفسير الميسر»، مجمع الملك فهد لطباعة المصحف الشريف.'}
+ $('#ksB').innerHTML=h;$('#ksSrc').textContent=src;$('#ksAgain').textContent=KS.type==='tafsir'&&KS.unit==='page'?'أعد قراءة الوجه':'أعد قراءة الآية';open('ksDlg');$('#ksDlg .box').scrollTop=0;$('#ksNext').focus()}
+function ksNext(){close('ksDlg');if(!KS.on)return;try{if(KS.kh)khTrack(KS.kh,Math.min(S.pos,GW.length-1))}catch(e){}const k=KS.cur;KS.waiting=false;KS.from=k+1;const last=AY[GW[S.g1].ay].k;
+ if(k>=last){KS.fin=true;KS.cur=null;finish();return}
+ KS.cur=k+1;if(S.pos>AY[KS.cur].g1&&ksCheck())return;
+ if(S.pos>S.g1){KS.fin=true;KS.cur=null;finish();return}ksFocus();
+ if(KS.mic&&eng&&!S.running){S.uttBase=S.pos;try{eng.start()}catch(e){}}KS.mic=false}
+function ksAgain(){close('ksDlg');const k=KS.cur;const a0=KS.type==='tafsir'&&KS.unit==='page'?Math.max(KS.from,AY.findIndex(x=>x.p===AY[k].p)):k;
+ for(let g=AY[a0].g0;g<=AY[k].g1;g++)S.st[g]=1;S.pos=AY[a0].g0;S.uttBase=S.pos;S.done=false;KS.waiting=false;KS.cur=a0;ksFocus();updStats();
+ if(KS.mic&&eng&&!S.running){try{eng.start()}catch(e){}}KS.mic=false}
+function ksEnd(){if(!KS.on)return;try{if(KS.kh&&!KS.fin)khTrack(KS.kh,Math.min(S.pos,GW.length-1))}catch(e){}KS.on=false;KS.solo=null;KS.gw=null;KS.waiting=false;$('#ksBar').hidden=true;close('ksDlg');for(const g in wEl)paint(+g)}
+// «قرأتها»: لمن يقرأ بلا مايكروفون
+function ksRead(){if(!KS.on||KS.cur==null||KS.waiting)return;const k=KS.cur;let g1=AY[k].g1;
+ if(KS.type==='gharib'&&!ksStop(k)){let x=k;const last=AY[GW[S.g1].ay].k;while(x<last&&!ksStop(x+1)&&AY[x+1].p===AY[k].p)x++;g1=AY[x].g1}
+ if(KS.type==='tafsir'&&KS.unit==='page'){let x=k;const last=AY[GW[S.g1].ay].k;while(x<last&&AY[x+1].p===AY[k].p)x++;g1=AY[x].g1}
+ for(let g=S.pos;g<=g1;g++){S.st[g]=2}S.pos=g1+1;S.uttBase=S.pos;for(let g=AY[k].g0;g<=g1;g++)paint(g);updStats();if(S.pos>S.g1&&!KS.waiting)finish()}
+$('#ksNext').onclick=ksNext;$('#ksAgain').onclick=ksAgain;$('#ksStop').onclick=()=>{close('ksDlg');if(eng&&S.running)eng.stop();ksEnd();toast('أُوقفت الختمة، وموضعك محفوظ فيها')};
+$('#ksRead').onclick=ksRead;$('#ksEndB').onclick=()=>{if(eng&&S.running)eng.stop();ksEnd();toast('أُوقفت الختمة، وموضعك محفوظ فيها')};
 function posFill(){const bm=store.get('bm',null);$('#bmTxt').textContent=bm&&bm.pos>bm.g0?posRef(bm.pos)+(bm.mode==='nazar'?' — قراءة نظرًا':' — تسميع')+'، '+DT(bm.d):'لم يُحفظ موضع بعد. يُحفظ تلقائيًا كلما تقدمت في القراءة.';$('#bmGo').disabled=!(bm&&bm.pos>bm.g0);
  khFill();
  const weak=store.get('weak',{});const n=Object.keys(weak).length;$('#rvTxt').textContent=n?'عندك '+AR(n)+' '+(n===1?'آية':n===2?'آيتان':n<=10?'آيات':'آية')+' فيها أخطاء مسجلة.':'لا مواضع أخطاء مسجلة بعد.';$('#rvGo').disabled=!n;$('#rvPast').disabled=!n}
@@ -2265,9 +2637,9 @@ $('#mdBtn').addEventListener('click',e=>{if(e.target.closest('.hq'))return;mdOpe
 
 /* ---------- الثيمات وطريقة العرض والكرات العائمة ---------- */
 const UI=Object.assign({skin:'madina',lay:'drawer',fs:'0',blind:false,calm:false},store.get('ui',{}));
-const ICO={"send": "<rect x=\"8\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a6 6 0 0012 0M11 17v4M15 19l3-3 3 3M18 16v6\"/>", "book": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13\"/>", "voice": "<path d=\"M4 12v0M7 9v6M10 6v12M13 9v6M16 4v16M19 10v4\"/>", "range": "<path d=\"M4 5h16M4 12h16M4 19h10\"/>", "mem": "<path d=\"M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5\"/>", "teach": "<path d=\"M4 5h7a3 3 0 013 3v12a3 3 0 00-3-3H4zM20 5h-4a2 2 0 00-2 2\"/>", "fix": "<path d=\"M17 3l4 4-10 10H7v-4zM4 21h16\"/>", "test": "<path d=\"M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9\"/>", "cmp": "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3a3 3 0 01-3 3M7 6H4a3 3 0 003 3\"/>", "taf": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-5-5\"/>", "mut": "<rect x=\"4\" y=\"4\" width=\"10\" height=\"10\" rx=\"2\"/><rect x=\"10\" y=\"10\" width=\"10\" height=\"10\" rx=\"2\"/>", "stat": "<path d=\"M5 20V10M12 20V4M19 20v-7\"/>", "set": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>"};
+const ICO={"rec":"<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0014 0M12 18v3M9 21h6\"/><circle cx=\"19.5\" cy=\"4.5\" r=\"2\" fill=\"#e53935\" stroke=\"none\"/>","send": "<rect x=\"8\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a6 6 0 0012 0M11 17v4M15 19l3-3 3 3M18 16v6\"/>", "book": "<path d=\"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13\"/>", "voice": "<path d=\"M4 12v0M7 9v6M10 6v12M13 9v6M16 4v16M19 10v4\"/>", "range": "<path d=\"M4 5h16M4 12h16M4 19h10\"/>", "mem": "<path d=\"M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5\"/>", "teach": "<path d=\"M4 5h7a3 3 0 013 3v12a3 3 0 00-3-3H4zM20 5h-4a2 2 0 00-2 2\"/>", "fix": "<path d=\"M17 3l4 4-10 10H7v-4zM4 21h16\"/>", "test": "<path d=\"M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9\"/>", "cmp": "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3a3 3 0 01-3 3M7 6H4a3 3 0 003 3\"/>", "taf": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-5-5\"/>", "mut": "<rect x=\"4\" y=\"4\" width=\"10\" height=\"10\" rx=\"2\"/><rect x=\"10\" y=\"10\" width=\"10\" height=\"10\" rx=\"2\"/>", "stat": "<path d=\"M5 20V10M12 20V4M19 20v-7\"/>", "set": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h.01\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>"};
 const icon=n=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`;
-const FABS=[['range','المقطع',()=>$('#rngBtn').click()],['mem','ساعدني في الحفظ',()=>coOpen('coSecMem')],['teach','علّمني القراءة',()=>coOpen('coSecTeach')],['fix','ثبّت حفظي',()=>coOpen('coSecFix')],['test','الاختبار',()=>openTest()],['send','اقرأ وأرسل للتصحيح',()=>tsOpen()],['book','أسهل طريقة للحفظ',()=>hmOpen()],['voice','بصمة الصوت',()=>vpOpen()],['cmp','مسابقة الحفظ',()=>cmpOpen()],['taf','تفسير الآية',()=>ayOpen(S.st?curAya():0)],['mut','المتشابهات',()=>{if(S.st)showMutDlg(curAya())}],['stat','الإحصائيات',()=>$('#statBtn').click()],['set','الإعدادات',()=>$('#setBtn').click()],['help','الدليل',()=>$('#guideBtn').click()],['menu','كل الأدوات',()=>drawerOpen(true)]];
+const FABS=[['rec','ختمتي بصوتي',()=>vcOpen()],['range','المقطع',()=>$('#rngBtn').click()],['mem','ساعدني في الحفظ',()=>coOpen('coSecMem')],['teach','علّمني القراءة',()=>coOpen('coSecTeach')],['fix','ثبّت حفظي',()=>coOpen('coSecFix')],['test','الاختبار',()=>openTest()],['send','اقرأ وأرسل للتصحيح',()=>tsOpen()],['book','أسهل طريقة للحفظ',()=>hmOpen()],['voice','بصمة الصوت',()=>vpOpen()],['cmp','مسابقة الحفظ',()=>cmpOpen()],['taf','تفسير الآية',()=>ayOpen(S.st?curAya():0)],['mut','المتشابهات',()=>{if(S.st)showMutDlg(curAya())}],['stat','الإحصائيات',()=>$('#statBtn').click()],['set','الإعدادات',()=>$('#setBtn').click()],['help','الدليل',()=>$('#guideBtn').click()],['menu','كل الأدوات',()=>drawerOpen(true)]];
 function fabOpen(on){const L=$('#fabL');L.hidden=!on;$('#fab0').setAttribute('aria-expanded',on);if(on){L.innerHTML=FABS.map((f,i)=>`<button class="fb" data-i="${i}" style="animation-delay:${i*18}ms"><span class="c">${icon(f[0])}</span><span class="t">${f[1]}</span></button>`).join('');
  L.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{fabOpen(false);FABS[+b.dataset.i][2]()});L.querySelector('.fb').focus()}}
 $('#fab0').onclick=()=>fabOpen($('#fabL').hidden);
@@ -2332,7 +2704,7 @@ function coAya(k){if(!CO.on)return;CO.k=k;if(CO.kh)khTrack(CO.kh,AY[k].g0);CO.lc
 const VEND={};
 function coVend(url){if(url in VEND)return;VEND[url]=0;fetch(url).then(r=>r.arrayBuffer()).then(b=>{const A=window.AudioContext||window.webkitAudioContext;const c=new A();return c.decodeAudioData(b).then(ab=>{try{c.close()}catch(e){}return ab})}).then(ab=>{const x=ab.getChannelData(0),sr=ab.sampleRate,W=Math.round(sr*.05);let pk=0;for(let i=0;i<x.length;i+=8)pk=Math.max(pk,Math.abs(x[i]));const th=Math.max(.012,pk*.06);let last=0;
  for(let i=0;i+W<=x.length;i+=W){let e=0;for(let j=i;j<i+W;j+=4)e+=x[j]*x[j];if(Math.sqrt(e/(W/4))>th)last=(i+W)/sr}VEND[url]=last>0.5?last:0}).catch(()=>{})}
-const coUrl=k=>{const A=AY[k];return `https://everyayah.com/data/${set.reciter}/${String(A.s).padStart(3,'0')}${String(A.a).padStart(3,'0')}.mp3`};
+const coUrl=k=>{const A=AY[k];const mv=vcU(k);if(mv)return mv;return `https://everyayah.com/data/${set.reciter}/${String(A.s).padStart(3,'0')}${String(A.a).padStart(3,'0')}.mp3`};
 function coListen(){const k=CO.k,A=AY[k];CO.phase='listen';clearTimeout(CO.rt);const tok=CO.tok=(CO.tok||0)+1;if(eng&&S.running)eng.stop(true);
  setMode(CO.mode==='teach'?'nazar':'hifz');
  coShow(A.g0,A.g1,true,(CO.mode==='teach'?'علّمني القراءة: ':'الحفظ: ')+coRef(k));
@@ -2810,15 +3182,20 @@ const TIPS=[
  ['أخطأ التطبيق في سماعي؟','إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»: ترى ما سمعه منك، وتلغيه، وتبلّغ المطوّر ليصلحه للجميع.',()=>misOpen()],
  ['اقرأ وأرسل للتصحيح','سجّل قراءتك لمقطع وأرسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بتصحيح أخطائك ونصائحه.',()=>tsOpen()],
  ['أسهل طريقة للحفظ','مختصر كتاب «أسهل طريقة لحفظ القرآن الكريم» للشيخ د. عبدالمحسن القاسم: احفظ الآية عشرين مرة، واربطها بما قبلها عشرًا.',()=>hmOpen()],
+ ['ختمتي بصوتي','سجّل القرآن بصوتك آية آية حتى تكتمل لك ختمة كاملة بصوتك، واستمع إليها، واجعل صوتك هو الشيخ في الحفظ.',()=>vcOpen()],
+ ['مقطع فيديو من تلاوتك','من «ختمتي بصوتي» اصنع مقطعًا تظهر فيه الآيات بخط المصحف مع صوتك، وأرسله في واتساب.',()=>vcOpen()],
+ ['ختمة غريب الكلمات','ختمة تقرؤها نظرًا، فإذا جاءت آية فيها غريب وقفت عندها وحدها، فإذا قرأتها ظهرت معاني كلماتها.',()=>NEWGO.gharib()],
+ ['ختمة التفسير','ختمة تقرؤها آية آية أو وجهًا وجهًا، وبعد كل آية أو وجه يظهر تفسيره من «التفسير الميسر».',()=>NEWGO.tafsir()],
  ['بصمة الصوت','اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه.',()=>vpOpen()],
  ['المدارسة','اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره.',()=>mdOpen()],
  ['رأيك وتقييمك','قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك.',()=>fbOpen(),()=>fbOn()]];
 function tipShow(){if(store.get('tipOff')||document.documentElement.classList.contains('fullq'))return;const d=new Date().toISOString().slice(0,10);if(store.get('tipDay')===d)return;
- if(store.get('tipLast')!==d){store.set('tipN',store.get('tipLast')?store.get('tipN',0)+1:(store.get('tip1')?1:0));store.set('tipLast',d)}const n=store.get('tipN',0);let t;for(let x=0;x<TIPS.length;x++){t=TIPS[(n+x)%TIPS.length];if(!t[3]||t[3]())break}
+ if(store.get('tipLast')!==d){store.set('tipN',store.get('tipLast')?store.get('tipN',0)+1:(store.get('tip1')?1:0));store.set('tipLast',d)}const n=store.get('tipN',0);let t;const vt=TIPS.find(x=>x[0]==='ختمتي بصوتي'),vd=store.get('vcTipD',[]);if(vt&&(vd.includes(d)||vd.length<3)&&!(VC&&VC.keys.size)){t=vt;if(!vd.includes(d)){vd.push(d);store.set('vcTipD',vd)}}else for(let x=0;x<TIPS.length;x++){t=TIPS[(n+x)%TIPS.length];if(!t[3]||t[3]())break}
  $('#tipTxt').innerHTML=`<b style="color:var(--gold)">ميزة اليوم: ${t[0]}.</b> ${t[1]}`;$('#tipTry').hidden=!t[2];$('#tipTry').onclick=()=>{store.set('tipDay',d);$('#tipBar').hidden=true;t[2]()};$('#tipBar').hidden=false}
 $('#tipOk').onclick=()=>{store.set('tipDay',new Date().toISOString().slice(0,10));$('#tipBar').hidden=true};
 $('#tipOff').onclick=()=>{store.set('tipOff',1);$('#tipBar').hidden=true;toast('لن تُعرض ميزة اليوم، وتعيدها من الإعدادات')};
 setTimeout(()=>{if(!S.running)tipShow()},1500);
+setTimeout(()=>{try{vcInit()}catch(e){}},2500);
 /* ---------- تفسير الآية: بالضغط على رقمها ---------- */
 let ayK=0,ayTok=0;
 const qm2=t=>qmark(t).replace(/\{\s*([^{}]+?)\s*\}/g,'<span class="qw">﴿$1﴾</span>');
@@ -3082,11 +3459,16 @@ const HELP=[
 [null,'','متشابهات الفواصل','من القائمة: «متشابهات الفواصل». اختر السورة فتظهر خواتيم آياتها المتكررة أو المتقاربة في مجموعات، والكلمة الملوّنة موضع الفرق، وتحت كل مجموعة: ترتيب الخواتيم في السورة، وربط الخاتمة بكلمة في الآية من مادتها إن وُجدت (كأن يرد «يعلم» فتُختم بـ«عليم»)، ومربع تكتب فيه ضابطك الخاص فيُحفظ. واضغط «تمرين الخواتيم» لتُعرض عليك آيات بلا خواتيمها فتختار الصحيحة، وما أخطأت فيه يُضاف إلى مراجعة الأخطاء. وإذا أخطأت في خاتمة آية أثناء التسميع ظهر زر «قارن خواتيم هذه الآية في السورة». وتجد في نافذة تفسير الآية زر «نظائر خاتمتها في السورة».'],
 [null,'','ميزة اليوم','في أول فتح للتطبيق كل يوم يظهر في الأعلى شريط يعرّفك بميزة من ميزات التطبيق، تبدأ بتفسير الآية، ثم المتشابهات، ثم حفص وشعبة، ثم متشابهات الفواصل، ودروس التجويد، وملء الشاشة، والاختبار، وغيرها. اضغط «جرّبها» لتفتح الميزة، أو «فهمت» ليختفي إلى الغد، أو «لا تعرضها» لإيقافه، وتعيده من الإعدادات.'],
 [null,'','شريط «يُسمع»: ما يلتقطه التطبيق من تلاوتك','أثناء التسميع أو القراءة يظهر فوق زر التسميع شريط صغير يبدأ بكلمة «يُسمع:»، فيه آخر ما التقطه التطبيق من تلاوتك كلمةً كلمة. تابعه إذا لم يتقدم التطبيق معك: فإن رأيت فيه ما قرأته فالتطبيق يسمعك، والتوقف سببه اختلاف في رسم الكلمة، فأبلغنا باسم الآية وما ظهر في الشريط. وإن لم يظهر فيه شيء وأنت تقرأ فالمتعرّف على الصوت لا يسمعك، فتأكد من الاتصال بالإنترنت ومن إذن المايكروفون، أو أعد الضغط على زر التسميع. وإذا ظهر فيه تنبيه بأن المتعرّف يتعثر فالغالب ضعف الاتصال. ولإخفائه اضغط عليه، وتعيده من الإعدادات: «إظهار ما يسمعه التطبيق أثناء التسميع».'],
-[null,'','سرعة المتابعة','يُظهر التطبيق الكلمة باهتةً فور سماعها، ثم يثبتها حين يتأكد منها المتعرّف على الصوت. وسرعة التعرّف تختلف باختلاف الجهاز والمتصفح والاتصال؛ فإن شعرت ببطء فاستعمل كروم بآخر إصدار، وتأكد من قوة الاتصال، واقرأ بصوت واضح وتمهّل يسيرًا في أول الجلسة، وجرّب «المطابقة» المتوسطة من الإعدادات.'],
+[null,'','سرعة المتابعة','لا يُظهر التطبيق الكلمة حتى يسمعها ويثبت عليها المتعرّف على الصوت، فلا تظهر كلمة قبل أن تقرأها. وسرعة التعرّف تختلف باختلاف الجهاز والمتصفح والاتصال؛ فإن شعرت ببطء فاستعمل كروم بآخر إصدار، وتأكد من قوة الاتصال، واقرأ بصوت واضح وتمهّل يسيرًا في أول الجلسة، وجرّب «المطابقة» المتوسطة من الإعدادات.'],
 [null,'','دروس التجويد','من القائمة: «دروس التجويد». ابدأ بالمدخل ثم الدروس بالترتيب. في كل درس اضغط مثالًا لتراه في المصحف، ثم حلّ تمريني «اكتشف» و«ميّز»، فإذا بلغت ٨٠٪ عُلِّم الدرس بأنه أُتمّ. واختر نطاق الأمثلة: جزء عمّ، أو المصحف كله، أو المقطع الذي اخترته. وفي «طبّق في المصحف» يظهر شريط فيه: استمع للوجه، وصفحة أخرى، والرجوع إلى الدرس، وإنهاء التطبيق.'],
 [null,'','معاني الكلمات وأسباب النزول','من القائمة: «معاني الكلمات» تشرح غريب الوجه الذي أمامك من «الميسر في غريب القرآن الكريم» لمجمع الملك فهد، و«أسباب النزول» تذكر ما صحّ من أسباب نزول آياته من كتاب «صحيح أسباب النزول، دراسة حديثية» لإبراهيم محمد العلي.'],
 [null,'','موضع التوقف والختمات','من زر «موضعي وختماتي»: تابع من حيث وقفت، أو راجع الصفحات السابقة بأخطائها، أو راجع مواضع أخطائك مكررًا كل آية العدد الذي تختاره.'],
-[null,'','الختمات المتعددة ومقارنة الإنجاز','من «موضعي وختماتي» ← «ختمة جديدة»: اختر النوع: حفظ (تسميع من حفظك)، أو قراءة نظرًا، أو تعلّم مع الشيخ (يقرأ الآية ثم تقرؤها). ثم الاسم، ولون العلامة، ومن أي سورة إلى أي سورة (فتكون ختمة للمصحف كله أو لجزء عمّ مثلًا)، وتاريخ البداية، وتاريخ الهدف أو مدة جاهزة (أسبوع، شهر، شهران...)، فيحسب لك الوِرد اليومي بالصفحات. لك ما شئت من الختمات معًا، ولكل واحدة علامة بلونها في المصحف. وفي بطاقة كل ختمة: شريط الإنجاز وعليه خط يبيّن موضعك حسب الخطة، ونسبتك والمتوقع اليوم، وهل أنت متقدّم أو متأخر وبكم صفحة، والمطلوب يوميًا لتختم في موعدك، وتاريخ الختم المتوقع بمعدلك. و«الرسم والمقارنة» يرسم إنجازك يومًا بيوم مقابل الخطة. و«مقارنة الإنجاز» يقارن كل ختماتك في جدول. والمكتملة تُحفظ مع تاريخ ختمها ومدتها، وهل خُتمت قبل الموعد أو بعده. وختماتك السابقة نُقلت كما هي.'],
+[null,'','ختمتي بصوتي','من القائمة أو من «موضعي وختماتي»: «ختمتي بصوتي». سجّل القرآن بصوتك الحقيقي آية آية حتى تكتمل لك ختمة كاملة بصوتك. اختر النطاق: المصحف كله، أو جزءًا، أو حزبًا، أو سورة، أو وجهًا، أو آيات. ثم اضغط «ابدأ التسجيل»: تُعلَّم الآية بالأحمر، فاقرأها ثم اضغط «حفظتها، التالية» فيبدأ تسجيل التي بعدها، و«أعد الآية» إن لم ترضَ، و«السابقة» لتعيد ما قبلها، و«إنهاء» متى شئت؛ وما سجّلته يبقى، فتكمل لاحقًا من حيث توقفت. وفوق المصحف شريط صغير بنسبتك، وزره «أكمل» يبدأ التسجيل مباشرة من أول آية لم تسجّلها بعد آخر ما سجّلت، وتخفيه اليوم بعلامة × أو دائمًا من الإعدادات. وترى نسبتك من المصحف، وخريطة الأجزاء الثلاثين ملوّنة بقدر ما سجّلت منها. و«استمع بصوتي» يشغّل ما سجّلته متتابعًا. وإذا فعّلت «اجعل صوتي هو الشيخ» صار صوتك هو المسموع في الاستماع والتلقين و«ساعدني في الحفظ» و«علّمني القراءة»، وما لم تسجّله يقرؤه القارئ المختار. التسجيلات على جهازك وحده، فاحفظ منها نسخة احتياطية في ملف، واستعدها في جهاز آخر. التسجيل لا يعمل داخل صفحة Claude، بل في رابط التطبيق في المتصفح.'],
+[null,'','🎬 مقطع فيديو من تلاوتك','من «ختمتي بصوتي»: اختر نطاقًا سجّلته (سورة أو وجهًا أو آيات)، ثم «اصنع مقطعًا من هذا النطاق». تختار المقاس: طولي للجوال والحالات، أو عرضي ليوتيوب، أو مربع. وتختار الخلفية، واسم السورة في أعلاه، والبسملة في أول السورة، واسم القارئ، وعلامة «تعاهُد». ثم «اصنع المقطع»: تظهر كل آية بخط المصحف في أثناء تلاوتها بصوتك، والآية الطويلة تتقلب صفحاتها مع التلاوة، ويُختم بـ«صدق الله العظيم». يُصنع المقطع بمدة التلاوة نفسها، فأبقِ الشاشة مفتوحة. ثم «شارك المقطع» إلى واتساب وغيره، أو «احفظه في جهازي». الحجم: نحو ٤ ميغابايت لكل دقيقة في المقطع بالصوت، ونحو ١٢ ميغابايت للدقيقة إذا كان بالكاميرا، وواتساب لا يرسل أكثر من نحو ١٠٠ ميغابايت، فاختر للمقطع سورة قصيرة أو وجهًا. ويخرج بصيغة MP4 في آيفون وكروم الحديث، وقد يخرج WebM في بعض أجهزة أندرويد القديمة.'],
+[null,'','التسجيل بالكاميرا','في «ختمتي بصوتي» فعّل «سجّل بالكاميرا (فيديو)» قبل التسجيل، فتظهر صورتك في زاوية الشاشة وأنت تقرأ، وتُحفظ كل آية فيديو. وفي المقطع تظهر صورتك والآية مكتوبة فوقها. تنبيه الحجم: نحو ٥ ميغابايت لكل دقيقة تلاوة على جهازك، أي نحو ١٠٠ ميغابايت لجزء عمّ، ونحو ٦ غيغابايت للمصحف كله؛ فاجعله للسور القصيرة والأوجه التي تريد مقطعها، والصوت وحده لبقية الختمة (نحو نصف ميغابايت للدقيقة). والآيات المسجلة بالكاميرا تُعلَّم بالأحمر في شريط النطاق، وتُستعمل أصواتها في «صوتي هو الشيخ» كغيرها.'],
+[null,'','ختمة غريب الكلمات','من «موضعي وختماتي» ← «ختمة جديدة» ← النوع «غريب الكلمات». تقرأ نظرًا بالمايكروفون، أو تضغط «قرأتها ✓» إن قرأت دونه. الآيات التي ليس فيها غريب تتتابع كختمة القراءة، فإذا جاءت آية فيها غريب ظهرت وحدها وبهت ما حولها، وسُطّرت كلماتها الغريبة، فإذا قرأتها ظهرت معاني كلماتها من «الميسر في غريب القرآن الكريم»، ثم تضغط «التالي» فتكمل. و«أعد قراءة الآية» إن أردت. ولها ما لكل ختمة: تاريخ البداية والهدف، والوِرد اليومي، ومقارنة الإنجاز.'],
+[null,'','ختمة التفسير','من «موضعي وختماتي» ← «ختمة جديدة» ← النوع «التفسير»، واختر العرض: «آية آية» (تظهر الآية وحدها، فإذا قرأتها ظهر تفسيرها) أو «وجهًا وجهًا» (تقرأ الوجه كاملًا ثم يظهر تفسير آياته مجتمعة). التفسير من «التفسير الميسر» الصادر عن مجمع الملك فهد. تقرأ بالمايكروفون أو بزر «قرأتها ✓»، ثم «التالي».'],
+[null,'','الختمات المتعددة ومقارنة الإنجاز','من «موضعي وختماتي» ← «ختمة جديدة»: اختر النوع: حفظ (تسميع من حفظك)، أو قراءة نظرًا، أو تعلّم مع الشيخ (يقرأ الآية ثم تقرؤها)، أو غريب الكلمات، أو التفسير. ثم الاسم، ولون العلامة، ومن أي سورة إلى أي سورة (فتكون ختمة للمصحف كله أو لجزء عمّ مثلًا)، وتاريخ البداية، وتاريخ الهدف أو مدة جاهزة (أسبوع، شهر، شهران...)، فيحسب لك الوِرد اليومي بالصفحات. لك ما شئت من الختمات معًا، ولكل واحدة علامة بلونها في المصحف. وفي بطاقة كل ختمة: شريط الإنجاز وعليه خط يبيّن موضعك حسب الخطة، ونسبتك والمتوقع اليوم، وهل أنت متقدّم أو متأخر وبكم صفحة، والمطلوب يوميًا لتختم في موعدك، وتاريخ الختم المتوقع بمعدلك. و«الرسم والمقارنة» يرسم إنجازك يومًا بيوم مقابل الخطة. و«مقارنة الإنجاز» يقارن كل ختماتك في جدول. والمكتملة تُحفظ مع تاريخ ختمها ومدتها، وهل خُتمت قبل الموعد أو بعده. وختماتك السابقة نُقلت كما هي.'],
 [null,'','المتشابهات من الأعلى','بعد كل آية ينزل من أعلى الشاشة لسان أخضر فيه عدد متشابهاتها. اضغطه فتنسحب لوحة المتشابهات إلى الأسفل، واضغط «طيّ» أو اللسان مرة أخرى فترجع.'],
 [null,'','المايكروفون يتوقف بعد كل آية؟','إذا رأيت المايكروفون يتوقف بعد كل آية ثم يعود فانظر أعلى المصحف: إن ظهر «التلقين مفعّل» أو «وضع المكفوفين مفعّل» فهذا سببه، فالتلقين يوقفه ليقرأ الشيخ الآية التالية، ووضع المكفوفين يوقفه لحظة ليُعلن إتمام الآية. اضغط «أطفئه» بجانبه إن لم تقصده. وإن لم يظهر شيء منهما فهو المتصفح نفسه في أندرويد: يُغلق المايكروفون إذا سكتَّ بين الآيتين، ويعيده التطبيق فورًا فلا يضيع شيء من قراءتك.'],
 [null,'','نسخة تجريبية، فساهم معنا','«تعاهُد» ما زال تحت التجربة، ولا بد أن تقع فيه أخطاء: في السماع، أو في الحساب، أو في الواجهة. فساهم معنا في تصحيح كل خطأ وتوفير كل ميزة: إذا نبّهك على كلمة قرأتها صحيحة فاضغط «قرأتُها صحيحة؟»، وإذا وجدت خللًا أو خطرت لك ميزة فأخبرنا. جزاك الله خيرًا. ومن القائمة اضغط «نسخة تجريبية» بجانب اسم التطبيق لتصل إلى البلاغ والمراسلة.'],
@@ -3124,6 +3506,15 @@ const HELP=[
 ['#misBtn','c','أخطأ التطبيق في سماعي','إذا نبّهك التطبيق على كلمة قرأتها صحيحة: ترى ما سمعه منك، وتلغي احتسابها خطأً، ويقبلها جهازك مستقبلًا، وترسل بلاغًا للمطوّر ليصلحه للجميع.'],
 ['#tsBtn','c','اقرأ وأرسل للتصحيح','تسجّل قراءتك للمقطع المختار صوتًا أو فيديو (خمس دقائق على الأكثر)، وترسلها إلى المصحّح في واتساب أو تيليجرام، فيرد عليك بالتصحيح والنصائح. للرجال والصبيان والبنات دون سبع سنوات حاليًا.'],
 ['#hmBtn','c','أسهل طريقة للحفظ','مختصر كتاب الشيخ د. عبدالمحسن القاسم في طريقة الحفظ والمراجعة والإتقان، مع بيانات الكتاب، وزر يطبّق الطريقة في «ساعدني في الحفظ».'],
+['#vcBtn','c','ختمتي بصوتي','سجّل القرآن بصوتك آية آية حتى تكتمل لك ختمة كاملة بصوتك، أو جزء أو سورة أو وجه. وتستمع إليها، وتجعل صوتك هو الشيخ في الحفظ والتلقين.'],
+['#khVc','c','ختمتي بصوتي','يفتح «ختمتي بصوتي»: تسجيل القرآن بصوتك آية آية ومتابعة نسبتك.'],
+['#ksRead','c','قرأتها','لمن يقرأ دون مايكروفون: يعدّ الآية (أو الآيات المتتابعة التي ليس فيها غريب، أو الوجه) مقروءة، فيظهر شرحها.'],
+['#vcsGo','c','ختمتي بصوتي','شريط فوق المصحف يبيّن نسبة ما سجّلته بصوتك. «ابدأ» يفتح «ختمتي بصوتي»، و«أكمل» يبدأ التسجيل مباشرة من أول آية لم تسجّلها بعد آخر آية سجّلتها. ويختفي أثناء التسميع، وتخفيه اليوم بعلامة ×، أو دائمًا من الإعدادات.'],
+['#oVcs','i','شريط ختمتي بصوتي','يُظهر فوق المصحف شريطًا صغيرًا بنسبة ما سجّلته بصوتك، وزرًا تكمل به التسجيل من حيث توقفت.'],
+['#vcVid','c','مقطع فيديو','يصنع من تسجيلاتك في النطاق المختار مقطع فيديو تظهر فيه الآيات بخط المصحف مع صوتك، فتحفظه أو ترسله.'],
+['#vcCam','i','التسجيل بالكاميرا','تُسجَّل كل آية فيديو بالكاميرا الأمامية، فتظهر صورتك في المقطع والآية فوقها. حجمه كبير (نحو ٥ ميغابايت للدقيقة)، فاجعله للسور القصيرة.'],
+['#vxGo','c','اصنع المقطع','يبدأ صنع المقطع بمدة التلاوة نفسها؛ أبقِ الشاشة مفتوحة حتى ينتهي.'],
+['#vcMine','i','صوتي هو الشيخ','ما سجّلته بصوتك يُسمع بدل القارئ في الاستماع والتلقين و«ساعدني في الحفظ» و«علّمني القراءة»، وما لم تسجّله يقرؤه القارئ المختار.'],
 ['#vpBtn','c','بصمة الصوت','يسجّل صوتك وأنت تقرأ، ويقترح عليك أقرب القرّاء إلى طبقة صوتك لتتدرب معه، ويجعله شيخك بضغطة.'],
 ['#mdBtn','c','المدارسة','يقرأ اثنان أو أكثر المقطع المختار بالتناوب على هذا الجهاز: آية آية، أو ثلاثًا، أو خمسًا، أو وجهًا وجهًا. يظهر في الأعلى اسم من عليه الدور، ويتابع التطبيق كل واحد، وفي آخرها تقرير لكل مشارك.'],
 ['#fwBtn','c','متشابهات الفواصل','خواتيم الآيات المتكررة والمتقاربة في السورة الواحدة، مثل «غفور رحيم» و«عزيز حكيم»، مع تلوين الكلمة التي تفترق فيها، وترتيبها في السورة، وربط الخاتمة بكلمة من الآية إن وُجدت، ومربع لضابطك الخاص. وفيها «تمرين الخواتيم»: تظهر الآية بلا خاتمتها فتختار خاتمتها.'],
