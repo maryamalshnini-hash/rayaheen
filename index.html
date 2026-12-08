@@ -2589,6 +2589,7 @@ async function roomJoin(roomId,title,{host=false,video=false}={}){ ROOM.title=ti
   ROOM.unsub.push(rref().collection("chat").onSnapshot(s=>{ s.docChanges().forEach(ch=>{ if(ch.type!=="added") return; const m=ch.doc.data(); if(m.vote){ const o=ROOM.votes[m.from]; if(!o||o.poll!==m.vote||o.at<=m.at) ROOM.votes[m.from]={poll:m.vote,opt:m.opt,at:m.at}; roomRenderPoll(); return; } if(m.react){ if(m.at>t0-5000) roomFloat(m); return; } ROOM.chat.push(m); if(ROOM.panel!=="chat"&&m.from!==ROOM.me) ROOM.unread++; }); ROOM.chat.sort((a,b)=>a.at-b.at); roomRenderPanel(); roomRenderBar(); }));
   window.addEventListener("pagehide",roomLeave);
   roomWake();
+  if(audioRouteOK()){ applyAudioRoute(); clearInterval(ROOM.routeT); ROOM.routeT=setInterval(applyAudioRoute,3000); }
   clearInterval(ROOM.sweepT); ROOM.sweepT=setInterval(roomSweep,5000);
   if(host){ clearInterval(ROOM.talkT); ROOM.talkT=setInterval(roomTalkTick,300); }
   if(host) setTimeout(()=>{ if(ROOM.ctx&&ROOM.ctx.state!=="running") roomNeedTap(); },2000);
@@ -2630,6 +2631,12 @@ function roomStep(t){ const e=$("#roomPre"); if(e&&!e.hidden) e.innerHTML=`<p cl
 // إبقاء الشاشة مضيئة ما دام اللقاء مفتوحًا: الجوال يوقف الصوت والمايك إذا انطفأت شاشته
 async function roomWake(){ if(!ROOM.id) return; try{ if("wakeLock" in navigator){ if(ROOM.wake&&!ROOM.wake.released) return; ROOM.wake=await navigator.wakeLock.request("screen"); ROOM.wake.addEventListener&&ROOM.wake.addEventListener("release",()=>{ if(ROOM.id&&document.visibilityState==="visible") setTimeout(roomWake,1000); }); } else if(!ROOM.wakeWarned){ ROOM.wakeWarned=true; toast("لا تطفئي شاشة الجوال أثناء اللقاء، فالصوت يتوقف عند انطفائها"); } }catch(e){} }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&typeof ROOM!=="undefined"&&ROOM.id) roomWake(); });
+// مكبر الصوت أو سماعة الأذن: متاح في تطبيق أندرويد فقط (المتصفحات لا تسمح به)
+function audioRoutePlugin(){ try{ const C=window.Capacitor; if(!C||!(C.isNativePlatform&&C.isNativePlatform())) return null; return (C.Plugins&&C.Plugins.AudioRoute)||(C.registerPlugin&&C.registerPlugin("AudioRoute"))||null; }catch(e){ return null; } }
+function audioRouteOK(){ const C=window.Capacitor; return !!(audioRoutePlugin()&&C.getPlatform&&C.getPlatform()==="android"); }
+function audioRoute(){ try{ return localStorage.getItem("rayaheen-route")==="earpiece"?"earpiece":"speaker"; }catch(e){ return "speaker"; } }
+// يُعاد التطبيق كل 3 ثوانٍ لأن تشغيل المايك قد يعيد الصوت إلى المكبر
+async function applyAudioRoute(announce){ const P=audioRoutePlugin(); if(!P||!ROOM.id) return; try{ const r=await P.setRoute({route:audioRoute()}); if(announce) toast(r&&r.headset?"السماعة الخارجية متصلة، والصوت يذهب إليها":audioRoute()==="earpiece"?"📞 الصوت الآن من سماعة الأذن، قرّبي الجوال من أذنك":"🔊 الصوت الآن من مكبر الصوت"); }catch(e){ if(announce) toast("تعذّر تغيير مخرج الصوت في هذا الجوال"); } }
 // ---------- الطالبة ----------
 async function roomCallHost(hostId){ const old=ROOM.peers[hostId]; if(old&&old.pc){ try{ old.pc.close(); }catch(e){} }
   const P=ROOM.peers[hostId]; const pc=new RTCPeerConnection({iceServers:ICE_SERVERS}); P.pc=pc; P.streams={}; P.pending=[];
@@ -2687,7 +2694,7 @@ async function roomSignal(m){ try{
 function roomDrop(id){ const P=ROOM.peers[id]; if(!P) return; if(ROOM.host) roomUnmix(id); try{ P.pc&&P.pc.close(); }catch(e){} delete ROOM.peers[id];
   if(ROOM.host&&(ROOM.state.speakers.includes(id)||ROOM.state.spotlight===id)) hostSetState({speakers:ROOM.state.speakers.filter(x=>x!==id),spotlight:ROOM.state.spotlight===id?null:ROOM.state.spotlight}); roomRender(); }
 async function roomLeave(){ if(!ROOM.id||ROOM.closing) return; if(ROOM.rec) await roomRecStop(); if(ROOM.board){ try{ await roomToggleBoard(); }catch(e){} } ROOM.closing=true; const id=ROOM.id, me=ROOM.me, host=ROOM.host;
-  (ROOM.unsub||[]).forEach(u=>{ try{u();}catch(e){} }); clearInterval(ROOM.hb); try{ ROOM.wake&&ROOM.wake.release(); }catch(e){} ROOM.wake=null; clearInterval(ROOM.talkT); clearInterval(ROOM.sweepT);
+  (ROOM.unsub||[]).forEach(u=>{ try{u();}catch(e){} }); clearInterval(ROOM.hb); try{ ROOM.wake&&ROOM.wake.release(); }catch(e){} ROOM.wake=null; clearInterval(ROOM.routeT); try{ audioRouteOK()&&audioRoutePlugin().reset(); }catch(e){} clearInterval(ROOM.talkT); clearInterval(ROOM.sweepT);
   Object.values(ROOM.peers||{}).forEach(P=>{ try{ P.pc&&P.pc.close(); }catch(e){} try{ P.sinkEl&&(P.sinkEl.srcObject=null); }catch(e){} });
   [ROOM.local,ROOM.camTrack&&new MediaStream([ROOM.camTrack]),ROOM.screenTrack&&new MediaStream([ROOM.screenTrack])].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));
   try{ ROOM.ctx&&ROOM.ctx.close(); }catch(e){}
@@ -2729,13 +2736,14 @@ function roomRender(){ const stage=$("#rStage"); if(!stage||!ROOM.id) return; co
 function roomRenderBar(){ const bar=$("#roomBar"); if(!bar||!ROOM.id) return; const hands=Object.values(ROOM.peers).filter(P=>P.info&&P.info.hand).length;
   bar.innerHTML=`<button class="rbtn ${ROOM.mic?"":"off"}" id="rMic" title="المايك">${ROOM.mic?"🎙️":"🔇"}<span>${ROOM.mic?"كتم":(ROOM.host||ROOM.canSpeak?"تحدّث":"المايك")}</span></button>
     <button class="rbtn ${ROOM.cam?"":"off"}" id="rCam">📷<span>${ROOM.cam?"إيقاف":"الكاميرا"}</span></button>
+    ${audioRouteOK()?`<button class="rbtn ${audioRoute()==="earpiece"?"on":""}" id="rRoute" title="مكبر الصوت أو سماعة الأذن">${audioRoute()==="earpiece"?"📞":"🔊"}<span>${audioRoute()==="earpiece"?"سماعة الأذن":"مكبر الصوت"}</span></button>`:""}
     ${ROOM.host?`<button class="rbtn ${ROOM.screenTrack?"on":""}" id="rScreen">🖥️<span>${ROOM.screenTrack?"إيقاف المشاركة":"مشاركة الشاشة"}</span></button>`:`<button class="rbtn ${ROOM.hand?"on":""}" id="rHand">✋<span>${ROOM.hand?"إنزال":"رفع اليد"}</span></button><button class="rbtn" data-myrec title="تسجيل صوتك وصوت معلمتك، يُحفظ في صفحتك ولا يسمعه غيرك"></button>`}
     ${ROOM.host?`<button class="rbtn ${ROOM.rec?"rec":ROOM.tools||ROOM.board||ROOM.state.poll?"on":""}" id="rTools">${ROOM.rec?"⏺":"🧰"}<span>${ROOM.rec?roomRecTime():"أدوات"}</span></button>`:""}
     <button class="rbtn" id="rReact">😊<span>تفاعل</span></button>
     <button class="rbtn ${ROOM.panel==="people"?"on":""}" id="rPeople">👥<span>المشاركات${ROOM.host&&hands?` (${hands}✋)`:""}</span></button>
     <button class="rbtn ${ROOM.panel==="chat"?"on":""}" id="rChat">💬<span>المحادثة${ROOM.unread?` (${ROOM.unread})`:""}</span></button>
     <button class="rbtn leave" id="rLeave">📞<span>${ROOM.host?"إنهاء":"مغادرة"}</span></button>`;
-  MYREC.wire(($(".rtop b")||{}).textContent?$(".rtop b").textContent.replace("🎥","").trim():""); $("#rMic").onclick=roomToggleMic; $("#rCam").onclick=roomToggleCam; const s=$("#rScreen"); if(s) s.onclick=roomToggleScreen; const h=$("#rHand"); if(h) h.onclick=roomToggleHand;
+  MYREC.wire(($(".rtop b")||{}).textContent?$(".rtop b").textContent.replace("🎥","").trim():""); $("#rMic").onclick=roomToggleMic; $("#rCam").onclick=roomToggleCam; const rt=$("#rRoute"); if(rt) rt.onclick=()=>{ const n=audioRoute()==="earpiece"?"speaker":"earpiece"; try{ localStorage.setItem("rayaheen-route",n); }catch(e){} applyAudioRoute(true); roomRenderBar(); }; const s=$("#rScreen"); if(s) s.onclick=roomToggleScreen; const h=$("#rHand"); if(h) h.onclick=roomToggleHand;
   const tl=$("#rTools"); if(tl) tl.onclick=()=>{ const ex=$("#rToolBox"); if(ex){ ex.remove(); return; } bar.insertAdjacentHTML("beforebegin",`<div id="rToolBox" class="rtools rpop"><button id="rBoardB">🖊️ ${ROOM.board?"إغلاق السبورة":"السبورة"}</button><button id="rPollB">📊 ${ROOM.state.poll?(ROOM.state.poll.reveal?"إخفاء الاستطلاع":"إظهار النتيجة"):"استطلاع سريع"}</button><button id="rRec" class="${ROOM.rec?"recon":""}">⏺ ${ROOM.rec?"إيقاف التسجيل":"تسجيل اللقاء"}</button></div>`); roomPop($("#rToolBox")); const close=()=>{ const b=$("#rToolBox"); if(b) b.remove(); };
     $("#rBoardB").onclick=()=>{ close(); roomToggleBoard(); }; $("#rPollB").onclick=()=>{ close(); ROOM.state.poll?roomEndPoll():roomPollForm(); }; $("#rRec").onclick=()=>{ close(); ROOM.rec?roomRecStop():roomRecStart(); }; };
   $("#rReact").onclick=()=>{ const ex=$("#rReactBox"); if(ex){ ex.remove(); return; } bar.insertAdjacentHTML("beforebegin",`<div id="rReactBox" class="rreact rpop">${REACTIONS.map(e=>`<button data-re="${e}">${e}</button>`).join("")}</div>`); roomPop($("#rReactBox")); $("#rReactBox").querySelectorAll("[data-re]").forEach(b=>b.onclick=()=>{ rref().collection("chat").add({from:ROOM.me,name:ST.fullName||ST.name||"",react:b.dataset.re,at:Date.now()}).catch(()=>{}); $("#rReactBox").remove(); }); };
