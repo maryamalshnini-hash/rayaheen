@@ -40,6 +40,11 @@ jobs:
           cp /tmp/t/app.html taahod/index.html
           cp /tmp/t/gharib.json /tmp/t/tafsir.json /tmp/t/asbab.json taahod/
           cp /tmp/version.json taahod/version.json
+          for f in i18n-en.json i18n-id.json i18n-tr.json i18n-fr.json mean-en.json mean-id.json mean-tr.json mean-fr.json; do curl -fsSL "$BASE/$f?t=$(date +%s)" -o "taahod/$f" || echo "تعذّر تنزيل $f"; done
+          mkdir -p taahod/bg
+          if curl -fsSL "$BASE/bg/list.json?t=$(date +%s)" -o taahod/bg/list.json; then
+            for f in $(python3 -c "import json;print(' '.join(x['file'] for x in json.load(open('taahod/bg/list.json'))))"); do curl -fsSL "$BASE/bg/$f" -o "taahod/bg/$f" || echo "تعذّر تنزيل bg/$f"; done
+          fi
       - name: النشر
         if: steps.v.outputs.update == '1'
         run: |
