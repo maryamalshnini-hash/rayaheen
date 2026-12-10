@@ -41,6 +41,7 @@ jobs:
           cp /tmp/t/gharib.json /tmp/t/tafsir.json /tmp/t/asbab.json taahod/
           cp /tmp/version.json taahod/version.json
           for f in i18n-en.json i18n-id.json i18n-tr.json i18n-fr.json mean-en.json mean-id.json mean-tr.json mean-fr.json; do curl -fsSL "$BASE/$f?t=$(date +%s)" -o "taahod/$f" || echo "تعذّر تنزيل $f"; done
+          curl -fsSL "$BASE/sw.js?t=$(date +%s)" -o taahod/sw.js || echo "تعذّر تنزيل sw.js"
           mkdir -p taahod/models
           for f in quran-asr-tiny.int8.onnx quran-asr-tiny.LICENSE.txt; do curl -fsSL "$BASE/models/$f" -o "taahod/models/$f" || echo "تعذّر تنزيل models/$f"; done
           mkdir -p taahod/bg
