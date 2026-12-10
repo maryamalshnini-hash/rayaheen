@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>/* تشخيص بدء التشغيل: إن تعثّر تحميل المصحف ظهر السبب وزر لإعادة المحاولة بدل بقاء «جارٍ تحميل المصحف» */
-(function(){function L(){return document.getElementById('loading')}
-window.addEventListener('error',function(e){try{if(window.__booted)return;var f=e.filename||'';if(f&&f.indexOf(location.origin)!==0)return;var m=e.message||'';if(!m||m==='Script error.')return;var l=L();if(l)l.innerHTML='تعذر تشغيل التطبيق على هذا المتصفح: <b dir="ltr">'+m.replace(/</g,'&lt;')+'</b><br>حدّث المتصفح أو النظام، أو أرسل لنا صورة من هذه الرسالة. <button onclick="location.reload()" style="font:inherit;margin-top:8px">أعد المحاولة</button>'}catch(x){}});
-setTimeout(function(){try{if(window.__booted)return;var l=L();if(l&&!/تعذر/.test(l.textContent))l.innerHTML='تأخر تحميل المصحف؛ قد يكون الاتصال بطيئًا (يُنزَّل نحو ٣ ميغابايت أول مرة فقط). انتظر قليلًا أو <button onclick="location.reload()" style="font:inherit">أعد المحاولة</button>'}catch(x){}},30000)})();</script>
+<script>/* تشخيص بدء التشغيل: إن تعثّر تحميل المصحف ظهر السبب (أول خطأ ومكانه) وزر لإعادة المحاولة */
+(function(){var E=[];window.__bootErr=E;function L(){return document.getElementById('loading')}
+function show(){try{var l=L();if(!l||window.__booted||!E.length)return;var h='تعذر تشغيل التطبيق على هذا المتصفح:<br><b dir="ltr" style="font-size:12px;display:block;text-align:left;white-space:pre-wrap;word-break:break-all">'+E.slice(0,4).join('\n').replace(/</g,'&lt;')+'\n'+navigator.userAgent.replace(/</g,'')+'</b>أرسل لنا صورة من هذه الرسالة. <button onclick="location.reload()" style="font:inherit;margin-top:8px">أعد المحاولة</button>';l.innerHTML=h}catch(x){}}
+window.addEventListener('error',function(e){try{if(window.__booted)return;var f=e.filename||'';if(f&&f.indexOf(location.origin)!==0)return;var m=e.message||'';if(!m||m==='Script error.')return;
+ var st=e.error&&e.error.stack?String(e.error.stack).split('\n').slice(0,2).join(' | '):'';E.push((E.length+1)+') '+m+' @'+(e.lineno||'?')+':'+(e.colno||'?')+(st?' ['+st.slice(0,160)+']':''))}catch(x){}},true);
+window.addEventListener('unhandledrejection',function(e){try{if(window.__booted)return;var r=e.reason;E.push((E.length+1)+') promise: '+(r&&(r.message||r))+(r&&r.stack?' ['+String(r.stack).split('\n')[0].slice(0,160)+']':''))}catch(x){}});
+// لا نعرض الأخطاء إلا إذا لم يكتمل التشغيل بعد مهلة، فبعض المتصفحات المدمجة (واتساب وغيره) تُدخل نصوصًا تخطئ دون أن تعطّل التطبيق
+setTimeout(show,12000);
+setTimeout(function(){try{if(window.__booted||E.length)return;var l=L();if(l)l.innerHTML='تأخر تحميل المصحف؛ قد يكون الاتصال بطيئًا (يُنزَّل نحو ٣ ميغابايت أول مرة فقط). انتظر قليلًا أو <button onclick="location.reload()" style="font:inherit">أعد المحاولة</button>'}catch(x){}},30000)})();</script>
 <title>تعاهُد · نسخة رياحين</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e4a3b">
