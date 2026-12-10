@@ -3,7 +3,7 @@
 const VER='120';
 const C='taahud-app-'+VER,CS='taahud-static',CX='taahud-asr';
 // ما يلزم للتشغيل: التطبيق نفسه (فيه نص المصحف وخطه والتفسير والغريب وأسباب النزول) والأيقونات
-const CORE=['app.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+const CORE=['app.html','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 // خطوط الواجهة والبطاقات، ومكتبة رمز QR
 const FONTCSS=['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap','https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap'];
 const LIBS=['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'];
@@ -40,4 +40,4 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  // كل ما سواه: من الجهاز أولًا، ثم الشبكة لما لم يُحفظ بعد
  e.respondWith(caches.open(C).then(async c=>{const m=await c.match(r,{ignoreSearch:true});if(m)return m;
   try{const res=await fetch(r);if(res.ok)c.put(r,res.clone());return res}
-  catch(err){return (r.mode==='navigate'&&(await c.match('app.html')))||Response.error()}}))});
+  catch(err){return (r.mode==='navigate'&&((await c.match('app.html'))||(await c.match('index.html'))))||Response.error()}}))});

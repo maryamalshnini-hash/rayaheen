@@ -3355,7 +3355,7 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|
  // أول فتح: يُنزَّل كل ما يلزم مرة واحدة (ومعه ملفات لغتك)، ثم يعمل التطبيق دون إنترنت
  const first=!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});
  navigator.serviceWorker.addEventListener('message',e=>{const d=e.data;if(d&&d.warmed!=null&&!store.get('offReadyT')){store.set('offReadyT',Date.now());toast0('✓ نُزّل التطبيق كاملًا إلى جهازك، فصار يعمل دون إنترنت. ولا يحتاج الشبكة بعد ذلك إلا لتنزيل التحديثات.',8000)}});
- navigator.serviceWorker.ready.then(reg=>{const L=window.LANG&&window.LANG!=='ar'?['i18n-'+window.LANG+'.json','mean-'+window.LANG+'.json']:[];
+ navigator.serviceWorker.ready.then(reg=>{const L=[location.pathname.split('/').pop()||'index.html'].concat(window.LANG&&window.LANG!=='ar'?['i18n-'+window.LANG+'.json','mean-'+window.LANG+'.json']:[]);
   if(first||!store.get('offReadyT')||L.length){const sw=navigator.serviceWorker.controller||reg.active;if(sw)sw.postMessage({warm:L})}}).catch(()=>{})}}catch(e){}
 /* ---------- الرأي والتقييم وآراء المستخدمين ----------
    تُرسل الآراء إلى نموذج Google ويُقرأ المنشور منها من جدول ردوده (المنشور للعرض). */
