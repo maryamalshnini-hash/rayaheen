@@ -2412,7 +2412,7 @@ const NEWGO={off:()=>offGo(),cls:()=>asOpen(),tch:()=>{set.teacher=true;store.se
 function showNew(){$('#newV').textContent='الإصدار '+AR(APP_LABEL);const F=APP_FEAT||[];
  $('#newF').innerHTML=F.map((f,i)=>`<div class="nwf"><b>${H(f[0])}</b><p>${H(f[1])}</p>${f[2]&&NEWGO[f[2]]?`<button class="btn sm pri" data-nw="${f[2]}">جرّبها</button>`:''}</div>`).join('');
  $$('#newF [data-nw]').forEach(b=>b.onclick=()=>{close('newDlg');setTimeout(NEWGO[b.dataset.nw],200)});
- $('#newL').replaceChildren(...APP_NOTES.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));$('#newD').open=!F.length;open('newDlg')}
+ $('#newL').replaceChildren(...APP_NOTES.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));$('#newD').open=!F.length;open('newDlg');requestAnimationFrame(()=>{const b=$('#newDlg .box');if(b)b.scrollTop=0;setTimeout(()=>{if(b)b.scrollTop=0},120)})}
 $('#newGuide').onclick=()=>{close('newDlg');open('guideDlg')};
 {const seen=store.get('seenBuild',0),old=!!(store.get('last',null)||store.get('hist',null));if(APP_NOTES.length&&(seen?seen<APP_BUILD:old)&&(!window.LANG||window.LANG==='ar'))setTimeout(showNew,1200);store.set('seenBuild',APP_BUILD)}
 setTimeout(()=>checkUpd(false),4000);setInterval(()=>checkUpd(false),15*60*1000);
