@@ -29,7 +29,8 @@ jobs:
           OLD=$(python3 -c "import json;print(json.load(open('taahod/version.json'))['build'])" 2>/dev/null || echo 0)
           echo "الأصل: $NEW — رياحين: $OLD"
           echo "new=$NEW" >> "$GITHUB_OUTPUT"
-          if [ "$NEW" != "$OLD" ]; then echo "update=1" >> "$GITHUB_OUTPUT"; fi
+          # لا تُنزَّل إلا نسخة أحدث، حتى لا تُستبدل بنسخة رياحين الأحدث نسخةٌ أقدم من الموقع الأصلي
+          if [ "$NEW" -gt "$OLD" ]; then echo "update=1" >> "$GITHUB_OUTPUT"; fi
       - name: تنزيل الإصدار الجديد وتحويله إلى نسخة رياحين
         if: steps.v.outputs.update == '1'
         run: |
