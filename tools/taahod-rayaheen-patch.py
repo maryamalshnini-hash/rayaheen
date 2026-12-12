@@ -38,7 +38,7 @@ rep(" const last=store.get('last',null);\n if(last&&last.g1<GW.length)setRange(l
     " if(!rqS)setTimeout(resOffer,300);")
 
 # 4) لا تظهر داخل رياحين: نافذة النسخة التجريبية وزر التثبيت
-rep("if(IN_ART||S.running||$('.dlg.open'))return;", "if(IN_ART||RYH||S.running||$('.dlg.open'))return;")
+rep("const t=store.get('betaT',0);if(IN_ART)return;", "const t=store.get('betaT',0);if(IN_ART||RYH)return;")
 rep("if(!standalone()&&!IN_ART)$('#instBtn').hidden=false;", "if(!standalone()&&!IN_ART&&!RYH)$('#instBtn').hidden=false;")
 rep("addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!standalone()&&!IN_ART)$('#instBtn').hidden=false});",
     "addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!standalone()&&!IN_ART&&!RYH)$('#instBtn').hidden=false});")

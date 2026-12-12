@@ -1,11 +1,11 @@
 // تعاهُد: يُنزَّل كل ما يلزم مرة واحدة عند أول فتح، ثم يعمل التطبيق من الجهاز دون إنترنت،
 // ولا يحتاج الشبكة بعدها إلا لتنزيل التحديثات (يتغير VER مع كل إصدار فيُنزَّل الجديد وحده).
-const VER='138';
+const VER='139';
 const C='taahud-app-'+VER,CS='taahud-static',CX='taahud-asr';
 // ما يلزم للتشغيل: التطبيق نفسه (فيه نص المصحف وخطه والتفسير والغريب وأسباب النزول) والأيقونات
 const CORE=['app.html','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 // خطوط الواجهة والبطاقات، ومكتبة رمز QR
-const FONTCSS=['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap','https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap'];
+const FONTCSS=['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap','https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap','https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap'];
 const LIBS=['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'];
 const isOld=k=>/^taahud-(v\d|app-)/.test(k)&&k!==C;
 async function putFresh(c,u){try{const r=await fetch(new Request(u,{cache:'reload'}));if(r.ok){await c.put(u,r);return true}}catch(e){}return false}
