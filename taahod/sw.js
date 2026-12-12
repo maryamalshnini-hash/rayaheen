@@ -1,6 +1,6 @@
 // تعاهُد: يُنزَّل كل ما يلزم مرة واحدة عند أول فتح، ثم يعمل التطبيق من الجهاز دون إنترنت،
 // ولا يحتاج الشبكة بعدها إلا لتنزيل التحديثات (يتغير VER مع كل إصدار فيُنزَّل الجديد وحده).
-const VER='137';
+const VER='138';
 const C='taahud-app-'+VER,CS='taahud-static',CX='taahud-asr';
 // ما يلزم للتشغيل: التطبيق نفسه (فيه نص المصحف وخطه والتفسير والغريب وأسباب النزول) والأيقونات
 const CORE=['app.html','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
@@ -17,7 +17,7 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{
  for(const u of CORE)await putFresh(c,u);
  // ما كان محفوظًا من الإصدار السابق (ملفات اللغة والمعاني والصفحات) يُحدَّث معه
  for(const k of (await caches.keys()).filter(isOld)){const oc=await caches.open(k);for(const rq of await oc.keys()){const u=new URL(rq.url);
-  if(u.origin!==location.origin||u.pathname.includes('/models/')||CORE.some(x=>u.pathname.endsWith('/'+x)))continue;if(await c.match(rq))continue;
+  if(u.origin!==location.origin||u.pathname.includes('/models/')||u.pathname.includes('/lib/ort/')||CORE.some(x=>u.pathname.endsWith('/'+x)))continue;if(await c.match(rq))continue;
   if(!(await putFresh(c,rq.url))){const old=await oc.match(rq);if(old)await c.put(rq,old)}}}
  const s=await caches.open(CS);await cacheFonts(s);for(const u of LIBS){if(!(await s.match(u)))await putFresh(s,u)}
  // أول تثبيت يعمل فورًا؛ أما التحديث فينتظر أمر التطبيق (زر «حدّث الآن») أو إغلاق التطبيق وفتحه
@@ -33,6 +33,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  // الخطوط والمكتبات الثابتة: من المحفوظ أولًا
  if(u.host==='fonts.googleapis.com'||u.host==='fonts.gstatic.com'||u.host==='cdn.jsdelivr.net'){e.respondWith(caches.open(CS).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}))));return}
  if(u.origin!==location.origin)return;
+ // مكتبة تشغيل نموذج quran-asr (محفوظة مع التطبيق): من المحفوظ أولًا
+ if(u.pathname.includes('/lib/ort/')){e.respondWith(caches.open(CX).then(c=>c.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}))));return}
  // ملف نموذج quran-asr يحفظه التطبيق بنفسه
  if(u.pathname.includes('/models/'))return;
  // رقم الإصدار يُسأل عنه من الشبكة دائمًا لمعرفة التحديثات
