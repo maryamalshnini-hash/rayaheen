@@ -1,6 +1,6 @@
 // تعاهُد: يُنزَّل كل ما يلزم مرة واحدة عند أول فتح، ثم يعمل التطبيق من الجهاز دون إنترنت،
 // ولا يحتاج الشبكة بعدها إلا لتنزيل التحديثات (يتغير VER مع كل إصدار فيُنزَّل الجديد وحده).
-const VER='143';
+const VER='144';
 const C='taahud-app-'+VER,CS='taahud-static',CX='taahud-asr';
 // ما يلزم للتشغيل: التطبيق نفسه (فيه نص المصحف وخطه والتفسير والغريب وأسباب النزول) والأيقونات
 const CORE=['app.html','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
@@ -33,6 +33,8 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  // الخطوط والمكتبات الثابتة: من المحفوظ أولًا
  if(u.host==='fonts.googleapis.com'||u.host==='fonts.gstatic.com'||u.host==='cdn.jsdelivr.net'){e.respondWith(caches.open(CS).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}))));return}
  if(u.origin!==location.origin)return;
+ // مقاطع «شرح التطبيق بالفيديو» تُشغَّل من الشبكة مباشرة (طلبات جزئية)، فلا تُحفظ
+ if(u.pathname.includes('/video/')&&/\.mp4$/.test(u.pathname))return;
  // مكتبة تشغيل نموذج quran-asr (محفوظة مع التطبيق): من المحفوظ أولًا
  if(u.pathname.includes('/lib/ort/')){e.respondWith(caches.open(CX).then(c=>c.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r,res.clone());return res}))));return}
  // ملف نموذج quran-asr يحفظه التطبيق بنفسه
