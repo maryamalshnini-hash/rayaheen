@@ -2594,56 +2594,7 @@
 "اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه": "Read Al-Fatihah and the app suggests the reciters closest to your voice in pitch, timbre and speed, to train with",
 "اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره": "Read the passage in turns on one device: ayah by ayah or page by page, and the app follows each person and gives them their report",
 "قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك": "Rate the app, write your opinion and suggestion, and read others’ opinions",
-"__guide": [
-[
-"Choosing a passage",
-"Open the menu and tap the passage button at the top (e.g. “Surah Al-Fatihah 1–7”). Choose a surah and ayahs, pages, a juz or a hizb, then “Start the review”."
-],
-[
-"Recitation from memory",
-"Choose “Recitation from memory” above the Mushaf, then press “Start reciting” and allow the microphone. The page is hidden and words appear as you recite them correctly. If you make a mistake you hear a short alert; if you stop, the app reminds you of the word. Mistakes you corrected and words you were reminded of are counted in the session report."
-],
-[
-"Reading (looking)",
-"Choose “Reading (looking)”: the page stays visible, and the app follows you word by word and alerts you to mistakes."
-],
-[
-"Hints while reciting",
-"The buttons at the bottom: “Word” shows the next word, “Line”, “Half” and “A page” let you glance at the text for a few seconds. Glances are recorded in the report."
-],
-[
-"Meaning of an ayah",
-"Tap any ayah number in the Mushaf to see the meaning (translation) of the ayah in your language, the meanings of its rare words (Arabic), its similar verses, and its occasion of revelation if authentic."
-],
-[
-"Listening to reciters",
-"From the menu: “Listening to reciters”. Choose a reciter, the number of repetitions and the speed. With “Prompting”, the Sheikh recites the ayah and then you repeat it from memory."
-],
-[
-"Help me memorize",
-"The app teaches you ayah by ayah: you hear the ayah from the Sheikh, recite it from memory while the app follows you, and link it with what came before."
-],
-[
-"Test and competitions",
-"“Test” picks random places in the range and shows their first words; you continue from memory and get a score. “Memorization competition” has today’s challenge, a competition on one device, and challenges you send to friends."
-],
-[
-"My place and khatmas",
-"The app saves your place automatically. Create a khatma (memorization, reading, learning, meanings) with a start date and a target; the app compares your progress with the plan."
-],
-[
-"My circle and assignments",
-"Students join their teacher’s circle with a code, without an account, and do timed assignments whose results reach the teacher. Teachers turn on “Teacher mode” in Settings to create circles, assignments, plans, attendance, reports and certificates."
-],
-[
-"Correction without internet",
-"In Settings, set up “Automatic correction without internet” once while online. If the connection drops, the app switches to it and tells you."
-],
-[
-"Language",
-"Change the language from the 🌐 bar at the top of the menu. The Mushaf and recitation stay in Arabic as they are."
-]
-],
+"__guide": [["Choosing a passage", "Open the menu and tap the passage button at the top (e.g. “Surah Al-Fatihah 1–7”). Choose a surah and ayahs, pages, a juz or a hizb, then “Start the review”."], ["Recitation from memory", "Choose “Recitation from memory” above the Mushaf, then press “Start reciting” and allow the microphone. The page is hidden and words appear as you recite them correctly. If you make a mistake you hear a short alert; if you stop, the app reminds you of the word. Mistakes you corrected and words you were reminded of are counted in the session report."], ["Reading (looking)", "Choose “Reading (looking)”: the page stays visible, and the app follows you word by word and alerts you to mistakes."], ["Hints while reciting", "The buttons at the bottom: “Word” shows the next word, “Line”, “Half” and “A page” let you glance at the text for a few seconds. Glances are recorded in the report."], ["Meaning of an ayah", "Tap any ayah number in the Mushaf to see the meaning (translation) of the ayah in your language, the meanings of its rare words (Arabic), its similar verses, and its occasion of revelation if authentic."], ["Listening to reciters", "From the menu: “Listening to reciters”. Choose a reciter, the number of repetitions and the speed. With “Prompting”, the Sheikh recites the ayah and then you repeat it from memory."], ["Help me memorize", "The app teaches you ayah by ayah: you hear the ayah from the Sheikh, recite it from memory while the app follows you, and link it with what came before."], ["Test and competitions", "“Test” picks random places in the range and shows their first words; you continue from memory and get a score. “Memorization competition” has today’s challenge, a competition on one device, and challenges you send to friends."], ["My place and khatmas", "The app saves your place automatically. Create a khatma (memorization, reading, learning, meanings) with a start date and a target; the app compares your progress with the plan."], ["My circle and assignments", "Students join their teacher’s circle with a code, without an account, and do timed assignments whose results reach the teacher. Teachers turn on “Teacher mode” in Settings to create circles, assignments, plans, attendance, reports and certificates."], ["Correction without internet", "In Settings, set up “Automatic correction without internet” once while online. If the connection drops, the app switches to it and tells you."], ["Language", "Change the language from the 🌐 bar at the top of the menu. The Mushaf and recitation stay in Arabic as they are."]],
 "كيف يعمل التسميع": "How recitation works",
 "سير المراجعة": "The review flow",
 "اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل": "Choose the portion, then press “Start reciting” and recite from memory in a clear voice. Every word you recite correctly appears in its place on the page, and pages turn by themselves as you advance. At the end of the portion a report shows your accuracy and mistakes, and it is saved in the log",
@@ -4012,5 +3963,29 @@
 "دقيقة واحدة: قيّم تعاهُد واكتب ما ينقصه، فبرأيك يتحسن لك ولغيرك.": "One minute: rate Taahud and write what it lacks; your opinion improves it for you and others.",
 "دقيقة واحدة: قيّم تعاهُد واكتب ما ينقصه، فبرأيك يتحسن لك ولغيرك": "One minute: rate Taahud and write what it lacks; your opinion improves it for you and others",
 "إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت.": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before.",
-"إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before"
+"إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before",
+"مصدر التفسير": "Tafsir source",
+"المختصر في التفسير": "Al-Mukhtasar fi al-Tafsir",
+"التفسير الميسّر (مجمع الملك فهد)": "Al-Tafsir al-Muyassar (King Fahd Complex)",
+"المختصر في تفسير القرآن الكريم (مركز تفسير)": "Al-Mukhtasar in Quran Tafsir (Tafsir Center)",
+"خط البيان": "Explanation font",
+"أميري": "Amiri",
+"نسخ": "Naskh",
+"حديث": "Modern",
+"حجم خط البيان": "Explanation font size",
+"ضبط الأسطر من الجانبين (كالكتب)": "Justify lines on both sides (like books)",
+"خط البيان وحجمه": "Explanation font and size",
+"المصدر: «المختصر في تفسير القرآن الكريم»، جماعة من علماء التفسير بإشراف مركز تفسير للدراسات القرآنية": "Source: “Al-Mukhtasar fi Tafsir al-Quran al-Karim”, by a group of tafsir scholars supervised by the Tafsir Center for Quranic Studies",
+"اختر خط نص البيان: «أميري» أو «نسخ» أو «حديث»، وحجمه: أصغر أو متوسط أو أكبر. وتبقى الآيات بخط المصحف. وفعّل «ضبط الأسطر من الجانبين» لتمتد الأسطر من الحافة إلى الحافة كما في الكتب، إلا آخر سطر في كل فقرة.": "Choose the explanation text font — “Amiri”, “Naskh” or “Modern” — and its size: smaller, medium or larger. Ayahs keep the Mushaf font. Turn on “Justify lines” so lines run edge to edge like in books, except the last line of each paragraph.",
+"اختر خط نص البيان: «أميري» أو «نسخ» أو «حديث»، وحجمه: أصغر أو متوسط أو أكبر. وتبقى الآيات بخط المصحف. وفعّل «ضبط الأسطر من الجانبين» لتمتد الأسطر من الحافة إلى الحافة كما في الكتب، إلا آخر سطر في كل فقرة": "Choose the explanation text font — “Amiri”, “Naskh” or “Modern” — and its size: smaller, medium or larger. Ayahs keep the Mushaf font. Turn on “Justify lines” so lines run edge to edge like in books, except the last line of each paragraph",
+"«التفسير الميسّر» من مجمع الملك فهد، أو «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية (يُنزَّل مرة واحدة عند اختياره).": "“Al-Tafsir al-Muyassar” from the King Fahd Complex, or “Al-Mukhtasar fi Tafsir al-Quran al-Karim” supervised by the Tafsir Center (downloaded once when chosen). In other languages the translated meaning is shown.",
+"«التفسير الميسّر» من مجمع الملك فهد، أو «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية (يُنزَّل مرة واحدة عند اختياره)": "“Al-Tafsir al-Muyassar” from the King Fahd Complex, or “Al-Mukhtasar fi Tafsir al-Quran al-Karim” supervised by the Tafsir Center (downloaded once when chosen). In other languages the translated meaning is shown",
+"📚 مصدر تفسير ثانٍ: «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية، تختاره من الإعدادات أو من «تنسيق الصفحة» بدل «التفسير الميسّر»، ويتبعه كل ما فيه تفسير": "📚 A second tafsir source: “Al-Mukhtasar fi Tafsir al-Quran al-Karim”, supervised by the Tafsir Center for Quranic Studies; choose it in Settings or “Page format” instead of “Al-Tafsir al-Muyassar”, and everything with tafsir follows it",
+"🎬 مقطع البيان: الأسطر مضبوطة من الجانبين كالكتب، وتختار خط البيان (أميري أو نسخ أو حديث) وحجمه": "🎬 Explanation clip: lines are justified like books, and you choose the explanation font (Amiri, Naskh or Modern) and its size",
+"📚 المختصر في التفسير": "📚 Al-Mukhtasar fi al-Tafsir",
+"مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة».": "A second tafsir source, chosen in Settings or “Page format”.",
+"مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة»": "A second tafsir source, chosen in Settings or “Page format”",
+"✍️ خط مقطع البيان": "✍️ Explanation clip font",
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما.": "Justified lines, with a font and size you choose.",
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Justified lines, with a font and size you choose"
 }

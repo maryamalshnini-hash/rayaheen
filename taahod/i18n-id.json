@@ -2594,56 +2594,7 @@
 "اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه": "Bacalah Al-Fatihah dan aplikasi menyarankan qari yang paling mirip suara Anda dalam nada, warna suara dan kecepatan, untuk berlatih bersamanya",
 "اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره": "Bacalah bagian bergiliran di satu perangkat: ayat demi ayat atau halaman demi halaman, aplikasi mengikuti tiap orang dan memberi laporannya",
 "قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك": "Beri nilai aplikasi, tulis pendapat dan saran Anda, dan baca pendapat orang lain",
-"__guide": [
-[
-"Memilih bagian",
-"Buka menu dan ketuk tombol bagian di atas (mis. “Surah Al-Fatihah 1–7”). Pilih surah dan ayat, halaman, juz atau hizb, lalu “Mulai murajaah”."
-],
-[
-"Setoran hafalan",
-"Pilih “Setoran hafalan” di atas mushaf, lalu tekan “Mulai setoran” dan izinkan mikrofon. Halaman disembunyikan dan kata-kata muncul saat Anda membacanya dengan benar. Jika salah terdengar peringatan singkat; jika berhenti, aplikasi mengingatkan kata itu. Kesalahan yang Anda betulkan dan kata yang diingatkan dihitung dalam laporan sesi."
-],
-[
-"Membaca (melihat)",
-"Pilih “Membaca (melihat)”: halaman tetap terlihat, aplikasi mengikuti Anda kata demi kata dan memberi tahu kesalahan."
-],
-[
-"Bantuan saat setoran",
-"Tombol di bawah: “Kata” menampilkan kata berikutnya, “Baris”, “Setengah” dan “Satu halaman” untuk melirik teks beberapa detik. Lirikan dicatat dalam laporan."
-],
-[
-"Terjemahan ayat",
-"Ketuk nomor ayat mana pun di mushaf untuk melihat terjemahan ayat dalam bahasa Anda, makna kata gharib (bahasa Arab), ayat-ayat miripnya, dan sebab turunnya jika sahih."
-],
-[
-"Mendengarkan qari",
-"Dari menu: “Mendengarkan qari”. Pilih qari, jumlah pengulangan dan kecepatan. Dengan “Talqin”, Syekh membaca ayat lalu Anda mengulanginya dari hafalan."
-],
-[
-"Bantu saya menghafal",
-"Aplikasi mengajari Anda ayat demi ayat: Anda mendengar ayat dari Syekh, menyetorkannya dari hafalan sementara aplikasi mengikuti, lalu menyambungnya dengan sebelumnya."
-],
-[
-"Tes dan lomba",
-"“Tes” memilih tempat acak dalam cakupan dan menampilkan kata awalnya; Anda melanjutkan dari hafalan dan mendapat nilai. “Lomba hafalan” berisi tantangan hari ini, lomba di satu perangkat, dan tantangan yang Anda kirim ke teman."
-],
-[
-"Posisi dan khatam saya",
-"Aplikasi menyimpan posisi Anda otomatis. Buat khatam (hafalan, bacaan, belajar, terjemahan) dengan tanggal mulai dan target; aplikasi membandingkan pencapaian Anda dengan rencana."
-],
-[
-"Halaqah dan tugas saya",
-"Murid bergabung ke halaqah gurunya dengan kode, tanpa akun, dan mengerjakan tugas berbatas waktu yang hasilnya sampai ke guru. Guru mengaktifkan “Mode guru” di Pengaturan untuk membuat halaqah, tugas, rencana, kehadiran, laporan dan sertifikat."
-],
-[
-"Koreksi tanpa internet",
-"Di Pengaturan, siapkan “Koreksi otomatis tanpa internet” sekali saat terhubung. Jika koneksi terputus, aplikasi beralih ke sana dan memberi tahu Anda."
-],
-[
-"Bahasa",
-"Ubah bahasa dari bilah 🌐 di atas menu. Mushaf dan setoran tetap dalam bahasa Arab."
-]
-],
+"__guide": [["Memilih bagian", "Buka menu dan ketuk tombol bagian di atas (mis. “Surah Al-Fatihah 1–7”). Pilih surah dan ayat, halaman, juz atau hizb, lalu “Mulai murajaah”."], ["Setoran hafalan", "Pilih “Setoran hafalan” di atas mushaf, lalu tekan “Mulai setoran” dan izinkan mikrofon. Halaman disembunyikan dan kata-kata muncul saat Anda membacanya dengan benar. Jika salah terdengar peringatan singkat; jika berhenti, aplikasi mengingatkan kata itu. Kesalahan yang Anda betulkan dan kata yang diingatkan dihitung dalam laporan sesi."], ["Membaca (melihat)", "Pilih “Membaca (melihat)”: halaman tetap terlihat, aplikasi mengikuti Anda kata demi kata dan memberi tahu kesalahan."], ["Bantuan saat setoran", "Tombol di bawah: “Kata” menampilkan kata berikutnya, “Baris”, “Setengah” dan “Satu halaman” untuk melirik teks beberapa detik. Lirikan dicatat dalam laporan."], ["Terjemahan ayat", "Ketuk nomor ayat mana pun di mushaf untuk melihat terjemahan ayat dalam bahasa Anda, makna kata gharib (bahasa Arab), ayat-ayat miripnya, dan sebab turunnya jika sahih."], ["Mendengarkan qari", "Dari menu: “Mendengarkan qari”. Pilih qari, jumlah pengulangan dan kecepatan. Dengan “Talqin”, Syekh membaca ayat lalu Anda mengulanginya dari hafalan."], ["Bantu saya menghafal", "Aplikasi mengajari Anda ayat demi ayat: Anda mendengar ayat dari Syekh, menyetorkannya dari hafalan sementara aplikasi mengikuti, lalu menyambungnya dengan sebelumnya."], ["Tes dan lomba", "“Tes” memilih tempat acak dalam cakupan dan menampilkan kata awalnya; Anda melanjutkan dari hafalan dan mendapat nilai. “Lomba hafalan” berisi tantangan hari ini, lomba di satu perangkat, dan tantangan yang Anda kirim ke teman."], ["Posisi dan khatam saya", "Aplikasi menyimpan posisi Anda otomatis. Buat khatam (hafalan, bacaan, belajar, terjemahan) dengan tanggal mulai dan target; aplikasi membandingkan pencapaian Anda dengan rencana."], ["Halaqah dan tugas saya", "Murid bergabung ke halaqah gurunya dengan kode, tanpa akun, dan mengerjakan tugas berbatas waktu yang hasilnya sampai ke guru. Guru mengaktifkan “Mode guru” di Pengaturan untuk membuat halaqah, tugas, rencana, kehadiran, laporan dan sertifikat."], ["Koreksi tanpa internet", "Di Pengaturan, siapkan “Koreksi otomatis tanpa internet” sekali saat terhubung. Jika koneksi terputus, aplikasi beralih ke sana dan memberi tahu Anda."], ["Bahasa", "Ubah bahasa dari bilah 🌐 di atas menu. Mushaf dan setoran tetap dalam bahasa Arab."]],
 "كيف يعمل التسميع": "How recitation works",
 "سير المراجعة": "The review flow",
 "اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل": "Choose the portion, then press “Start reciting” and recite from memory in a clear voice. Every word you recite correctly appears in its place on the page, and pages turn by themselves as you advance. At the end of the portion a report shows your accuracy and mistakes, and it is saved in the log",
@@ -4012,5 +3963,29 @@
 "دقيقة واحدة: قيّم تعاهُد واكتب ما ينقصه، فبرأيك يتحسن لك ولغيرك.": "One minute: rate Taahud and write what it lacks; your opinion improves it for you and others.",
 "دقيقة واحدة: قيّم تعاهُد واكتب ما ينقصه، فبرأيك يتحسن لك ولغيرك": "One minute: rate Taahud and write what it lacks; your opinion improves it for you and others",
 "إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت.": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before.",
-"إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before"
+"إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before",
+"مصدر التفسير": "Sumber tafsir",
+"المختصر في التفسير": "Al-Mukhtashar fit-Tafsir",
+"التفسير الميسّر (مجمع الملك فهد)": "At-Tafsir al-Muyassar (Kompleks Raja Fahd)",
+"المختصر في تفسير القرآن الكريم (مركز تفسير)": "Al-Mukhtashar fi Tafsir al-Quran (Markaz Tafsir)",
+"خط البيان": "Huruf penjelasan",
+"أميري": "Amiri",
+"نسخ": "Naskh",
+"حديث": "Modern",
+"حجم خط البيان": "Ukuran huruf penjelasan",
+"ضبط الأسطر من الجانبين (كالكتب)": "Ratakan baris kiri-kanan (seperti buku)",
+"خط البيان وحجمه": "Huruf dan ukuran penjelasan",
+"المصدر: «المختصر في تفسير القرآن الكريم»، جماعة من علماء التفسير بإشراف مركز تفسير للدراسات القرآنية": "Sumber: “Al-Mukhtashar fi Tafsir al-Quran al-Karim”, oleh sekelompok ulama tafsir di bawah Markaz Tafsir",
+"اختر خط نص البيان: «أميري» أو «نسخ» أو «حديث»، وحجمه: أصغر أو متوسط أو أكبر. وتبقى الآيات بخط المصحف. وفعّل «ضبط الأسطر من الجانبين» لتمتد الأسطر من الحافة إلى الحافة كما في الكتب، إلا آخر سطر في كل فقرة.": "Pilih huruf teks penjelasan — “Amiri”, “Naskh” atau “Modern” — dan ukurannya: lebih kecil, sedang atau lebih besar. Ayat tetap dengan huruf mushaf. Aktifkan “Ratakan baris” agar baris memenuhi lebar seperti di buku, kecuali baris terakhir tiap paragraf.",
+"اختر خط نص البيان: «أميري» أو «نسخ» أو «حديث»، وحجمه: أصغر أو متوسط أو أكبر. وتبقى الآيات بخط المصحف. وفعّل «ضبط الأسطر من الجانبين» لتمتد الأسطر من الحافة إلى الحافة كما في الكتب، إلا آخر سطر في كل فقرة": "Pilih huruf teks penjelasan — “Amiri”, “Naskh” atau “Modern” — dan ukurannya: lebih kecil, sedang atau lebih besar. Ayat tetap dengan huruf mushaf. Aktifkan “Ratakan baris” agar baris memenuhi lebar seperti di buku, kecuali baris terakhir tiap paragraf",
+"«التفسير الميسّر» من مجمع الملك فهد، أو «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية (يُنزَّل مرة واحدة عند اختياره).": "“At-Tafsir al-Muyassar” dari Kompleks Raja Fahd, atau “Al-Mukhtashar fi Tafsir al-Quran al-Karim” di bawah Markaz Tafsir (diunduh sekali saat dipilih). Dalam bahasa lain ditampilkan terjemahan makna.",
+"«التفسير الميسّر» من مجمع الملك فهد، أو «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية (يُنزَّل مرة واحدة عند اختياره)": "“At-Tafsir al-Muyassar” dari Kompleks Raja Fahd, atau “Al-Mukhtashar fi Tafsir al-Quran al-Karim” di bawah Markaz Tafsir (diunduh sekali saat dipilih). Dalam bahasa lain ditampilkan terjemahan makna",
+"📚 مصدر تفسير ثانٍ: «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية، تختاره من الإعدادات أو من «تنسيق الصفحة» بدل «التفسير الميسّر»، ويتبعه كل ما فيه تفسير": "📚 Sumber tafsir kedua: “Al-Mukhtashar fi Tafsir al-Quran al-Karim” di bawah Markaz Tafsir; pilih di Pengaturan atau “Format halaman” sebagai ganti “At-Tafsir al-Muyassar”, dan semua bagian tafsir mengikutinya",
+"🎬 مقطع البيان: الأسطر مضبوطة من الجانبين كالكتب، وتختار خط البيان (أميري أو نسخ أو حديث) وحجمه": "🎬 Klip penjelasan: baris rata kiri-kanan seperti buku, dan Anda memilih huruf penjelasan (Amiri, Naskh atau Modern) serta ukurannya",
+"📚 المختصر في التفسير": "📚 Al-Mukhtashar fit-Tafsir",
+"مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة».": "Sumber tafsir kedua, dipilih di Pengaturan atau “Format halaman”.",
+"مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة»": "Sumber tafsir kedua, dipilih di Pengaturan atau “Format halaman”",
+"✍️ خط مقطع البيان": "✍️ Huruf klip penjelasan",
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما.": "Baris rata, dengan huruf dan ukuran pilihan Anda.",
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Baris rata, dengan huruf dan ukuran pilihan Anda"
 }

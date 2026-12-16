@@ -2594,56 +2594,7 @@
 "اقرأ الفاتحة فيقترح عليك التطبيق أقرب القرّاء إلى صوتك في طبقته ونبرته وسرعته، لتتدرب معه": "Lisez Al-Fatiha et l’application vous propose les récitateurs les plus proches de votre voix en hauteur, timbre et vitesse, pour vous entraîner avec eux",
 "اقرؤوا المقطع بالتناوب على جهاز واحد: آية آية أو وجهًا وجهًا، والتطبيق يتابع كل واحد ويعطيه تقريره": "Lisez le passage à tour de rôle sur un seul appareil : verset par verset ou page par page, et l’application suit chacun et lui remet son rapport",
 "قيّم التطبيق واكتب رأيك واقتراحك، وطالع آراء غيرك": "Notez l’application, donnez votre avis et votre suggestion, et lisez les avis des autres",
-"__guide": [
-[
-"Choisir un passage",
-"Ouvrez le menu et touchez le bouton du passage en haut (ex. « Sourate Al-Fatiha 1–7 »). Choisissez une sourate et des versets, des pages, un juz ou un hizb, puis « Commencer la révision »."
-],
-[
-"Récitation de mémoire",
-"Choisissez « Récitation de mémoire » au-dessus du Mushaf, puis appuyez sur « Commencer la récitation » et autorisez le microphone. La page est masquée et les mots apparaissent à mesure que vous les récitez correctement. En cas d’erreur, vous entendez une courte alerte ; si vous vous arrêtez, l’application vous rappelle le mot. Les erreurs corrigées et les mots rappelés sont comptés dans le rapport de la séance."
-],
-[
-"Lecture (sur le Mushaf)",
-"Choisissez « Lecture (sur le Mushaf) » : la page reste visible, et l’application vous suit mot à mot et vous signale les erreurs."
-],
-[
-"Indices pendant la récitation",
-"Les boutons du bas : « Mot » affiche le mot suivant, « Ligne », « Moitié » et « Page » vous laissent jeter un coup d’œil au texte quelques secondes. Les coups d’œil sont notés dans le rapport."
-],
-[
-"Sens d’un verset",
-"Touchez n’importe quel numéro de verset dans le Mushaf pour voir le sens (traduction de Muhammad Hamidullah) du verset, le sens de ses mots rares (en arabe), ses versets similaires et sa circonstance de révélation si elle est authentique."
-],
-[
-"Écoute des récitateurs",
-"Depuis le menu : « Écoute des récitateurs ». Choisissez un récitateur, le nombre de répétitions et la vitesse. Avec le « Souffleur », le Cheikh récite le verset puis vous le répétez de mémoire."
-],
-[
-"Aide-moi à mémoriser",
-"L’application vous enseigne verset par verset : vous écoutez le verset du Cheikh, le récitez de mémoire pendant qu’elle vous suit, et le liez à ce qui précède."
-],
-[
-"Test et concours",
-"« Test » choisit des emplacements au hasard dans l’étendue et affiche leurs premiers mots ; vous continuez de mémoire et obtenez un score. « Concours de mémorisation » propose le défi du jour, un concours sur un seul appareil, et des défis à envoyer à vos amis."
-],
-[
-"Ma place et mes khatmas",
-"L’application enregistre votre place automatiquement. Créez une khatma (mémorisation, lecture, apprentissage, sens) avec une date de début et un objectif ; l’application compare votre progression au plan."
-],
-[
-"Ma halaqa et mes devoirs",
-"Les élèves rejoignent la halaqa de leur enseignant avec un code, sans compte, et font des devoirs minutés dont les résultats parviennent à l’enseignant. Les enseignants activent le « Mode enseignant » dans les Réglages pour créer halaqas, devoirs, plans, présence, rapports et certificats."
-],
-[
-"Correction sans internet",
-"Dans les Réglages, configurez une fois « Correction automatique sans internet » en étant connecté. Si la connexion est coupée, l’application bascule dessus et vous prévient."
-],
-[
-"Langue",
-"Changez la langue depuis la barre 🌐 en haut du menu. Le Mushaf et la récitation restent en arabe tels quels. Le guide détaillé et l’aide « ? » s’affichent en anglais."
-]
-],
+"__guide": [["Choisir un passage", "Ouvrez le menu et touchez le bouton du passage en haut (ex. « Sourate Al-Fatiha 1–7 »). Choisissez une sourate et des versets, des pages, un juz ou un hizb, puis « Commencer la révision »."], ["Récitation de mémoire", "Choisissez « Récitation de mémoire » au-dessus du Mushaf, puis appuyez sur « Commencer la récitation » et autorisez le microphone. La page est masquée et les mots apparaissent à mesure que vous les récitez correctement. En cas d’erreur, vous entendez une courte alerte ; si vous vous arrêtez, l’application vous rappelle le mot. Les erreurs corrigées et les mots rappelés sont comptés dans le rapport de la séance."], ["Lecture (sur le Mushaf)", "Choisissez « Lecture (sur le Mushaf) » : la page reste visible, et l’application vous suit mot à mot et vous signale les erreurs."], ["Indices pendant la récitation", "Les boutons du bas : « Mot » affiche le mot suivant, « Ligne », « Moitié » et « Page » vous laissent jeter un coup d’œil au texte quelques secondes. Les coups d’œil sont notés dans le rapport."], ["Sens d’un verset", "Touchez n’importe quel numéro de verset dans le Mushaf pour voir le sens (traduction de Muhammad Hamidullah) du verset, le sens de ses mots rares (en arabe), ses versets similaires et sa circonstance de révélation si elle est authentique."], ["Écoute des récitateurs", "Depuis le menu : « Écoute des récitateurs ». Choisissez un récitateur, le nombre de répétitions et la vitesse. Avec le « Souffleur », le Cheikh récite le verset puis vous le répétez de mémoire."], ["Aide-moi à mémoriser", "L’application vous enseigne verset par verset : vous écoutez le verset du Cheikh, le récitez de mémoire pendant qu’elle vous suit, et le liez à ce qui précède."], ["Test et concours", "« Test » choisit des emplacements au hasard dans l’étendue et affiche leurs premiers mots ; vous continuez de mémoire et obtenez un score. « Concours de mémorisation » propose le défi du jour, un concours sur un seul appareil, et des défis à envoyer à vos amis."], ["Ma place et mes khatmas", "L’application enregistre votre place automatiquement. Créez une khatma (mémorisation, lecture, apprentissage, sens) avec une date de début et un objectif ; l’application compare votre progression au plan."], ["Ma halaqa et mes devoirs", "Les élèves rejoignent la halaqa de leur enseignant avec un code, sans compte, et font des devoirs minutés dont les résultats parviennent à l’enseignant. Les enseignants activent le « Mode enseignant » dans les Réglages pour créer halaqas, devoirs, plans, présence, rapports et certificats."], ["Correction sans internet", "Dans les Réglages, configurez une fois « Correction automatique sans internet » en étant connecté. Si la connexion est coupée, l’application bascule dessus et vous prévient."], ["Langue", "Changez la langue depuis la barre 🌐 en haut du menu. Le Mushaf et la récitation restent en arabe tels quels. Le guide détaillé et l’aide « ? » s’affichent en anglais."]],
 "كيف يعمل التسميع": "How recitation works",
 "سير المراجعة": "The review flow",
 "اختر المقطع، ثم اضغط «ابدأ التسميع» واقرأ من حفظك بصوت واضح. كل كلمة تقرؤها صحيحة تظهر في موضعها من الصفحة، وتتقلب الصفحات وحدها كلما تقدمت. وفي نهاية المقطع يظهر تقرير بنسبة إتقانك وأخطائك، ويُحفظ في السجل": "Choose the portion, then press “Start reciting” and recite from memory in a clear voice. Every word you recite correctly appears in its place on the page, and pages turn by themselves as you advance. At the end of the portion a report shows your accuracy and mistakes, and it is saved in the log",
@@ -4012,5 +3963,29 @@
 "دقيقة واحدة: قيّم تعاهُد واكتب ما ينقصه، فبرأيك يتحسن لك ولغيرك.": "One minute: rate Taahud and write what it lacks; your opinion improves it for you and others.",
 "دقيقة واحدة: قيّم تعاهُد واكتب ما ينقصه، فبرأيك يتحسن لك ولغيرك": "One minute: rate Taahud and write what it lacks; your opinion improves it for you and others",
 "إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت.": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before.",
-"إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before"
+"إذا قلت كلمة خطأ ثم صحّحتها بنفسك قبل أن يُظهرها التطبيق لك، فلا تُحسب في أخطائك، وتبقى علامتها «استدراك». وإن ألغيت هذا الخيار حُسبت خطأً كما كانت": "If you say a wrong word and then correct it yourself before the app shows it to you, it isn’t counted among your mistakes, and it keeps the “self-correction” mark. If you turn this off, it is counted as a mistake as before",
+"مصدر التفسير": "Source du tafsir",
+"المختصر في التفسير": "Al-Moukhtasar fi at-Tafsir",
+"التفسير الميسّر (مجمع الملك فهد)": "At-Tafsir al-Muyassar (Complexe du Roi Fahd)",
+"المختصر في تفسير القرآن الكريم (مركز تفسير)": "Al-Moukhtasar dans le tafsir du Coran (Centre Tafsir)",
+"خط البيان": "Police de l’explication",
+"أميري": "Amiri",
+"نسخ": "Naskh",
+"حديث": "Moderne",
+"حجم خط البيان": "Taille de la police",
+"ضبط الأسطر من الجانبين (كالكتب)": "Justifier les lignes (comme dans les livres)",
+"خط البيان وحجمه": "Police et taille de l’explication",
+"المصدر: «المختصر في تفسير القرآن الكريم»، جماعة من علماء التفسير بإشراف مركز تفسير للدراسات القرآنية": "Source : « Al-Moukhtasar fi Tafsir al-Qur’an al-Karim », par des savants du tafsir sous la supervision du Centre Tafsir",
+"اختر خط نص البيان: «أميري» أو «نسخ» أو «حديث»، وحجمه: أصغر أو متوسط أو أكبر. وتبقى الآيات بخط المصحف. وفعّل «ضبط الأسطر من الجانبين» لتمتد الأسطر من الحافة إلى الحافة كما في الكتب، إلا آخر سطر في كل فقرة.": "Choisissez la police du texte — « Amiri », « Naskh » ou « Moderne » — et sa taille : plus petit, moyen ou plus grand. Les ayas gardent la police du Mushaf. Activez « Justifier les lignes » pour que les lignes aillent d’un bord à l’autre comme dans les livres, sauf la dernière ligne de chaque paragraphe.",
+"اختر خط نص البيان: «أميري» أو «نسخ» أو «حديث»، وحجمه: أصغر أو متوسط أو أكبر. وتبقى الآيات بخط المصحف. وفعّل «ضبط الأسطر من الجانبين» لتمتد الأسطر من الحافة إلى الحافة كما في الكتب، إلا آخر سطر في كل فقرة": "Choisissez la police du texte — « Amiri », « Naskh » ou « Moderne » — et sa taille : plus petit, moyen ou plus grand. Les ayas gardent la police du Mushaf. Activez « Justifier les lignes » pour que les lignes aillent d’un bord à l’autre comme dans les livres, sauf la dernière ligne de chaque paragraphe",
+"«التفسير الميسّر» من مجمع الملك فهد، أو «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية (يُنزَّل مرة واحدة عند اختياره).": "« At-Tafsir al-Muyassar » du Complexe du Roi Fahd, ou « Al-Moukhtasar » supervisé par le Centre Tafsir (téléchargé une fois à la sélection). Dans les autres langues, la traduction du sens est affichée.",
+"«التفسير الميسّر» من مجمع الملك فهد، أو «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية (يُنزَّل مرة واحدة عند اختياره)": "« At-Tafsir al-Muyassar » du Complexe du Roi Fahd, ou « Al-Moukhtasar » supervisé par le Centre Tafsir (téléchargé une fois à la sélection). Dans les autres langues, la traduction du sens est affichée",
+"📚 مصدر تفسير ثانٍ: «المختصر في تفسير القرآن الكريم» بإشراف مركز تفسير للدراسات القرآنية، تختاره من الإعدادات أو من «تنسيق الصفحة» بدل «التفسير الميسّر»، ويتبعه كل ما فيه تفسير": "📚 Une seconde source de tafsir : « Al-Moukhtasar fi Tafsir al-Qur’an al-Karim », supervisé par le Centre Tafsir ; choisissez-la dans les Réglages ou « Mise en page » à la place d’« At-Tafsir al-Muyassar », et tout ce qui contient du tafsir la suit",
+"🎬 مقطع البيان: الأسطر مضبوطة من الجانبين كالكتب، وتختار خط البيان (أميري أو نسخ أو حديث) وحجمه": "🎬 Clip d’explication : lignes justifiées comme dans les livres, et vous choisissez la police (Amiri, Naskh ou Moderne) et sa taille",
+"📚 المختصر في التفسير": "📚 Al-Moukhtasar fi at-Tafsir",
+"مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة».": "Une seconde source de tafsir, à choisir dans Réglages ou « Mise en page ».",
+"مصدر تفسير ثانٍ تختاره من الإعدادات أو «تنسيق الصفحة»": "Une seconde source de tafsir, à choisir dans Réglages ou « Mise en page »",
+"✍️ خط مقطع البيان": "✍️ Police du clip d’explication",
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما.": "Lignes justifiées, avec la police et la taille de votre choix.",
+"أسطر مضبوطة من الجانبين، وخط وحجم تختارهما": "Lignes justifiées, avec la police et la taille de votre choix"
 }
