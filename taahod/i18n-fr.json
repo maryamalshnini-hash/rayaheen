@@ -4320,5 +4320,8 @@
 "استعمل خدمة الإنترنت وأعد الفحص": "Utiliser le service en ligne et revérifier",
 "جرّب خدمة الإنترنت ثانية": "Réessayer le service en ligne",
 "إصلاح مهم: عند التصحيح داخل الجهاز لم تعد تضيع كلمات من تلاوتك في الجوالات البطيئة؛ صار التقاط الصوت وتحليله بعيدين عن شاشة التطبيق": "Correction importante : avec la correction locale, des mots ne se perdent plus sur les téléphones lents ; la capture et l’analyse du son sont séparées de l’écran",
-"«افحص المايك» يخبرك لماذا يعمل النموذج الداخلي بدل خدمة الإنترنت، وفيه زر يرجعك إليها، ولا يبدأ وقت القراءة حتى يجهز النموذج": "« Vérifier le micro » indique pourquoi le modèle interne est utilisé, propose un bouton pour revenir au service en ligne, et ne lance le temps qu’une fois le modèle prêt"
+"«افحص المايك» يخبرك لماذا يعمل النموذج الداخلي بدل خدمة الإنترنت، وفيه زر يرجعك إليها، ولا يبدأ وقت القراءة حتى يجهز النموذج": "« Vérifier le micro » indique pourquoi le modèle interne est utilisé, propose un bouton pour revenir au service en ligne, et ne lance le temps qu’une fois le modèle prêt",
+"📴 داخل الجهاز": "📴 sur l’appareil",
+"إصلاح: يرجع التصحيح إلى خدمة الإنترنت الدقيقة حالما تعود، ولا يبقى على النموذج الداخلي بعد تعثّر عابر، وعاد عزل الضجيج للنموذج الداخلي": "Correction : la correction revient au service en ligne précis dès son retour, sans rester sur le modèle interne après un bref incident ; la réduction du bruit est rétablie pour le modèle interne",
+"تظهر إشارة «📴 داخل الجهاز» فوق زر التسميع إذا كان النموذج الداخلي هو الذي يسمعك": "Un badge « 📴 sur l’appareil » apparaît sur le bouton quand le modèle interne écoute"
 }

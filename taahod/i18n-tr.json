@@ -4320,5 +4320,8 @@
 "استعمل خدمة الإنترنت وأعد الفحص": "Çevrim içi hizmeti kullan ve yeniden kontrol et",
 "جرّب خدمة الإنترنت ثانية": "Çevrim içi hizmeti yeniden dene",
 "إصلاح مهم: عند التصحيح داخل الجهاز لم تعد تضيع كلمات من تلاوتك في الجوالات البطيئة؛ صار التقاط الصوت وتحليله بعيدين عن شاشة التطبيق": "Önemli düzeltme: cihaz içi düzeltmede yavaş telefonlarda kelimeler artık kaybolmuyor; ses alma ve çözümleme ekrandan ayrıldı",
-"«افحص المايك» يخبرك لماذا يعمل النموذج الداخلي بدل خدمة الإنترنت، وفيه زر يرجعك إليها، ولا يبدأ وقت القراءة حتى يجهز النموذج": "“Mikrofonu kontrol et” neden cihaz içi modelin kullanıldığını söyler, çevrim içi hizmete dönüş düğmesi sunar ve süreyi model hazır olunca başlatır"
+"«افحص المايك» يخبرك لماذا يعمل النموذج الداخلي بدل خدمة الإنترنت، وفيه زر يرجعك إليها، ولا يبدأ وقت القراءة حتى يجهز النموذج": "“Mikrofonu kontrol et” neden cihaz içi modelin kullanıldığını söyler, çevrim içi hizmete dönüş düğmesi sunar ve süreyi model hazır olunca başlatır",
+"📴 داخل الجهاز": "📴 cihazda",
+"إصلاح: يرجع التصحيح إلى خدمة الإنترنت الدقيقة حالما تعود، ولا يبقى على النموذج الداخلي بعد تعثّر عابر، وعاد عزل الضجيج للنموذج الداخلي": "Düzeltme: düzeltme, kısa bir aksaklıktan sonra cihaz içi modelde kalmadan, doğru çevrim içi hizmete hemen döner; cihaz içi model için gürültü azaltma geri geldi",
+"تظهر إشارة «📴 داخل الجهاز» فوق زر التسميع إذا كان النموذج الداخلي هو الذي يسمعك": "Cihaz içi model dinlerken okuma düğmesinde “📴 cihazda” işareti görünür"
 }

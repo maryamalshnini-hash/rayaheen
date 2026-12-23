@@ -4320,5 +4320,8 @@
 "استعمل خدمة الإنترنت وأعد الفحص": "Use the online service and check again",
 "جرّب خدمة الإنترنت ثانية": "Try the online service again",
 "إصلاح مهم: عند التصحيح داخل الجهاز لم تعد تضيع كلمات من تلاوتك في الجوالات البطيئة؛ صار التقاط الصوت وتحليله بعيدين عن شاشة التطبيق": "Important fix: with on-device correction, words of your recitation are no longer lost on slow phones; capturing and analysing the sound no longer competes with the screen",
-"«افحص المايك» يخبرك لماذا يعمل النموذج الداخلي بدل خدمة الإنترنت، وفيه زر يرجعك إليها، ولا يبدأ وقت القراءة حتى يجهز النموذج": "“Check the microphone” tells you why the on-device model is being used instead of the online service, has a button to return to it, and starts timing only when the model is ready"
+"«افحص المايك» يخبرك لماذا يعمل النموذج الداخلي بدل خدمة الإنترنت، وفيه زر يرجعك إليها، ولا يبدأ وقت القراءة حتى يجهز النموذج": "“Check the microphone” tells you why the on-device model is being used instead of the online service, has a button to return to it, and starts timing only when the model is ready",
+"📴 داخل الجهاز": "📴 on device",
+"إصلاح: يرجع التصحيح إلى خدمة الإنترنت الدقيقة حالما تعود، ولا يبقى على النموذج الداخلي بعد تعثّر عابر، وعاد عزل الضجيج للنموذج الداخلي": "Fix: correction returns to the accurate online service as soon as it is back, instead of staying on the on-device model after a brief glitch; noise reduction is back for the on-device model",
+"تظهر إشارة «📴 داخل الجهاز» فوق زر التسميع إذا كان النموذج الداخلي هو الذي يسمعك": "A “📴 on device” badge appears on the recite button when the on-device model is listening"
 }
