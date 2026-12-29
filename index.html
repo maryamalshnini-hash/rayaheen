@@ -2560,7 +2560,7 @@ const ROOM={ id:null };
 function roomIdFor(T,o){ return (T.email+"__"+o.key).replace(/[^\w@.-]/g,"_"); }
 function rref(){ return CLOUD.db.collection("rooms").doc(ROOM.id); }
 function roomSend(to,type,data){ return rref().collection("signals").add({from:ROOM.me,to,type,data:JSON.parse(JSON.stringify(data)),at:Date.now()}); }
-function newRoomState(){ return { id:null, me:null, host:false, hostId:null, local:null, camTrack:null, screenTrack:null, peers:{}, unsub:[], hb:null, mic:false, cam:false, hand:false, state:{speakers:[],open:false,spotlight:null}, chat:[], panel:null, closing:false, ctx:null, unread:0 }; }
+function newRoomState(){ return { first:{}, awaySig:"", id:null, me:null, host:false, hostId:null, local:null, camTrack:null, screenTrack:null, peers:{}, unsub:[], hb:null, mic:false, cam:false, hand:false, state:{speakers:[],open:false,spotlight:null}, chat:[], panel:null, closing:false, ctx:null, unread:0 }; }
 async function roomJoin(roomId,title,{host=false,video=false}={}){ ROOM.title=title;
   await roomLeave(); Object.assign(ROOM,newRoomState(),{id:roomId,me:CLOUD.user.uid,host,title});
   ROOM.noMic=false;
@@ -2619,7 +2619,17 @@ async function roomReacquireMic(){ if(!ROOM.id||ROOM.reacq) return false; ROOM.r
     roomSetMe({muted:!ROOM.mic}); roomRenderBar(); toast(hadNo?(ROOM.mic?"🎙️ صار المايك مسموحًا، وأنتِ تتحدثين الآن":"🎙️ صار المايك مسموحًا. اضغطي 🎙️ للتحدث حين تأذن المعلمة"):"🎙️ عاد المايك يعمل"); return true; }
   catch(e){ toast("المايك ممنوع في المتصفح. في الآيفون: الإعدادات ← Safari ← الميكروفون ← سماح، ثم اضغطي 🎙️ مرة أخرى"); return false; }
   finally{ ROOM.reacq=false; } }
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&typeof ROOM!=="undefined"&&ROOM.id&&ROOM.local&&!ROOM.noMic&&ROOM.local.getAudioTracks().some(t=>t.readyState==="ended")) roomReacquireMic(); });
+// إطفاء الشاشة والرجوع: الطالبة تُعلم المعلمة، وعند الرجوع يعود المايك والاتصال وحدهما
+document.addEventListener("visibilitychange",()=>{ if(typeof ROOM==="undefined"||!ROOM.id) return;
+  if(document.visibilityState==="hidden"){ if(!ROOM.host) roomSetMe({away:true}); return; }
+  roomBack(); });
+async function roomBack(){ if(!ROOM.id) return; if(!ROOM.host) roomSetMe({away:false,lastSeen:Date.now()});
+  const ts=ROOM.local?ROOM.local.getAudioTracks():[]; const dead=ROOM.local&&!ROOM.noMic&&(!ts.length||ts.some(t=>t.readyState==="ended"||t.muted));
+  if(dead) await roomReacquireMic();
+  if(ROOM.host) return;
+  setTimeout(()=>{ const H=ROOM.id&&ROOM.hostId&&ROOM.peers[ROOM.hostId]; if(!H||!H.info||!H.info.name) return;
+    if(!H.pc||!["connected","connecting"].includes(H.pc.connectionState)){ toast("رجعتِ إلى اللقاء، وجارٍ إعادة الاتصال بالمعلمة…"); roomCallHost(ROOM.hostId); }
+    else if(ROOM.canSpeak&&!ROOM.mic) toast("النقاش مفتوح: اضغطي «تحدّث» ليسمعوكِ"); },dead?1200:600); }
 // مؤشر من تتحدث عند المعلمة: يضيء مربع الطالبة حين يصل صوتها فعلًا
 function roomTalkTick(){ if(!ROOM.id||!ROOM.host||!ROOM.ctx) return; const on=new Set();
   for(const id of speakerIds()){ const P=ROOM.peers[id]; const src=roomSource(id); if(!src) continue; if(!P.an||P.anSrc!==src){ P.an=ROOM.ctx.createAnalyser(); P.an.fftSize=512; src.connect(P.an); P.anSrc=src; P.buf=new Float32Array(512); }
@@ -2629,6 +2639,7 @@ function roomTalkTick(){ if(!ROOM.id||!ROOM.host||!ROOM.ctx) return; const on=ne
 function roomSweep(){ if(!ROOM.id) return; const now=Date.now(); let changed=false;
   for(const [id,P] of Object.entries(ROOM.peers)){ if(!P.info||!(P.info.name||P.pc)) continue; if(!P.seenAt) P.seenAt=now;
     const live=P.pc&&["connected","connecting","new"].includes(P.pc.connectionState); if(live) P.seenAt=Math.max(P.seenAt,now-30000); if(now-P.seenAt>45000&&!live){ roomDrop(id); changed=true; } }
+  if(ROOM.host){ const sig=Object.entries(ROOM.peers).filter(([id,P])=>roomAway(P)).map(([id])=>id).join(","); if(sig!==ROOM.awaySig){ ROOM.awaySig=sig; changed=true; } }
   if(changed){ roomRender(); roomRenderPanel(); } }
 function roomStep(t){ const e=$("#roomPre"); if(e&&!e.hidden) e.innerHTML=`<p class="muted">${t}</p>`; }
 // إبقاء الشاشة مضيئة ما دام اللقاء مفتوحًا: الجوال يوقف الصوت والمايك إذا انطفأت شاشته
@@ -2685,7 +2696,10 @@ function roomTuneVideo(pc){ const n=Object.keys(ROOM.peers).length; pc.getSender
 async function hostSetState(patch){ ROOM.state=Object.assign({},ROOM.state,patch); await rref().set(patch,{merge:true}); roomRemix(); roomRespot(); roomRender(); }
 // ---------- مشترك ----------
 function roomWirePC(pc,id){ const P=ROOM.peers[id]; pc.onicecandidate=e=>{ if(e.candidate) roomSend(id,"ice",e.candidate.toJSON()).catch(()=>{}); };
-  pc.onconnectionstatechange=()=>{ P.state=pc.connectionState; if(pc.connectionState==="failed"){ if(!ROOM.host&&P.info.host) setTimeout(()=>roomCallHost(id),1500); } roomRender(); }; }
+  pc.onconnectionstatechange=()=>{ P.state=pc.connectionState; clearTimeout(P.dcT);
+    if(pc.connectionState==="failed"){ if(!ROOM.host&&P.info.host) setTimeout(()=>roomCallHost(id),1500); }
+    else if(pc.connectionState==="disconnected"&&!ROOM.host&&P.info.host){ P.dcT=setTimeout(()=>{ if(ROOM.id&&P.pc===pc&&pc.connectionState!=="connected"&&ROOM.peers[id]) roomCallHost(id); },5000); }
+    roomRender(); }; }
 async function roomSignal(m){ try{
   if(m.type==="recstart"||m.type==="recstop"){ if(!ROOM.host&&m.from===ROOM.hostId){ if(m.type==="recstart"&&!MYREC.rec){ await MYREC.begin(ROOM.title,{byTeacher:true}); } else if(m.type==="recstop"&&MYREC.rec){ await MYREC.end(); } } return; }
   if(m.type==="offer"&&ROOM.host){ await roomAnswer(m); return; }
@@ -2715,13 +2729,16 @@ async function roomToggleScreen(){ if(!ROOM.host) return; if(ROOM.screenTrack){ 
 function roomToggleHand(){ ROOM.hand=!ROOM.hand; roomSetMe({hand:ROOM.hand,handAt:ROOM.hand?Date.now():null}); roomRenderBar(); roomRender(); }
 function roomSendChat(text){ text=String(text||"").trim().slice(0,500); if(!text) return; rref().collection("chat").add({from:ROOM.me,name:ST.fullName||ST.name||"",host:ROOM.host,text,at:Date.now()}).catch(e=>toast(CLOUD.msg(e))); }
 // ---------- العرض ----------
-function roomTileHtml(id,name,{me,muted,cam,hand,host,state,speaking,spot,rec}){ return `<div class="rtile ${hand?"hand":""} ${spot?"spot":""}" data-tile="${id}">${cam?`<video autoplay playsinline muted></video>`:`<div class="rav">${esc(initials(name))}</div>`}<div class="rname">${rec?"🔴 ":""}${hand?"✋ ":""}${host?"👩‍🏫 ":""}${esc(name)}${me?" (أنا)":""} ${muted?"🔇":"🎙️"}${state&&state!=="connected"&&!me?` <span class="small">· ${state==="failed"||state==="disconnected"?"انقطع":"يتصل…"}</span>`:""}</div></div>`; }
+function roomAway(P){ return !!(P&&P.info&&!P.info.host&&(P.info.away||Date.now()-(P.info.lastSeen||Date.now())>25000)); }
+function roomOrder(id,P){ const f=ROOM.first||(ROOM.first={}); const j=P.info.joinedAt||Date.now(); if(!f[id]||j<f[id]) f[id]=j; return f[id]; }
+function roomSortPeers(a,b){ return (b[1].info.hand?1:0)-(a[1].info.hand?1:0)||(a[1].info.hand&&b[1].info.hand?(a[1].info.handAt||0)-(b[1].info.handAt||0):0)||roomOrder(a[0],a[1])-roomOrder(b[0],b[1]); }
+function roomTileHtml(id,name,{me,muted,cam,hand,host,state,speaking,spot,rec,away}){ return `<div class="rtile ${hand?"hand":""} ${spot?"spot":""}" data-tile="${id}">${cam?`<video autoplay playsinline muted></video>`:`<div class="rav">${esc(initials(name))}</div>`}<div class="rname">${rec?"🔴 ":""}${hand?"✋ ":""}${host?"👩‍🏫 ":""}${esc(name)}${me?" (أنا)":""} ${muted?"🔇":"🎙️"}${away&&!me?` <span class="small">· 📴 الشاشة مطفأة</span>`:state&&state!=="connected"&&!me?` <span class="small">· ${state==="failed"||state==="disconnected"?"انقطع":"يتصل…"}</span>`:""}</div></div>`; }
 function roomRender(){ const stage=$("#rStage"); if(!stage||!ROOM.id) return; const rb=$("#rRecBadge"); if(rb) rb.hidden=!ROOM.state.recording; const n=Object.keys(ROOM.peers).filter(id=>ROOM.peers[id].info&&ROOM.peers[id].info.name).length+1; const cnt=$("#roomCount"); if(cnt) cnt.textContent=n;
   const keepV={}; stage.querySelectorAll("video[id],[data-tile] video").forEach(v=>{ const k=v.id||("t:"+v.closest("[data-tile]").dataset.tile); keepV[k]=v; });
   const reuse=()=>{ stage.querySelectorAll("video[id],[data-tile] video").forEach(v=>{ const k=v.id||("t:"+v.closest("[data-tile]").dataset.tile); const o=keepV[k]; if(o&&o!==v){ v.replaceWith(o); } }); };
   const setV=(v,st)=>{ if(!v) return; if(st&&v.srcObject!==st){ v.srcObject=st; } if(v.srcObject&&v.paused) v.play().catch(()=>{}); };
   if(ROOM.host){ // المعلمة: شبكة كل الطالبات
-    const items=[["me",ST.fullName||ST.name,{me:true,muted:!ROOM.mic,cam:!!(ROOM.screenTrack||ROOM.camTrack),host:true}]].concat(Object.entries(ROOM.peers).filter(([id,P])=>P.info&&(P.info.name||(P.pc&&P.pc.connectionState==="connected"))).sort((a,b)=>(b[1].info.hand?1:0)-(a[1].info.hand?1:0)).map(([id,P])=>[id,P.info.name||"مشاركة",{muted:P.info.muted,cam:!!(P.camTrack&&P.info.cam),hand:P.info.hand,state:P.state,spot:ROOM.state.spotlight===id,rec:!!P.info.myrec}]));
+    const items=[["me",ST.fullName||ST.name,{me:true,muted:!ROOM.mic,cam:!!(ROOM.screenTrack||ROOM.camTrack),host:true}]].concat(Object.entries(ROOM.peers).filter(([id,P])=>P.info&&(P.info.name||(P.pc&&P.pc.connectionState==="connected"))).sort(roomSortPeers).map(([id,P])=>[id,P.info.name||"مشاركة",{muted:P.info.muted,cam:!!(P.camTrack&&P.info.cam),hand:P.info.hand,state:P.state,spot:ROOM.state.spotlight===id,rec:!!P.info.myrec,away:roomAway(P)}]));
     stage.innerHTML=`<div class="rgrid ${items.length>9?"dense":""}">${items.map(([id,n,o])=>roomTileHtml(id,n,o)).join("")}</div>`; reuse();
     items.forEach(([id])=>{ const t=stage.querySelector(`[data-tile="${id}"] video`); if(!t) return; if(id==="me"){ const tr=ROOM.screenTrack||ROOM.camTrack; if(!t.srcObject||t.srcObject.getVideoTracks()[0]!==tr) t.srcObject=new MediaStream([tr]); setV(t); } else setV(t,ROOM.peers[id].streams.cam); });
     // تشغيل أصوات المتحدثات للمعلمة
@@ -2758,10 +2775,10 @@ function roomRenderPanel(){ const p=$("#rPanel"); if(!p) return; p.hidden=!ROOM.
     if(p.querySelector("#rChatF")){ const L=$("#rChatList"); if(L.dataset.n!==String(ROOM.chat.length)){ const atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<60; L.innerHTML=msgs; L.dataset.n=String(ROOM.chat.length); if(atEnd) L.scrollTop=L.scrollHeight; } return; }
     p.innerHTML=`<div class="row between"><b>💬 المحادثة</b><button class="btn sec sm" id="rPX">✕</button></div><div class="rchat" id="rChatList" data-n="${ROOM.chat.length}">${msgs}</div><form class="chatbar" id="rChatF"><input id="rChatIn" placeholder="اكتبي رسالة…" autocomplete="off" enterkeyhint="send"><button class="btn sm">إرسال</button></form>`;
     const L=$("#rChatList"); L.scrollTop=L.scrollHeight; $("#rChatF").onsubmit=e=>{ e.preventDefault(); const i=$("#rChatIn"); roomSendChat(i.value); i.value=""; i.focus(); }; }
-  else { if(p.querySelector("#rChatF")) p.innerHTML=""; const ppl=Object.entries(ROOM.peers).filter(([id,P])=>P.info&&(P.info.name||(P.pc&&P.pc.connectionState==="connected"))).sort((a,b)=>(b[1].info.hand?1:0)-(a[1].info.hand?1:0)||(a[1].info.handAt||0)-(b[1].info.handAt||0));
+  else { if(p.querySelector("#rChatF")) p.innerHTML=""; const ppl=Object.entries(ROOM.peers).filter(([id,P])=>P.info&&(P.info.name||(P.pc&&P.pc.connectionState==="connected"))).sort(roomSortPeers);
     p.innerHTML=`<div class="row between"><b>👥 المشاركات (${ppl.length+1})</b><button class="btn sec sm" id="rPX">✕</button></div>
       ${ROOM.host?`<div class="row" style="gap:6px;margin:8px 0"><button class="btn sm ${ROOM.state.open?"":"sec"}" id="hOpen">${ROOM.state.open?"🔒 إغلاق النقاش":"🔓 السماح للجميع بالتحدث"}</button><button class="btn sec sm" id="hMuteAll">🔇 كتم الجميع</button><button class="btn sec sm" id="hHands">✋ إنزال الأيدي</button></div>`:""}
-      <div class="stack" style="gap:6px">${ppl.map(([id,P])=>{ const sp=ROOM.state.speakers.includes(id); return `<div class="rperson"><span>${P.info.hand?"✋ ":""}${P.info.host?"👩‍🏫 ":""}${esc(P.info.name||"مشاركة")} ${P.info.muted?"🔇":"🎙️"}</span>${ROOM.host&&!P.info.host?`<span class="row" style="gap:4px"><button class="btn sm ${sp?"":"sec"}" data-sp="${id}">${sp?"⏹ إيقاف":"🎙️ تحدّثي"}</button><button class="btn sm ${ROOM.state.spotlight===id?"":"sec"}" data-pin="${id}">📌</button><button class="btn sm ${P.info.myrec?"danger":"sec"}" data-trec="${id}" title="تسجيل تلاوتها مع صوتك، ويُحفظ في صفحتها">${P.info.myrec?"⏹ إيقاف التسجيل":"⏺ سجّلي تلاوتها"}</button></span>`:""}</div>`; }).join("")||`<p class="small muted">لم تدخل أحد بعد.</p>`}</div>`;
+      <div class="stack" style="gap:6px">${ppl.map(([id,P])=>{ const sp=ROOM.state.speakers.includes(id); return `<div class="rperson"><span>${P.info.hand?"✋ ":""}${P.info.host?"👩‍🏫 ":""}${esc(P.info.name||"مشاركة")} ${P.info.muted?"🔇":"🎙️"}${ROOM.host&&roomAway(P)?` <span class="small muted">📴 الشاشة مطفأة</span>`:""}</span>${ROOM.host&&!P.info.host?`<span class="row" style="gap:4px"><button class="btn sm ${sp?"":"sec"}" data-sp="${id}">${sp?"⏹ إيقاف":"🎙️ تحدّثي"}</button><button class="btn sm ${ROOM.state.spotlight===id?"":"sec"}" data-pin="${id}">📌</button><button class="btn sm ${P.info.myrec?"danger":"sec"}" data-trec="${id}" title="تسجيل تلاوتها مع صوتك، ويُحفظ في صفحتها">${P.info.myrec?"⏹ إيقاف التسجيل":"⏺ سجّلي تلاوتها"}</button></span>`:""}</div>`; }).join("")||`<p class="small muted">لم تدخل أحد بعد.</p>`}</div>`;
     if(ROOM.host){ $("#hOpen").onclick=()=>hostSetState({open:!ROOM.state.open}); $("#hMuteAll").onclick=()=>hostSetState({open:false,speakers:[]}); $("#hHands").onclick=()=>{ ppl.forEach(([id,P])=>{ if(P.info.hand) rref().collection("peers").doc(id).set({hand:false},{merge:true}).catch(()=>{}); }); toast("أُنزلت الأيدي"); };
       p.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{ const id=b.dataset.sp; const s=ROOM.state.speakers.includes(id)?ROOM.state.speakers.filter(x=>x!==id):[...ROOM.state.speakers,id]; hostSetState({speakers:s}); if(!ROOM.state.speakers.includes(id)) rref().collection("peers").doc(id).set({hand:false},{merge:true}).catch(()=>{}); });
       p.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>hostSetState({spotlight:ROOM.state.spotlight===b.dataset.pin?null:b.dataset.pin}));
